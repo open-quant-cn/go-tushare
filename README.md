@@ -76,13 +76,13 @@ func main() {
 stocks, err := api.Stock.StockBasic(ctx, &tushare.StockBasicParams{
 	TSCode:     "000001.SZ,600000.SH",    // 股票代码，支持逗号分隔多个
 	Exchange:   tushare.ExchangeSZSE,     // 交易所
-	Market:     tushare.MarketMain,       // 市场
-	ListStatus: tushare.ListStatusListed, // 上市状态
-	IsHS:       tushare.IsHSShenzhen,     // 沪深港通标的
+	Market:     tushare.StockBasicMarketMain, // 市场
+	ListStatus: tushare.StockBasicListStatusListed, // 上市状态
+	IsHS:       tushare.StockBasicIsHSShenzhen, // 沪深港通标的
 })
 ```
 
-条件都可以留空，留空就不传给接口。可选值都是 `tushare` 包里的常量（`Exchange*`、`Market*`、`ListStatus*`、`IsHS*`），填了非法值会在本地直接报错。参数含义见[股票列表接口文档](https://tushare.pro/document/2?doc_id=25)。
+条件都可以留空，留空就不传给接口。可选值都是 `tushare` 包里的常量（`Exchange*`、`StockBasicMarket*`、`StockBasicListStatus*`、`StockBasicIsHS*`），填了非法值会在本地直接报错。参数含义见[股票列表接口文档](https://tushare.pro/document/2?doc_id=25)。
 
 ### 只取需要的字段
 
@@ -196,7 +196,7 @@ stocks, err := api.Stock.StockBasic(ctx, params, &tushare.RequestOption{
 | [上市公司基本信息](https://tushare.pro/document/2?doc_id=112) | `stock_company` | 120 | ⬜ |
 | [IPO新股上市](https://tushare.pro/document/2?doc_id=123) | `new_share` | 120 | ⬜ |
 | [股票列表](https://tushare.pro/document/2?doc_id=25) | `stock_basic` | 2000 | ✅ |
-| [交易日历](https://tushare.pro/document/2?doc_id=26) | `trade_cal` | 2000 | ⬜ |
+| [交易日历](https://tushare.pro/document/2?doc_id=26) | `trade_cal` | 2000 | ✅ |
 | [上市公司管理层](https://tushare.pro/document/2?doc_id=193) | `stk_managers` | 2000 | ⬜ |
 | [管理层薪酬和持股](https://tushare.pro/document/2?doc_id=194) | `stk_rewards` | 2000 | ⬜ |
 | [北交所新旧代码对照](https://tushare.pro/document/2?doc_id=375) | `bse_mapping` | 2000 | ⬜ |

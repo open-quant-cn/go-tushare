@@ -52,7 +52,7 @@ func TestStockBasic(t *testing.T) {
 
 	items, err := api.StockBasic(context.Background(), &StockBasicParams{
 		Exchange:   ExchangeSZSE,
-		ListStatus: ListStatusListed,
+		ListStatus: StockBasicListStatusListed,
 		Fields:     []string{StockBasicFieldTSCode, StockBasicFieldName},
 	})
 	if err != nil {
@@ -102,14 +102,14 @@ func TestStockBasic(t *testing.T) {
 	if first.Name != "平安银行" {
 		t.Errorf("expected name %q, got %q", "平安银行", first.Name)
 	}
-	if first.Market != MarketMain {
-		t.Errorf("expected market %q, got %q", MarketMain, first.Market)
+	if first.Market != StockBasicMarketMain {
+		t.Errorf("expected market %q, got %q", StockBasicMarketMain, first.Market)
 	}
 	if first.Exchange != ExchangeSZSE {
 		t.Errorf("expected exchange %q, got %q", ExchangeSZSE, first.Exchange)
 	}
-	if first.ListStatus != ListStatusListed {
-		t.Errorf("expected list_status %q, got %q", ListStatusListed, first.ListStatus)
+	if first.ListStatus != StockBasicListStatusListed {
+		t.Errorf("expected list_status %q, got %q", StockBasicListStatusListed, first.ListStatus)
 	}
 	if first.ListDate != "19910403" {
 		t.Errorf("expected list_date %q, got %q", "19910403", first.ListDate)
@@ -117,8 +117,8 @@ func TestStockBasic(t *testing.T) {
 	if first.DelistDate != "" {
 		t.Errorf("expected an empty delist_date, got %q", first.DelistDate)
 	}
-	if first.IsHS != IsHSNo {
-		t.Errorf("expected is_hs %q, got %q", IsHSNo, first.IsHS)
+	if first.IsHS != StockBasicIsHSNo {
+		t.Errorf("expected is_hs %q, got %q", StockBasicIsHSNo, first.IsHS)
 	}
 	if first.ActName != "平安银行股份有限公司" {
 		t.Errorf("expected act_name %q, got %q", "平安银行股份有限公司", first.ActName)
@@ -181,10 +181,10 @@ func TestStockBasicAllParams(t *testing.T) {
 	if _, err := api.StockBasic(context.Background(), &StockBasicParams{
 		TSCode:     "000001.SZ,600000.SH,920001.BJ",
 		Name:       "平安银行",
-		Market:     MarketMain,
-		ListStatus: ListStatusListed,
+		Market:     StockBasicMarketMain,
+		ListStatus: StockBasicListStatusListed,
 		Exchange:   ExchangeSZSE,
-		IsHS:       IsHSNo,
+		IsHS:       StockBasicIsHSNo,
 	}); err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
@@ -527,5 +527,45 @@ func TestStockBasicDoesNotPaginate(t *testing.T) {
 	}
 	if _, ok := params["offset"]; ok {
 		t.Errorf("expected no offset parameter, got %v", params["offset"])
+	}
+}
+
+func TestStockBasicParamsJSON(t *testing.T) {
+	tests := []struct {
+		name   string
+		params StockBasicParams
+		want   string
+	}{
+		{
+			name: "every parameter",
+			params: StockBasicParams{
+				TSCode:     "600000.SH",
+				Name:       "浦发银行",
+				Market:     StockBasicMarketMain,
+				ListStatus: StockBasicListStatusListed,
+				Exchange:   ExchangeSSE,
+				IsHS:       StockBasicIsHSNo,
+				Fields:     []string{StockBasicFieldTSCode, StockBasicFieldName},
+			},
+			want: `{"ts_code":"600000.SH","name":"浦发银行","market":"主板","list_status":"L","exchange":"SSE","is_hs":"N","fields":["ts_code","name"]}`,
+		},
+		{
+			name:   "no parameter",
+			params: StockBasicParams{},
+			want:   `{}`,
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			data, err := json.Marshal(tt.params)
+			if err != nil {
+				t.Fatalf("unexpected error: %v", err)
+			}
+
+			if string(data) != tt.want {
+				t.Fatalf("expected %s, got %s", tt.want, data)
+			}
+		})
 	}
 }

@@ -8,61 +8,49 @@ import (
 	"strings"
 )
 
-// Exchange is the exchange code of a stock.
-type Exchange string
+// StockBasicMarket is the market category of a stock.
+type StockBasicMarket string
 
 const (
-	// ExchangeSSE is the Shanghai Stock Exchange.
-	ExchangeSSE Exchange = "SSE"
-	// ExchangeSZSE is the Shenzhen Stock Exchange.
-	ExchangeSZSE Exchange = "SZSE"
-	// ExchangeBSE is the Beijing Stock Exchange.
-	ExchangeBSE Exchange = "BSE"
+	// StockBasicMarketMain is the main board.
+	StockBasicMarketMain StockBasicMarket = "主板"
+	// StockBasicMarketGEM is the ChiNext board.
+	StockBasicMarketGEM StockBasicMarket = "创业板"
+	// StockBasicMarketSTAR is the STAR Market.
+	StockBasicMarketSTAR StockBasicMarket = "科创板"
+	// StockBasicMarketCDR is the CDR market.
+	StockBasicMarketCDR StockBasicMarket = "CDR"
+	// StockBasicMarketBSE is the Beijing Stock Exchange market.
+	StockBasicMarketBSE StockBasicMarket = "北交所"
 )
 
-// Market is the market category of a stock.
-type Market string
+// StockBasicListStatus is the listing status of a stock.
+type StockBasicListStatus string
 
 const (
-	// MarketMain is the main board.
-	MarketMain Market = "主板"
-	// MarketGEM is the ChiNext board.
-	MarketGEM Market = "创业板"
-	// MarketSTAR is the STAR Market.
-	MarketSTAR Market = "科创板"
-	// MarketCDR is the CDR market.
-	MarketCDR Market = "CDR"
-	// MarketBSE is the Beijing Stock Exchange market.
-	MarketBSE Market = "北交所"
+	// StockBasicListStatusListed is a listed stock.
+	StockBasicListStatusListed StockBasicListStatus = "L"
+	// StockBasicListStatusDelisted is a delisted stock.
+	StockBasicListStatusDelisted StockBasicListStatus = "D"
+	// StockBasicListStatusSuspended is a stock whose listing is suspended.
+	StockBasicListStatusSuspended StockBasicListStatus = "P"
+	// StockBasicListStatusNotTraded is a stock approved but not traded yet.
+	StockBasicListStatusNotTraded StockBasicListStatus = "G"
+	// StockBasicListStatusUnlisted is an unlisted stock.
+	StockBasicListStatusUnlisted StockBasicListStatus = "UN"
 )
 
-// ListStatus is the listing status of a stock.
-type ListStatus string
+// StockBasicIsHS tells whether a stock is a Shanghai-Hong Kong or
+// Shenzhen-Hong Kong Stock Connect target.
+type StockBasicIsHS string
 
 const (
-	// ListStatusListed is a listed stock.
-	ListStatusListed ListStatus = "L"
-	// ListStatusDelisted is a delisted stock.
-	ListStatusDelisted ListStatus = "D"
-	// ListStatusSuspended is a stock whose listing is suspended.
-	ListStatusSuspended ListStatus = "P"
-	// ListStatusNotTraded is a stock approved but not traded yet.
-	ListStatusNotTraded ListStatus = "G"
-	// ListStatusUnlisted is an unlisted stock.
-	ListStatusUnlisted ListStatus = "UN"
-)
-
-// IsHS tells whether a stock is a Shanghai-Hong Kong or Shenzhen-Hong Kong
-// Stock Connect target.
-type IsHS string
-
-const (
-	// IsHSNo is not a target.
-	IsHSNo IsHS = "N"
-	// IsHSShanghai is a Shanghai-Hong Kong Stock Connect target.
-	IsHSShanghai IsHS = "H"
-	// IsHSShenzhen is a Shenzhen-Hong Kong Stock Connect target.
-	IsHSShenzhen IsHS = "S"
+	// StockBasicIsHSNo is not a target.
+	StockBasicIsHSNo StockBasicIsHS = "N"
+	// StockBasicIsHSShanghai is a Shanghai-Hong Kong Stock Connect target.
+	StockBasicIsHSShanghai StockBasicIsHS = "H"
+	// StockBasicIsHSShenzhen is a Shenzhen-Hong Kong Stock Connect target.
+	StockBasicIsHSShenzhen StockBasicIsHS = "S"
 )
 
 // Fields of the stock_basic response.
@@ -88,10 +76,10 @@ const (
 
 // Values accepted by the stock_basic API.
 var (
-	stockBasicMarkets      = []Market{MarketMain, MarketGEM, MarketSTAR, MarketCDR, MarketBSE}
-	stockBasicListStatuses = []ListStatus{ListStatusListed, ListStatusDelisted, ListStatusSuspended, ListStatusNotTraded, ListStatusUnlisted}
+	stockBasicMarkets      = []StockBasicMarket{StockBasicMarketMain, StockBasicMarketGEM, StockBasicMarketSTAR, StockBasicMarketCDR, StockBasicMarketBSE}
+	stockBasicListStatuses = []StockBasicListStatus{StockBasicListStatusListed, StockBasicListStatusDelisted, StockBasicListStatusSuspended, StockBasicListStatusNotTraded, StockBasicListStatusUnlisted}
 	stockBasicExchanges    = []Exchange{ExchangeSSE, ExchangeSZSE, ExchangeBSE}
-	stockBasicIsHS         = []IsHS{IsHSNo, IsHSShanghai, IsHSShenzhen}
+	stockBasicIsHS         = []StockBasicIsHS{StockBasicIsHSNo, StockBasicIsHSShanghai, StockBasicIsHSShenzhen}
 	stockBasicFields       = []string{
 		StockBasicFieldTSCode,
 		StockBasicFieldSymbol,
@@ -124,19 +112,19 @@ const stockBasicAPIName = "stock_basic"
 // StockBasicParams holds the input parameters of the stock_basic API.
 type StockBasicParams struct {
 	// TSCode is the TS stock code, a single code or several codes separated by commas.
-	TSCode string
+	TSCode string `json:"ts_code,omitempty"`
 	// Name is the stock name.
-	Name string
+	Name string `json:"name,omitempty"`
 	// Market is the market category.
-	Market Market
-	// ListStatus is the listing status, the API defaults to ListStatusListed.
-	ListStatus ListStatus
+	Market StockBasicMarket `json:"market,omitempty"`
+	// ListStatus is the listing status, the API defaults to StockBasicListStatusListed.
+	ListStatus StockBasicListStatus `json:"list_status,omitempty"`
 	// Exchange is the exchange code.
-	Exchange Exchange
+	Exchange Exchange `json:"exchange,omitempty"`
 	// IsHS tells whether the stock is a Stock Connect target.
-	IsHS IsHS
+	IsHS StockBasicIsHS `json:"is_hs,omitempty"`
 	// Fields limits the returned columns, all default columns are returned when empty.
-	Fields []string
+	Fields []string `json:"fields,omitempty"`
 }
 
 // validate checks the parameters against the values accepted by the API.
@@ -167,23 +155,23 @@ func (p *StockBasicParams) validate() error {
 
 // StockBasicItem is one row of the stock_basic response.
 type StockBasicItem struct {
-	TSCode     string     `json:"ts_code"`
-	Symbol     string     `json:"symbol"`
-	Name       string     `json:"name"`
-	Area       string     `json:"area"`
-	Industry   string     `json:"industry"`
-	FullName   string     `json:"fullname"`
-	EnName     string     `json:"enname"`
-	CNSpell    string     `json:"cnspell"`
-	Market     Market     `json:"market"`
-	Exchange   Exchange   `json:"exchange"`
-	CurrType   string     `json:"curr_type"`
-	ListStatus ListStatus `json:"list_status"`
-	ListDate   string     `json:"list_date"`
-	DelistDate string     `json:"delist_date"`
-	IsHS       IsHS       `json:"is_hs"`
-	ActName    string     `json:"act_name"`
-	ActEntType string     `json:"act_ent_type"`
+	TSCode     string               `json:"ts_code"`
+	Symbol     string               `json:"symbol"`
+	Name       string               `json:"name"`
+	Area       string               `json:"area"`
+	Industry   string               `json:"industry"`
+	FullName   string               `json:"fullname"`
+	EnName     string               `json:"enname"`
+	CNSpell    string               `json:"cnspell"`
+	Market     StockBasicMarket     `json:"market"`
+	Exchange   Exchange             `json:"exchange"`
+	CurrType   string               `json:"curr_type"`
+	ListStatus StockBasicListStatus `json:"list_status"`
+	ListDate   string               `json:"list_date"`
+	DelistDate string               `json:"delist_date"`
+	IsHS       StockBasicIsHS       `json:"is_hs"`
+	ActName    string               `json:"act_name"`
+	ActEntType string               `json:"act_ent_type"`
 }
 
 // StockBasicList is a list of stock_basic rows.

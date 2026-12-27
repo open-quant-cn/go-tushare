@@ -76,13 +76,13 @@ In the examples below, `ctx` comes from `context.Background()`.
 stocks, err := api.Stock.StockBasic(ctx, &tushare.StockBasicParams{
 	TSCode:     "000001.SZ,600000.SH",    // stock code, several codes separated by commas
 	Exchange:   tushare.ExchangeSZSE,     // exchange
-	Market:     tushare.MarketMain,       // market
-	ListStatus: tushare.ListStatusListed, // listing status
-	IsHS:       tushare.IsHSShenzhen,     // Stock Connect target
+	Market:     tushare.StockBasicMarketMain, // market
+	ListStatus: tushare.StockBasicListStatusListed, // listing status
+	IsHS:       tushare.StockBasicIsHSShenzhen, // Stock Connect target
 })
 ```
 
-Every filter is optional, an empty one is not sent to the API. The accepted values are the constants of the `tushare` package (`Exchange*`, `Market*`, `ListStatus*`, `IsHS*`), an invalid value fails locally. See the [股票列表 documentation](https://tushare.pro/document/2?doc_id=25) for the parameters.
+Every filter is optional, an empty one is not sent to the API. The accepted values are the constants of the `tushare` package (`Exchange*`, `StockBasicMarket*`, `StockBasicListStatus*`, `StockBasicIsHS*`), an invalid value fails locally. See the [股票列表 documentation](https://tushare.pro/document/2?doc_id=25) for the parameters.
 
 ### Request only the fields you need
 
@@ -196,7 +196,7 @@ Grouped like the [TuShare documentation](https://tushare.pro/document/2), listin
 | [上市公司基本信息](https://tushare.pro/document/2?doc_id=112) | `stock_company` | 120 | ⬜ |
 | [IPO新股上市](https://tushare.pro/document/2?doc_id=123) | `new_share` | 120 | ⬜ |
 | [股票列表](https://tushare.pro/document/2?doc_id=25) | `stock_basic` | 2000 | ✅ |
-| [交易日历](https://tushare.pro/document/2?doc_id=26) | `trade_cal` | 2000 | ⬜ |
+| [交易日历](https://tushare.pro/document/2?doc_id=26) | `trade_cal` | 2000 | ✅ |
 | [上市公司管理层](https://tushare.pro/document/2?doc_id=193) | `stk_managers` | 2000 | ⬜ |
 | [管理层薪酬和持股](https://tushare.pro/document/2?doc_id=194) | `stk_rewards` | 2000 | ⬜ |
 | [北交所新旧代码对照](https://tushare.pro/document/2?doc_id=375) | `bse_mapping` | 2000 | ⬜ |
