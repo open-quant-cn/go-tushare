@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"reflect"
@@ -547,7 +548,7 @@ func TestStockBasicParamsJSON(t *testing.T) {
 				IsHS:       StockBasicIsHSNo,
 				Fields:     []string{StockBasicFieldTSCode, StockBasicFieldName},
 			},
-			want: `{"ts_code":"600000.SH","name":"浦发银行","market":"主板","list_status":"L","exchange":"SSE","is_hs":"N","fields":["ts_code","name"]}`,
+			want: `{"ts_code":"600000.SH","name":"浦发银行","market":"主板","list_status":"L","exchange":"SSE","is_hs":"N"}`,
 		},
 		{
 			name:   "no parameter",
@@ -567,5 +568,29 @@ func TestStockBasicParamsJSON(t *testing.T) {
 				t.Fatalf("expected %s, got %s", tt.want, data)
 			}
 		})
+	}
+}
+
+// writeTestPage writes a Tushare response with the given number of rows, every
+// row holds a single ts_code built from its index.
+func writeTestPage(t *testing.T, w http.ResponseWriter, rows int, hasMore bool) {
+	t.Helper()
+
+	items := make([][]any, 0, rows)
+	for i := range rows {
+		items = append(items, []any{fmt.Sprintf("%06d.SZ", i)})
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	if err := json.NewEncoder(w).Encode(map[string]any{
+		"code": 0,
+		"msg":  nil,
+		"data": map[string]any{
+			"fields":   []string{"ts_code"},
+			"items":    items,
+			"has_more": hasMore,
+		},
+	}); err != nil {
+		t.Errorf("unexpected error: %v", err)
 	}
 }

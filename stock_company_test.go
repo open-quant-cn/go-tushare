@@ -221,6 +221,8 @@ func TestStockCompanyAllParams(t *testing.T) {
 	if !ok {
 		t.Fatalf("expected a params object, got %v", body["params"])
 	}
+	delete(params, "limit")
+	delete(params, "offset")
 
 	want := map[string]any{
 		"ts_code":  "600000.SH,000002.SZ",
@@ -306,37 +308,90 @@ func TestStockCompanyInvalidRequestOption(t *testing.T) {
 	}
 }
 
-func TestStockCompanyDoesNotPaginate(t *testing.T) {
+func TestStockCompanyPaginates(t *testing.T) {
 	var calls atomic.Int32
-	var params map[string]any
+	var params []map[string]any
 
 	api := newStockTestAPI(t, func(w http.ResponseWriter, r *http.Request) {
-		calls.Add(1)
-
 		var body struct {
 			Params map[string]any `json:"params"`
 		}
 		if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
 			t.Errorf("unexpected error: %v", err)
 		}
-		params = body.Params
+		params = append(params, body.Params)
 
-		w.Header().Set("Content-Type", "application/json")
-		_, _ = w.Write([]byte(`{"code":0,"msg":null,"data":{"fields":["ts_code"],"items":[["600000.SH"]],"has_more":true}}`))
+		writeTestPage(t, w, stockCompanyPageSize, calls.Add(1) == 1)
 	})
 
-	if _, err := api.StockCompany(context.Background(), nil, &RequestOption{RateLimit: &RateLimitConfig{}}); err != nil {
+	items, err := api.StockCompany(context.Background(), nil, &RequestOption{RateLimit: &RateLimitConfig{}})
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+
+	if got := calls.Load(); got != 2 {
+		t.Fatalf("expected 2 requests, got %d", got)
+	}
+
+	if len(items) != 2*stockCompanyPageSize {
+		t.Fatalf("expected %d items, got %d", 2*stockCompanyPageSize, len(items))
+	}
+
+	if got := params[0]["limit"]; got != float64(stockCompanyPageSize) {
+		t.Errorf("expected limit %d on the first page, got %v", stockCompanyPageSize, got)
+	}
+	if _, ok := params[0]["offset"]; ok {
+		t.Errorf("expected no offset on the first page, got %v", params[0]["offset"])
+	}
+	if got := params[1]["offset"]; got != float64(stockCompanyPageSize) {
+		t.Errorf("expected offset %d on the second page, got %v", stockCompanyPageSize, got)
+	}
+}
+
+func TestStockCompanyStopsOnShortPage(t *testing.T) {
+	var calls atomic.Int32
+
+	api := newStockTestAPI(t, func(w http.ResponseWriter, _ *http.Request) {
+		calls.Add(1)
+		writeTestPage(t, w, stockCompanyPageSize-1, true)
+	})
+
+	items, err := api.StockCompany(context.Background(), nil, &RequestOption{RateLimit: &RateLimitConfig{}})
+	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
 
 	if got := calls.Load(); got != 1 {
 		t.Fatalf("expected 1 request, got %d", got)
 	}
-	if _, ok := params["limit"]; ok {
-		t.Errorf("expected no limit parameter, got %v", params["limit"])
+
+	if len(items) != stockCompanyPageSize-1 {
+		t.Fatalf("expected %d items, got %d", stockCompanyPageSize-1, len(items))
 	}
-	if _, ok := params["offset"]; ok {
-		t.Errorf("expected no offset parameter, got %v", params["offset"])
+}
+
+func TestStockCompanyMaxPages(t *testing.T) {
+	var calls atomic.Int32
+
+	api := newStockTestAPI(t, func(w http.ResponseWriter, _ *http.Request) {
+		calls.Add(1)
+		writeTestPage(t, w, stockCompanyPageSize, true)
+	})
+
+	items, err := api.StockCompany(context.Background(), nil, &RequestOption{
+		RateLimit: &RateLimitConfig{},
+		MaxPages:  2,
+	})
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+
+	if got := calls.Load(); got != 2 {
+		t.Fatalf("expected 2 requests, got %d", got)
+	}
+
+	if len(items) != 2*stockCompanyPageSize {
+		t.Fatalf("expected %d items, got %d", 2*stockCompanyPageSize, len(items))
 	}
 }
 
@@ -369,7 +424,7 @@ func TestStockCompanyParamsJSON(t *testing.T) {
 				Exchange: ExchangeSZSE,
 				Fields:   []string{StockCompanyFieldTSCode, StockCompanyFieldComName},
 			},
-			want: `{"ts_code":"600000.SH","exchange":"SZSE","fields":["ts_code","com_name"]}`,
+			want: `{"ts_code":"600000.SH","exchange":"SZSE"}`,
 		},
 		{
 			name:   "no parameter",

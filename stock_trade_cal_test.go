@@ -159,6 +159,8 @@ func TestTradeCalenderAllParams(t *testing.T) {
 	if !ok {
 		t.Fatalf("expected a params object, got %v", body["params"])
 	}
+	delete(params, "limit")
+	delete(params, "offset")
 
 	want := map[string]any{
 		"exchange":   "CFFEX",
@@ -249,37 +251,116 @@ func TestTradeCalenderInvalidRequestOption(t *testing.T) {
 	}
 }
 
-func TestTradeCalenderDoesNotPaginate(t *testing.T) {
+func TestTradeCalenderPaginates(t *testing.T) {
 	var calls atomic.Int32
-	var params map[string]any
+	var params []map[string]any
 
 	api := newStockTestAPI(t, func(w http.ResponseWriter, r *http.Request) {
-		calls.Add(1)
-
 		var body struct {
 			Params map[string]any `json:"params"`
 		}
 		if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
 			t.Errorf("unexpected error: %v", err)
 		}
-		params = body.Params
+		params = append(params, body.Params)
 
-		w.Header().Set("Content-Type", "application/json")
-		_, _ = w.Write([]byte(`{"code":0,"msg":null,"data":{"fields":["cal_date"],"items":[["20180101"]],"has_more":true}}`))
+		writeTestPage(t, w, tradeCalenderPageSize, calls.Add(1) == 1)
 	})
 
-	if _, err := api.TradeCalender(context.Background(), nil, &RequestOption{RateLimit: &RateLimitConfig{}}); err != nil {
+	items, err := api.TradeCalender(context.Background(), nil, &RequestOption{RateLimit: &RateLimitConfig{}})
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+
+	if got := calls.Load(); got != 2 {
+		t.Fatalf("expected 2 requests, got %d", got)
+	}
+
+	if len(items) != 2*tradeCalenderPageSize {
+		t.Fatalf("expected %d items, got %d", 2*tradeCalenderPageSize, len(items))
+	}
+
+	if got := params[0]["limit"]; got != float64(tradeCalenderPageSize) {
+		t.Errorf("expected limit %d on the first page, got %v", tradeCalenderPageSize, got)
+	}
+	if _, ok := params[0]["offset"]; ok {
+		t.Errorf("expected no offset on the first page, got %v", params[0]["offset"])
+	}
+	if got := params[1]["offset"]; got != float64(tradeCalenderPageSize) {
+		t.Errorf("expected offset %d on the second page, got %v", tradeCalenderPageSize, got)
+	}
+}
+
+func TestTradeCalenderStopsOnEmptyPage(t *testing.T) {
+	var calls atomic.Int32
+
+	api := newStockTestAPI(t, func(w http.ResponseWriter, _ *http.Request) {
+		if calls.Add(1) == 1 {
+			writeTestPage(t, w, tradeCalenderPageSize, true)
+			return
+		}
+
+		writeTestPage(t, w, 0, true)
+	})
+
+	items, err := api.TradeCalender(context.Background(), nil, &RequestOption{RateLimit: &RateLimitConfig{}})
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+
+	if got := calls.Load(); got != 2 {
+		t.Fatalf("expected 2 requests, got %d", got)
+	}
+
+	if len(items) != tradeCalenderPageSize {
+		t.Fatalf("expected %d items, got %d", tradeCalenderPageSize, len(items))
+	}
+}
+
+func TestTradeCalenderStopsOnShortPage(t *testing.T) {
+	var calls atomic.Int32
+
+	api := newStockTestAPI(t, func(w http.ResponseWriter, _ *http.Request) {
+		calls.Add(1)
+		writeTestPage(t, w, tradeCalenderPageSize-1, true)
+	})
+
+	items, err := api.TradeCalender(context.Background(), nil, &RequestOption{RateLimit: &RateLimitConfig{}})
+	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
 
 	if got := calls.Load(); got != 1 {
 		t.Fatalf("expected 1 request, got %d", got)
 	}
-	if _, ok := params["limit"]; ok {
-		t.Errorf("expected no limit parameter, got %v", params["limit"])
+
+	if len(items) != tradeCalenderPageSize-1 {
+		t.Fatalf("expected %d items, got %d", tradeCalenderPageSize-1, len(items))
 	}
-	if _, ok := params["offset"]; ok {
-		t.Errorf("expected no offset parameter, got %v", params["offset"])
+}
+
+func TestTradeCalenderMaxPages(t *testing.T) {
+	var calls atomic.Int32
+
+	api := newStockTestAPI(t, func(w http.ResponseWriter, _ *http.Request) {
+		calls.Add(1)
+		writeTestPage(t, w, tradeCalenderPageSize, true)
+	})
+
+	items, err := api.TradeCalender(context.Background(), nil, &RequestOption{
+		RateLimit: &RateLimitConfig{},
+		MaxPages:  1,
+	})
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+
+	if got := calls.Load(); got != 1 {
+		t.Fatalf("expected 1 request, got %d", got)
+	}
+
+	if len(items) != tradeCalenderPageSize {
+		t.Fatalf("expected %d items, got %d", tradeCalenderPageSize, len(items))
 	}
 }
 
@@ -314,7 +395,7 @@ func TestTradeCalenderParamsJSON(t *testing.T) {
 				IsOpen:    TradeCalenderIsOpenTrading,
 				Fields:    []string{TradeCalenderFieldCalDate, TradeCalenderFieldIsOpen},
 			},
-			want: `{"exchange":"SSE","start_date":"20180101","end_date":"20181231","is_open":"1","fields":["cal_date","is_open"]}`,
+			want: `{"exchange":"SSE","start_date":"20180101","end_date":"20181231","is_open":"1"}`,
 		},
 		{
 			name:   "no parameter",

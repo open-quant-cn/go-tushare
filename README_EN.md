@@ -175,11 +175,11 @@ stocks, err := api.Stock.StockBasic(ctx, params, &tushare.RequestOption{
 
 - `RateLimit`: the rate limit of this call; `&tushare.RateLimitConfig{}` disables it.
 - `Retry`: the retry configuration of this call.
-- `MaxPages`: how many pages a paginated request fetches at most, it returns the rows fetched so far without an error. `stock_basic` is not paginated, so it is not needed.
+- `MaxPages`: how many pages a paginated request fetches at most, it returns the rows fetched so far without an error.
 
 Several `*RequestOption` can be passed, the last one that sets a field wins.
 
-**Rate limit precedence**: `RequestOption.RateLimit` of the request > the limit declared by the API > the fallback limit of the client. `stock_basic` declares 50 requests per minute, so `WithRateLimitConfig` does not apply to it, use `RequestOption.RateLimit` instead.
+**Rate limit precedence**: `RequestOption.RateLimit` of the request > the limit declared by the API > the fallback limit of the client.
 
 ## Interface support
 
@@ -194,7 +194,7 @@ Grouped like the [TuShare documentation](https://tushare.pro/document/2), listin
 | Interface | api_name | Points | Status |
 | --- | --- | --- | --- |
 | [上市公司基本信息](https://tushare.pro/document/2?doc_id=112) | `stock_company` | 120 | ✅ |
-| [IPO新股上市](https://tushare.pro/document/2?doc_id=123) | `new_share` | 120 | ⬜ |
+| [IPO新股上市](https://tushare.pro/document/2?doc_id=123) | `new_share` | 120 | ✅ |
 | [股票列表](https://tushare.pro/document/2?doc_id=25) | `stock_basic` | 2000 | ✅ |
 | [交易日历](https://tushare.pro/document/2?doc_id=26) | `trade_cal` | 2000 | ✅ |
 | [上市公司管理层](https://tushare.pro/document/2?doc_id=193) | `stk_managers` | 2000 | ⬜ |

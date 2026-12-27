@@ -175,11 +175,11 @@ stocks, err := api.Stock.StockBasic(ctx, params, &tushare.RequestOption{
 
 - `RateLimit`：这次调用单独限流；传 `&tushare.RateLimitConfig{}` 表示不限流。
 - `Retry`：这次调用单独的重试配置。
-- `MaxPages`：分页请求最多翻几页，取满就返回已取到的数据、不报错。`stock_basic` 不分页，用不到。
+- `MaxPages`：分页请求最多翻几页，取满就返回已取到的数据、不报错。
 
 可以传多个 `*RequestOption`，后面的覆盖前面的。
 
-**限流优先级**：单次请求 `RequestOption.RateLimit` > 接口自带限流 > 客户端兜底限流。`stock_basic` 自带 50 次/分钟，所以 `WithRateLimitConfig` 对它不生效，要改就传 `RequestOption.RateLimit`。
+**限流优先级**：单次请求 `RequestOption.RateLimit` > 接口自带限流 > 客户端兜底限流。
 
 ## 接口支持情况
 
@@ -194,7 +194,7 @@ stocks, err := api.Stock.StockBasic(ctx, params, &tushare.RequestOption{
 | 接口 | api_name | 积分 | 状态 |
 | --- | --- | --- | --- |
 | [上市公司基本信息](https://tushare.pro/document/2?doc_id=112) | `stock_company` | 120 | ✅ |
-| [IPO新股上市](https://tushare.pro/document/2?doc_id=123) | `new_share` | 120 | ⬜ |
+| [IPO新股上市](https://tushare.pro/document/2?doc_id=123) | `new_share` | 120 | ✅ |
 | [股票列表](https://tushare.pro/document/2?doc_id=25) | `stock_basic` | 2000 | ✅ |
 | [交易日历](https://tushare.pro/document/2?doc_id=26) | `trade_cal` | 2000 | ✅ |
 | [上市公司管理层](https://tushare.pro/document/2?doc_id=193) | `stk_managers` | 2000 | ⬜ |

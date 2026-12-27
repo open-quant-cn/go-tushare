@@ -1,5 +1,10 @@
 package tushare
 
+import (
+	"fmt"
+	"time"
+)
+
 // StockAPI groups the stock APIs of Tushare, every stock API is a method of
 // it.
 type StockAPI struct {
@@ -37,3 +42,20 @@ const (
 	// ExchangeINE is the Shanghai International Energy Exchange.
 	ExchangeINE Exchange = "INE"
 )
+
+// dateLayout is the date layout of the Tushare APIs, dates are formatted as
+// YYYYMMDD.
+const dateLayout = "20060102"
+
+// validateDate checks that a date parameter of an API is empty or a real date
+// formatted as YYYYMMDD.
+func validateDate(apiName, name, value string) error {
+	if value == "" {
+		return nil
+	}
+	if _, err := time.Parse(dateLayout, value); err != nil {
+		return fmt.Errorf("%s: invalid %s %q, expected YYYYMMDD", apiName, name, value)
+	}
+
+	return nil
+}

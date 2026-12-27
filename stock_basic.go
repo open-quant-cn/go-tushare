@@ -124,7 +124,7 @@ type StockBasicParams struct {
 	// IsHS tells whether the stock is a Stock Connect target.
 	IsHS StockBasicIsHS `json:"is_hs,omitempty"`
 	// Fields limits the returned columns, all default columns are returned when empty.
-	Fields []string `json:"fields,omitempty"`
+	Fields []string `json:"-"`
 }
 
 // validate checks the parameters against the values accepted by the API.
@@ -188,38 +188,17 @@ type StockBasicList []*StockBasicItem
 // The options of the request override the retry and rate limit configuration
 // of the client.
 func (s *StockAPI) StockBasic(ctx context.Context, params *StockBasicParams, opts ...*RequestOption) (StockBasicList, error) {
-	reqParams := make(map[string]any)
-	var fields []string
-
-	if params != nil {
-		if err := params.validate(); err != nil {
-			return nil, err
-		}
-		if params.TSCode != "" {
-			reqParams["ts_code"] = params.TSCode
-		}
-		if params.Name != "" {
-			reqParams["name"] = params.Name
-		}
-		if params.Market != "" {
-			reqParams["market"] = string(params.Market)
-		}
-		if params.ListStatus != "" {
-			reqParams["list_status"] = string(params.ListStatus)
-		}
-		if params.Exchange != "" {
-			reqParams["exchange"] = string(params.Exchange)
-		}
-		if params.IsHS != "" {
-			reqParams["is_hs"] = string(params.IsHS)
-		}
-		fields = params.Fields
+	if params == nil {
+		params = &StockBasicParams{}
+	}
+	if err := params.validate(); err != nil {
+		return nil, err
 	}
 
 	res, err := s.c.query(ctx, Request{
 		APIName: stockBasicAPIName,
-		Params:  reqParams,
-		Fields:  strings.Join(fields, ","),
+		Params:  params,
+		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)
 	if err != nil {
 		return nil, err

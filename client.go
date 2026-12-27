@@ -207,13 +207,21 @@ func (c *Client) queryPage(ctx context.Context, request Request, options Request
 // newRequest builds the resty request of a single page with the rate limit
 // and the retry of the request.
 func (c *Client) newRequest(ctx context.Context, request Request, options RequestOption) *resty.Request {
+	params := request.Params
+	if params == nil {
+		params = &page{}
+	}
+	if paged, ok := params.(pagedParams); ok {
+		paged.setPage(request.PageSize, request.Offset)
+	}
+
 	req := c.Transport.R().
 		SetContext(c.applyRequestRateLimit(ctx, request, options)).
-		SetBody(map[string]any{
-			"api_name": request.APIName,
-			"token":    c.Config.Token,
-			"params":   requestParams(request),
-			"fields":   request.Fields,
+		SetBody(requestBody{
+			APIName: request.APIName,
+			Token:   c.Config.Token,
+			Params:  params,
+			Fields:  request.Fields,
 		})
 
 	c.applyRequestRetry(req, options.Retry)
@@ -221,25 +229,32 @@ func (c *Client) newRequest(ctx context.Context, request Request, options Reques
 	return req
 }
 
-// requestParams returns the params of the request with its pagination
-// parameters added, the params of the request are left untouched.
-func requestParams(request Request) map[string]any {
-	if request.PageSize == 0 && request.Offset == 0 {
-		return request.Params
-	}
+// requestBody is the body of a Tushare request.
+type requestBody struct {
+	APIName string `json:"api_name"`
+	Token   string `json:"token"`
+	Params  any    `json:"params"`
+	Fields  string `json:"fields,omitempty"`
+}
 
-	params := make(map[string]any, len(request.Params)+2)
-	for key, value := range request.Params {
-		params[key] = value
-	}
-	if request.PageSize > 0 {
-		params["limit"] = request.PageSize
-	}
-	if request.Offset > 0 {
-		params["offset"] = request.Offset
-	}
+// page carries the pagination parameters of a page. The params of a paginated
+// API embed it, so the limit and the offset of a page travel with the other
+// parameters and their json tags, omitempty included, decide what is sent.
+type page struct {
+	Limit  uint `json:"limit,omitempty"`
+	Offset uint `json:"offset,omitempty"`
+}
 
-	return params
+// setPage sets the pagination parameters of the page.
+func (p *page) setPage(limit, offset uint) {
+	p.Limit = limit
+	p.Offset = offset
+}
+
+// pagedParams is implemented by the params of a paginated API, the client
+// sets the pagination parameters of every page it fetches.
+type pagedParams interface {
+	setPage(limit, offset uint)
 }
 
 // hasMoreRows reports whether another page of the request has to be fetched:
@@ -720,8 +735,12 @@ func (l *apiRateLimiter) limiter(bucket rateLimitBucket) resty.RateLimiter {
 type Request struct {
 	// APIName is the name of the Tushare API, e.g. stock_basic.
 	APIName string `json:"api_name"`
-	// Params are the input parameters of the API.
-	Params map[string]any `json:"params"`
+	// Params are the input parameters of the API. They are sent as the params
+	// object of the request body, the json tags of the value, omitempty
+	// included, decide which parameters are sent. A nil value sends an empty
+	// params object, and the params of a paginated API carry the limit and the
+	// offset of every page.
+	Params any `json:"params"`
 	// Fields limits the returned columns, all default columns are returned
 	// when empty.
 	Fields string `json:"fields"`

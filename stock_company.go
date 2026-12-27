@@ -58,6 +58,10 @@ var (
 // rate limit declared by the API in apiRateLimits.
 const stockCompanyAPIName = "stock_company"
 
+// stockCompanyPageSize is the number of rows of a page, the API returns at
+// most 4500 rows per call.
+const stockCompanyPageSize = 4500
+
 // StockCompanyParams holds the input parameters of the stock_company API.
 type StockCompanyParams struct {
 	// TSCode is the TS stock code, a single code or several codes separated by commas.
@@ -65,7 +69,7 @@ type StockCompanyParams struct {
 	// Exchange is the exchange code.
 	Exchange Exchange `json:"exchange,omitempty"`
 	// Fields limits the returned columns, all default columns are returned when empty.
-	Fields []string `json:"fields,omitempty"`
+	Fields []string `json:"-"`
 }
 
 // validate checks the parameters against the values accepted by the API.
@@ -110,39 +114,38 @@ type StockCompanyItem struct {
 // StockCompanyList is a list of stock_company rows.
 type StockCompanyList []*StockCompanyItem
 
+// stockCompanyRequestParams are the params of a stock_company page.
+type stockCompanyRequestParams struct {
+	*StockCompanyParams
+	page
+}
+
 // StockCompany returns the basic information of the listed companies,
 // including the full name, the legal representative, the registered capital
 // and the main business.
 //
 // API: stock_company, see https://tushare.pro/document/2?doc_id=112.
 // The API requires 120 points and returns at most 4500 rows per call, the
-// documentation suggests fetching the market exchange by exchange. It
-// documents no frequency limit, so the request is not paginated and falls
-// back to the base rate limit of the client.
+// documentation suggests fetching the market exchange by exchange. The
+// request is paginated with 4500 rows per page, and it documents no frequency
+// limit, so every page falls back to the base rate limit of the client.
 //
 // The options of the request override the retry and rate limit configuration
 // of the client.
 func (s *StockAPI) StockCompany(ctx context.Context, params *StockCompanyParams, opts ...*RequestOption) (StockCompanyList, error) {
-	reqParams := make(map[string]any)
-	var fields []string
-
-	if params != nil {
-		if err := params.validate(); err != nil {
-			return nil, err
-		}
-		if params.TSCode != "" {
-			reqParams["ts_code"] = params.TSCode
-		}
-		if params.Exchange != "" {
-			reqParams["exchange"] = string(params.Exchange)
-		}
-		fields = params.Fields
+	if params == nil {
+		params = &StockCompanyParams{}
+	}
+	if err := params.validate(); err != nil {
+		return nil, err
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockCompanyAPIName,
-		Params:  reqParams,
-		Fields:  strings.Join(fields, ","),
+		APIName:  stockCompanyAPIName,
+		Params:   &stockCompanyRequestParams{StockCompanyParams: params},
+		Fields:   strings.Join(params.Fields, ","),
+		Paginate: true,
+		PageSize: stockCompanyPageSize,
 	}, opts...)
 	if err != nil {
 		return nil, err
