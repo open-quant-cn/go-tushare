@@ -193,7 +193,7 @@ Grouped like the [TuShare documentation](https://tushare.pro/document/2), listin
 #### Basic Data
 | Interface | api_name | Points | Status |
 | --- | --- | --- | --- |
-| [上市公司基本信息](https://tushare.pro/document/2?doc_id=112) | `stock_company` | 120 | ⬜ |
+| [上市公司基本信息](https://tushare.pro/document/2?doc_id=112) | `stock_company` | 120 | ✅ |
 | [IPO新股上市](https://tushare.pro/document/2?doc_id=123) | `new_share` | 120 | ⬜ |
 | [股票列表](https://tushare.pro/document/2?doc_id=25) | `stock_basic` | 2000 | ✅ |
 | [交易日历](https://tushare.pro/document/2?doc_id=26) | `trade_cal` | 2000 | ✅ |
