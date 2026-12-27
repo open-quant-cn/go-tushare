@@ -515,6 +515,12 @@ go test ./...
 
 The module path is `github.com/open-quant-cn/go-tushare`, and the package name is `tushare`.
 
+Commit messages must follow [Conventional Commits](https://www.conventionalcommits.org); the repository ships a `commit-msg` hook that validates them. Run this once after cloning to enable it:
+
+```bash
+git config core.hooksPath .githooks
+```
+
 ## License
 
 [MIT License](LICENSE)

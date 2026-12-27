@@ -515,6 +515,12 @@ go test ./...
 
 模块路径是 `github.com/open-quant-cn/go-tushare`，包名是 `tushare`。
 
+提交信息必须符合 [Conventional Commits](https://www.conventionalcommits.org)，仓库自带 `commit-msg` hook 做校验。clone 之后执行一次下面的命令启用它：
+
+```bash
+git config core.hooksPath .githooks
+```
+
 ## 许可证
 
 [MIT License](LICENSE)
