@@ -202,7 +202,7 @@ Grouped like the [TuShare documentation](https://tushare.pro/document/2), listin
 | [北交所新旧代码对照](https://tushare.pro/document/2?doc_id=375) | `bse_mapping` | 2000 | ⬜ |
 | [ST股票列表](https://tushare.pro/document/2?doc_id=397) | `stock_st` | 3000 | ✅ |
 | [沪深港通股票列表](https://tushare.pro/document/2?doc_id=398) | `stock_hsgt` | 3000 | ✅ |
-| [股票历史列表](https://tushare.pro/document/2?doc_id=262) | `bak_basic` | 5000 | ⬜ |
+| [股票历史列表](https://tushare.pro/document/2?doc_id=262) | `bak_basic` | 5000 | ✅ |
 | [ST风险警示板股票](https://tushare.pro/document/2?doc_id=423) | `st` | 6000 | ⬜ |
 
 #### Quotes
