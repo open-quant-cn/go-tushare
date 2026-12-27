@@ -120,7 +120,7 @@ type stockCompanyRequestParams struct {
 	page
 }
 
-// StockCompany returns the basic information of the listed companies,
+// Company returns the basic information of the listed companies,
 // including the full name, the legal representative, the registered capital
 // and the main business.
 //
@@ -132,7 +132,7 @@ type stockCompanyRequestParams struct {
 //
 // The options of the request override the retry and rate limit configuration
 // of the client.
-func (s *StockAPI) StockCompany(ctx context.Context, params *StockCompanyParams, opts ...*RequestOption) (StockCompanyList, error) {
+func (s *StockAPI) Company(ctx context.Context, params *StockCompanyParams, opts ...*RequestOption) (StockCompanyList, error) {
 	if params == nil {
 		params = &StockCompanyParams{}
 	}

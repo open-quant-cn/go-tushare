@@ -22,7 +22,7 @@ func TestStockCompany(t *testing.T) {
 		_, _ = w.Write([]byte(`{"code":0,"msg":null,"data":{"fields":["ts_code","com_name","exchange"],"items":[["000002.SZ","万科企业股份有限公司","SZSE"],["000006.SZ","深圳市振业(集团)股份有限公司","SZSE"]]}}`))
 	})
 
-	items, err := api.StockCompany(context.Background(), &StockCompanyParams{
+	items, err := api.Company(context.Background(), &StockCompanyParams{
 		Exchange: ExchangeSZSE,
 		Fields: []string{
 			StockCompanyFieldTSCode,
@@ -91,7 +91,7 @@ func TestStockCompanyAllFields(t *testing.T) {
 		_, _ = w.Write([]byte(`{"code":0,"msg":null,"data":{"fields":["ts_code","com_name","com_id","exchange","chairman","manager","secretary","reg_capital","setup_date","province","city","introduction","website","email","office","employees","main_business","business_scope"],"items":[["600000.SH","上海浦东发展银行股份有限公司","91310000132207895X","SSE","张三","李四","王五",2935208.75,"19921019","上海","上海市",null,"http://www.spdb.com.cn","ir@example.com",null,59800,null,null]]}}`))
 	})
 
-	items, err := api.StockCompany(context.Background(), &StockCompanyParams{
+	items, err := api.Company(context.Background(), &StockCompanyParams{
 		Fields: stockCompanyFields,
 	})
 	if err != nil {
@@ -170,7 +170,7 @@ func TestStockCompanyAPIError(t *testing.T) {
 		_, _ = w.Write([]byte(`{"code":40001,"msg":"bad token","data":null}`))
 	})
 
-	_, err := api.StockCompany(context.Background(), nil)
+	_, err := api.Company(context.Background(), nil)
 
 	var apiErr *APIError
 	if !errors.As(err, &apiErr) {
@@ -188,7 +188,7 @@ func TestStockCompanyWithoutData(t *testing.T) {
 		_, _ = w.Write([]byte(`{"code":0,"msg":null,"data":null}`))
 	})
 
-	items, err := api.StockCompany(context.Background(), nil)
+	items, err := api.Company(context.Background(), nil)
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
@@ -210,7 +210,7 @@ func TestStockCompanyAllParams(t *testing.T) {
 		_, _ = w.Write([]byte(`{"code":0,"msg":null,"data":null}`))
 	})
 
-	if _, err := api.StockCompany(context.Background(), &StockCompanyParams{
+	if _, err := api.Company(context.Background(), &StockCompanyParams{
 		TSCode:   "600000.SH,000002.SZ",
 		Exchange: ExchangeBSE,
 	}); err != nil {
@@ -257,7 +257,7 @@ func TestStockCompanyInvalidParams(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			if _, err := api.StockCompany(context.Background(), tt.params); err == nil {
+			if _, err := api.Company(context.Background(), tt.params); err == nil {
 				t.Fatal("expected an error")
 			}
 		})
@@ -297,7 +297,7 @@ func TestStockCompanyInvalidRequestOption(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			if _, err := api.StockCompany(context.Background(), nil, tt.options); err == nil {
+			if _, err := api.Company(context.Background(), nil, tt.options); err == nil {
 				t.Fatal("expected an error")
 			}
 		})
@@ -324,7 +324,7 @@ func TestStockCompanyPaginates(t *testing.T) {
 		writeTestPage(t, w, stockCompanyPageSize, calls.Add(1) == 1)
 	})
 
-	items, err := api.StockCompany(context.Background(), nil, &RequestOption{RateLimit: &RateLimitConfig{}})
+	items, err := api.Company(context.Background(), nil, &RequestOption{RateLimit: &RateLimitConfig{}})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
@@ -356,7 +356,7 @@ func TestStockCompanyStopsOnShortPage(t *testing.T) {
 		writeTestPage(t, w, stockCompanyPageSize-1, true)
 	})
 
-	items, err := api.StockCompany(context.Background(), nil, &RequestOption{RateLimit: &RateLimitConfig{}})
+	items, err := api.Company(context.Background(), nil, &RequestOption{RateLimit: &RateLimitConfig{}})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
@@ -378,7 +378,7 @@ func TestStockCompanyMaxPages(t *testing.T) {
 		writeTestPage(t, w, stockCompanyPageSize, true)
 	})
 
-	items, err := api.StockCompany(context.Background(), nil, &RequestOption{
+	items, err := api.Company(context.Background(), nil, &RequestOption{
 		RateLimit: &RateLimitConfig{},
 		MaxPages:  2,
 	})
@@ -401,7 +401,7 @@ func TestStockCompanyDecodeError(t *testing.T) {
 		_, _ = w.Write([]byte(`{"code":0,"msg":null,"data":{"fields":["ts_code","employees"],"items":[["600000.SH","many"]]}}`))
 	})
 
-	items, err := api.StockCompany(context.Background(), nil)
+	items, err := api.Company(context.Background(), nil)
 	if err == nil {
 		t.Fatal("expected an error")
 	}
