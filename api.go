@@ -1,0 +1,28 @@
+package tushare
+
+// APIClient groups the Tushare APIs by domain.
+type APIClient struct {
+	// Stock holds the stock APIs.
+	Stock StockAPI
+
+	client *Client
+}
+
+// New creates an APIClient with the provided configuration and options.
+func New(config ClientConfig, opts ...ClientOption) (*APIClient, error) {
+	client, err := NewClient(config, opts...)
+	if err != nil {
+		return nil, err
+	}
+
+	return &APIClient{
+		Stock:  NewStockAPI(client),
+		client: client,
+	}, nil
+}
+
+// Close closes the HTTP client shared by every API of the APIClient. It is
+// safe to call it more than once.
+func (a *APIClient) Close() error {
+	return a.client.Transport.Close()
+}
