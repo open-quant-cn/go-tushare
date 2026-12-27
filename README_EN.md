@@ -198,7 +198,7 @@ Grouped like the [TuShare documentation](https://tushare.pro/document/2), listin
 | [股票列表](https://tushare.pro/document/2?doc_id=25) | `stock_basic` | 2000 | ✅ |
 | [交易日历](https://tushare.pro/document/2?doc_id=26) | `trade_cal` | 2000 | ✅ |
 | [上市公司管理层](https://tushare.pro/document/2?doc_id=193) | `stk_managers` | 2000 | ✅ |
-| [管理层薪酬和持股](https://tushare.pro/document/2?doc_id=194) | `stk_rewards` | 2000 | ⬜ |
+| [管理层薪酬和持股](https://tushare.pro/document/2?doc_id=194) | `stk_rewards` | 2000 | ✅ |
 | [北交所新旧代码对照](https://tushare.pro/document/2?doc_id=375) | `bse_mapping` | 2000 | ⬜ |
 | [ST股票列表](https://tushare.pro/document/2?doc_id=397) | `stock_st` | 3000 | ⬜ |
 | [沪深港通股票列表](https://tushare.pro/document/2?doc_id=398) | `stock_hsgt` | 3000 | ⬜ |
