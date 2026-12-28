@@ -60,6 +60,78 @@ var stockPeriodicBarFreqs = []StockPeriodicBarFreq{
 	StockPeriodicBarFreqMonth,
 }
 
+// StockFinancialReportType is the report type of a financial statement.
+type StockFinancialReportType string
+
+const (
+	// StockFinancialReportTypeMerged is the latest merged statement, the API default.
+	StockFinancialReportTypeMerged StockFinancialReportType = "1"
+	// StockFinancialReportTypeSingleQuarter is the merged statement of a single quarter.
+	StockFinancialReportTypeSingleQuarter StockFinancialReportType = "2"
+	// StockFinancialReportTypeAdjustedSingleQuarter is the adjusted merged statement of a single quarter.
+	StockFinancialReportTypeAdjustedSingleQuarter StockFinancialReportType = "3"
+	// StockFinancialReportTypeAdjustedMerged is the statement of the previous year published this year.
+	StockFinancialReportTypeAdjustedMerged StockFinancialReportType = "4"
+	// StockFinancialReportTypePreAdjustedMerged is the merged statement before an adjustment.
+	StockFinancialReportTypePreAdjustedMerged StockFinancialReportType = "5"
+	// StockFinancialReportTypeParent is the statement of the parent company.
+	StockFinancialReportTypeParent StockFinancialReportType = "6"
+	// StockFinancialReportTypeParentSingleQuarter is the single quarter statement of the parent company.
+	StockFinancialReportTypeParentSingleQuarter StockFinancialReportType = "7"
+	// StockFinancialReportTypeParentAdjustedSingleQuarter is the adjusted single quarter statement of the parent company.
+	StockFinancialReportTypeParentAdjustedSingleQuarter StockFinancialReportType = "8"
+	// StockFinancialReportTypeParentAdjusted is the adjusted statement of the parent company.
+	StockFinancialReportTypeParentAdjusted StockFinancialReportType = "9"
+	// StockFinancialReportTypeParentPreAdjusted is the statement of the parent company before an adjustment.
+	StockFinancialReportTypeParentPreAdjusted StockFinancialReportType = "10"
+	// StockFinancialReportTypeParentPreAdjustedMerged is the merged statement of the parent company before an adjustment.
+	StockFinancialReportTypeParentPreAdjustedMerged StockFinancialReportType = "11"
+	// StockFinancialReportTypeParentPreAdjustedStatement is the statement of the parent company before a change.
+	StockFinancialReportTypeParentPreAdjustedStatement StockFinancialReportType = "12"
+)
+
+// stockFinancialReportTypes are the report types accepted by the financial statement APIs.
+var stockFinancialReportTypes = []StockFinancialReportType{
+	StockFinancialReportTypeMerged,
+	StockFinancialReportTypeSingleQuarter,
+	StockFinancialReportTypeAdjustedSingleQuarter,
+	StockFinancialReportTypeAdjustedMerged,
+	StockFinancialReportTypePreAdjustedMerged,
+	StockFinancialReportTypeParent,
+	StockFinancialReportTypeParentSingleQuarter,
+	StockFinancialReportTypeParentAdjustedSingleQuarter,
+	StockFinancialReportTypeParentAdjusted,
+	StockFinancialReportTypeParentPreAdjusted,
+	StockFinancialReportTypeParentPreAdjustedMerged,
+	StockFinancialReportTypeParentPreAdjustedStatement,
+}
+
+// StockFinancialCompanyType is the type of the company a financial statement
+// belongs to.
+type StockFinancialCompanyType string
+
+const (
+	// StockFinancialCompanyTypeGeneral is a general industrial or commercial company.
+	StockFinancialCompanyTypeGeneral StockFinancialCompanyType = "1"
+	// StockFinancialCompanyTypeBank is a bank.
+	StockFinancialCompanyTypeBank StockFinancialCompanyType = "2"
+	// StockFinancialCompanyTypeInsurance is an insurance company.
+	StockFinancialCompanyTypeInsurance StockFinancialCompanyType = "3"
+	// StockFinancialCompanyTypeSecurities is a securities company.
+	StockFinancialCompanyTypeSecurities StockFinancialCompanyType = "4"
+	// StockFinancialCompanyTypeDiversifiedFinance is a diversified finance company.
+	StockFinancialCompanyTypeDiversifiedFinance StockFinancialCompanyType = "7"
+)
+
+// stockFinancialCompanyTypes are the company types accepted by the financial statement APIs.
+var stockFinancialCompanyTypes = []StockFinancialCompanyType{
+	StockFinancialCompanyTypeGeneral,
+	StockFinancialCompanyTypeBank,
+	StockFinancialCompanyTypeInsurance,
+	StockFinancialCompanyTypeSecurities,
+	StockFinancialCompanyTypeDiversifiedFinance,
+}
+
 // dateLayout is the date layout of the Tushare APIs, dates are formatted as
 // YYYYMMDD.
 const dateLayout = "20060102"
