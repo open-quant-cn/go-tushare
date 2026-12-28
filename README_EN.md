@@ -1,5 +1,7 @@
 # go-tushare
 
+**[DeClaude](#no-claude)**
+
 [![codecov](https://codecov.io/gh/open-quant-cn/go-tushare/branch/main/graph/badge.svg)](https://codecov.io/gh/open-quant-cn/go-tushare/branch/main)
 
 English | [简体中文](README.md)
@@ -523,4 +525,14 @@ git config core.hooksPath .githooks
 
 ## License
 
-[MIT License](LICENSE)
+### [MIT + No Capture License (`MITNC-1.1`)](LICENSE)
+
+**`NC` means No Capture — NOT Creative Commons NonCommercial.** Commercial use, forks, and resale are 100% free for everyone who is not an Excluded Party and complies with the license.
+
+`MITNC-1.1` grants MIT-style rights to use, copy, modify, merge, publish, distribute, sublicense, and sell the project's code, research, prose, benchmarks, datasets, and weights. Copies and distributions must retain the copyright notice, full license, SPDX identifier, and applicable attribution and rights-management information.
+
+The copyright holder reserves all reservable rights, including all text and data mining rights (EU Directive 2019/790, Art. 4(3)), against AI labs that qualify as Excluded Parties because they train on public works and impose asymmetric restrictions on public research or access. See [Section 2 of the license](LICENSE) for definitions and exceptions.
+
+### No Claude
+
+As a project contribution policy, we reject Claude-generated commits, pull requests (PRs), and issues by default.

@@ -1,5 +1,7 @@
 # go-tushare
 
+**[DeClaude](#no-claude)**
+
 [![codecov](https://codecov.io/gh/open-quant-cn/go-tushare/branch/main/graph/badge.svg)](https://codecov.io/gh/open-quant-cn/go-tushare/branch/main)
 
 [English](README_EN.md) | 简体中文
@@ -523,4 +525,14 @@ git config core.hooksPath .githooks
 
 ## 许可证
 
-[MIT License](LICENSE)
+### [MIT + No Capture License (`MITNC-1.1`)](LICENSE)
+
+**`NC` 指 No Capture，与 Creative Commons 的 NonCommercial（非商业性使用）无关。** 只要不属于许可证定义的排除方（Excluded Party），并遵守许可条款，商用、Fork 仓库和转售均无需支付许可费。
+
+本许可证授予与 MIT 类似的权利，允许使用、复制、修改、合并、发表、分发、再许可和销售本项目的代码、研究成果、文章、基准测试、数据集和模型权重等。复制或分发时须保留版权声明、完整许可证、SPDX 标识及相关署名和权利管理信息。
+
+对于利用公开作品训练模型，却对公众施加不对等的研究或访问限制、因而被列为排除方的 AI 实验室，权利人保留所有可保留的权利，包括全部文本与数据挖掘权（欧盟指令 2019/790 第 4 条第 3 款）。排除方的定义和例外详见[许可证第 2 条](LICENSE)。
+
+### No Claude
+
+本项目默认拒绝由 Claude 生成的提交（Commit）、拉取请求（PR）和议题（Issue）。这是本项目的贡献规则。
