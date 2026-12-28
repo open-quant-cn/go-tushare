@@ -215,7 +215,7 @@ Grouped like the [TuShare documentation](https://tushare.pro/document/2), listin
 | [周/月线复权行情(每日更新)](https://tushare.pro/document/2?doc_id=365) | `stk_week_month_adj` | 2000 | ⬜ |
 | [复权因子](https://tushare.pro/document/2?doc_id=28) | `adj_factor` | 2000 | ✅ |
 | [每日指标](https://tushare.pro/document/2?doc_id=32) | `daily_basic` | 2000 | ✅ |
-| [每日涨跌停价格](https://tushare.pro/document/2?doc_id=183) | `stk_limit` | 2000 | ⬜ |
+| [每日涨跌停价格](https://tushare.pro/document/2?doc_id=183) | `stk_limit` | 2000 | ✅ |
 | [每日停复牌信息](https://tushare.pro/document/2?doc_id=214) | `suspend_d` | 2000 | ⬜ |
 | [备用行情](https://tushare.pro/document/2?doc_id=255) | `bak_daily` | 5000 | ⬜ |
 
