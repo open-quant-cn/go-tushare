@@ -246,7 +246,7 @@ Grouped like the [TuShare documentation](https://tushare.pro/document/2), listin
 | [大宗交易](https://tushare.pro/document/2?doc_id=161) | `block_trade` | 2000 | ✅ |
 | [股东人数](https://tushare.pro/document/2?doc_id=166) | `stk_holdernumber` | 2000 | ✅ |
 | [股东增减持](https://tushare.pro/document/2?doc_id=175) | `stk_holdertrade` | 2000 | ✅ |
-| [股票增发](https://tushare.pro/document/2?doc_id=494) | `stk_seasoned` | 2000 | ⬜ |
+| [股票增发](https://tushare.pro/document/2?doc_id=494) | `stk_seasoned` | 2000 | ✅ |
 | [限售股解禁](https://tushare.pro/document/2?doc_id=160) | `share_float` | 5000 | ⬜ |
 | [个股异常波动](https://tushare.pro/document/2?doc_id=451) | `stk_shock` | 6000 | ⬜ |
 | [个股严重异常波动](https://tushare.pro/document/2?doc_id=452) | `stk_high_shock` | 6000 | ⬜ |
