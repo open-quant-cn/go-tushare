@@ -663,6 +663,9 @@ var apiRateLimits = map[string]RateLimitConfig{
 	// daily allows 50 requests per minute with 120 points and 500 with 5000
 	// points, see https://tushare.pro/document/2?doc_id=27.
 	stockDailyBarAPIName: {RequestsPerMinute: 50},
+	// stk_holdernumber allows 200 requests per minute with the base points, see
+	// https://tushare.pro/document/2?doc_id=166.
+	stockShareholderCountAPIName: {RequestsPerMinute: 200},
 }
 
 // -------------------------------------------------------------------------------------

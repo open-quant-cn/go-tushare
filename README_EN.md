@@ -244,7 +244,7 @@ Grouped like the [TuShare documentation](https://tushare.pro/document/2), listin
 | [股权质押明细数据](https://tushare.pro/document/2?doc_id=111) | `pledge_detail` | 2000 | ✅ |
 | [股票回购](https://tushare.pro/document/2?doc_id=124) | `repurchase` | 2000 | ✅ |
 | [大宗交易](https://tushare.pro/document/2?doc_id=161) | `block_trade` | 2000 | ✅ |
-| [股东人数](https://tushare.pro/document/2?doc_id=166) | `stk_holdernumber` | 2000 | ⬜ |
+| [股东人数](https://tushare.pro/document/2?doc_id=166) | `stk_holdernumber` | 2000 | ✅ |
 | [股东增减持](https://tushare.pro/document/2?doc_id=175) | `stk_holdertrade` | 2000 | ⬜ |
 | [股票增发](https://tushare.pro/document/2?doc_id=494) | `stk_seasoned` | 2000 | ⬜ |
 | [限售股解禁](https://tushare.pro/document/2?doc_id=160) | `share_float` | 5000 | ⬜ |

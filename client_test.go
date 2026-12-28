@@ -577,6 +577,11 @@ func TestResolveRateLimit(t *testing.T) {
 			want:    50,
 		},
 		{
+			name:    "rate limit of the stk_holdernumber api",
+			apiName: stockShareholderCountAPIName,
+			want:    200,
+		},
+		{
 			name:    "options of the request",
 			apiName: stockBasicAPIName,
 			options: RequestOption{RateLimit: &RateLimitConfig{RequestsPerMinute: 5}},
