@@ -217,7 +217,7 @@ Grouped like the [TuShare documentation](https://tushare.pro/document/2), listin
 | [每日指标](https://tushare.pro/document/2?doc_id=32) | `daily_basic` | 2000 | ✅ |
 | [每日涨跌停价格](https://tushare.pro/document/2?doc_id=183) | `stk_limit` | 2000 | ✅ |
 | [每日停复牌信息](https://tushare.pro/document/2?doc_id=214) | `suspend_d` | 2000 | ✅ |
-| [备用行情](https://tushare.pro/document/2?doc_id=255) | `bak_daily` | 5000 | ⬜ |
+| [备用行情](https://tushare.pro/document/2?doc_id=255) | `bak_daily` | 5000 | ✅ |
 
 #### Financials
 | Interface | api_name | Points | Status |
