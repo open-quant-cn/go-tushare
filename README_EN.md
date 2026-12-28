@@ -208,7 +208,7 @@ Grouped like the [TuShare documentation](https://tushare.pro/document/2), listin
 #### Quotes
 | Interface | api_name | Points | Status |
 | --- | --- | --- | --- |
-| [历史日线](https://tushare.pro/document/2?doc_id=27) | `daily` | 120 | ⬜ |
+| [历史日线](https://tushare.pro/document/2?doc_id=27) | `daily` | 120 | ✅ |
 | [周线行情](https://tushare.pro/document/2?doc_id=144) | `weekly` | 2000 | ⬜ |
 | [月线行情](https://tushare.pro/document/2?doc_id=145) | `monthly` | 2000 | ⬜ |
 | [周/月线行情(每日更新)](https://tushare.pro/document/2?doc_id=336) | `stk_weekly_monthly` | 2000 | ⬜ |

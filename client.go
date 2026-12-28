@@ -660,6 +660,9 @@ var apiRateLimits = map[string]RateLimitConfig{
 	// stock_basic allows 50 requests per minute, see
 	// https://tushare.pro/document/2?doc_id=25.
 	stockBasicAPIName: {RequestsPerMinute: 50},
+	// daily allows 50 requests per minute with 120 points and 500 with 5000
+	// points, see https://tushare.pro/document/2?doc_id=27.
+	stockDailyBarAPIName: {RequestsPerMinute: 50},
 }
 
 // -------------------------------------------------------------------------------------
