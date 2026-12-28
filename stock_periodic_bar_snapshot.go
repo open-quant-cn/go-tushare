@@ -7,16 +7,6 @@ import (
 	"strings"
 )
 
-// StockPeriodicBarSnapshotFreq is the frequency of the periodic bars.
-type StockPeriodicBarSnapshotFreq string
-
-const (
-	// StockPeriodicBarSnapshotFreqWeek is a weekly bar.
-	StockPeriodicBarSnapshotFreqWeek StockPeriodicBarSnapshotFreq = "week"
-	// StockPeriodicBarSnapshotFreqMonth is a monthly bar.
-	StockPeriodicBarSnapshotFreqMonth StockPeriodicBarSnapshotFreq = "month"
-)
-
 // Fields of the stk_weekly_monthly response.
 const (
 	StockPeriodicBarSnapshotFieldTSCode    = "ts_code"
@@ -33,12 +23,6 @@ const (
 	StockPeriodicBarSnapshotFieldChange    = "change"
 	StockPeriodicBarSnapshotFieldPctChg    = "pct_chg"
 )
-
-// Frequencies accepted by the stk_weekly_monthly API.
-var stockPeriodicBarSnapshotFreqs = []StockPeriodicBarSnapshotFreq{
-	StockPeriodicBarSnapshotFreqWeek,
-	StockPeriodicBarSnapshotFreqMonth,
-}
 
 // Values accepted by the stk_weekly_monthly API.
 var stockPeriodicBarSnapshotFields = []string{
@@ -73,7 +57,7 @@ type StockPeriodicBarSnapshotParams struct {
 	// EndDate is the last trading day of the range, formatted as YYYYMMDD.
 	EndDate string `json:"end_date,omitempty"`
 	// Freq is the frequency of the bars, it is required.
-	Freq StockPeriodicBarSnapshotFreq `json:"freq,omitempty"`
+	Freq StockPeriodicBarFreq `json:"freq,omitempty"`
 	// Fields limits the returned columns, all default columns are returned when empty.
 	Fields []string `json:"-"`
 }
@@ -95,7 +79,7 @@ func (p *StockPeriodicBarSnapshotParams) validate() error {
 	if p.Freq == "" {
 		return fmt.Errorf("stk_weekly_monthly: freq is required")
 	}
-	if !slices.Contains(stockPeriodicBarSnapshotFreqs, p.Freq) {
+	if !slices.Contains(stockPeriodicBarFreqs, p.Freq) {
 		return fmt.Errorf("stk_weekly_monthly: invalid freq %q", p.Freq)
 	}
 	for _, field := range p.Fields {
@@ -109,19 +93,19 @@ func (p *StockPeriodicBarSnapshotParams) validate() error {
 
 // StockPeriodicBarSnapshotItem is one row of the stk_weekly_monthly response.
 type StockPeriodicBarSnapshotItem struct {
-	TSCode    string                       `json:"ts_code"`
-	TradeDate string                       `json:"trade_date"`
-	EndDate   string                       `json:"end_date"`
-	Freq      StockPeriodicBarSnapshotFreq `json:"freq"`
-	Open      float64                      `json:"open"`
-	High      float64                      `json:"high"`
-	Low       float64                      `json:"low"`
-	Close     float64                      `json:"close"`
-	PreClose  float64                      `json:"pre_close"`
-	Vol       float64                      `json:"vol"`
-	Amount    float64                      `json:"amount"`
-	Change    float64                      `json:"change"`
-	PctChg    float64                      `json:"pct_chg"`
+	TSCode    string               `json:"ts_code"`
+	TradeDate string               `json:"trade_date"`
+	EndDate   string               `json:"end_date"`
+	Freq      StockPeriodicBarFreq `json:"freq"`
+	Open      float64              `json:"open"`
+	High      float64              `json:"high"`
+	Low       float64              `json:"low"`
+	Close     float64              `json:"close"`
+	PreClose  float64              `json:"pre_close"`
+	Vol       float64              `json:"vol"`
+	Amount    float64              `json:"amount"`
+	Change    float64              `json:"change"`
+	PctChg    float64              `json:"pct_chg"`
 }
 
 // StockPeriodicBarSnapshotList is a list of stk_weekly_monthly rows.

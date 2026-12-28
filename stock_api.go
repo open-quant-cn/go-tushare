@@ -43,6 +43,23 @@ const (
 	ExchangeINE Exchange = "INE"
 )
 
+// StockPeriodicBarFreq is the frequency of the bars returned by the weekly and
+// monthly quote APIs.
+type StockPeriodicBarFreq string
+
+const (
+	// StockPeriodicBarFreqWeek is a weekly bar.
+	StockPeriodicBarFreqWeek StockPeriodicBarFreq = "week"
+	// StockPeriodicBarFreqMonth is a monthly bar.
+	StockPeriodicBarFreqMonth StockPeriodicBarFreq = "month"
+)
+
+// stockPeriodicBarFreqs are the frequencies accepted by the periodic bar APIs.
+var stockPeriodicBarFreqs = []StockPeriodicBarFreq{
+	StockPeriodicBarFreqWeek,
+	StockPeriodicBarFreqMonth,
+}
+
 // dateLayout is the date layout of the Tushare APIs, dates are formatted as
 // YYYYMMDD.
 const dateLayout = "20060102"

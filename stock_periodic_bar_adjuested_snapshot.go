@@ -7,16 +7,6 @@ import (
 	"strings"
 )
 
-// StockPeriodicBarAdjuestedSnapshotFreq is the frequency of the periodic bars.
-type StockPeriodicBarAdjuestedSnapshotFreq string
-
-const (
-	// StockPeriodicBarAdjuestedSnapshotFreqWeek is a weekly bar.
-	StockPeriodicBarAdjuestedSnapshotFreqWeek StockPeriodicBarAdjuestedSnapshotFreq = "week"
-	// StockPeriodicBarAdjuestedSnapshotFreqMonth is a monthly bar.
-	StockPeriodicBarAdjuestedSnapshotFreqMonth StockPeriodicBarAdjuestedSnapshotFreq = "month"
-)
-
 // Fields of the stk_week_month_adj response.
 const (
 	StockPeriodicBarAdjuestedSnapshotFieldTSCode    = "ts_code"
@@ -41,12 +31,6 @@ const (
 	StockPeriodicBarAdjuestedSnapshotFieldChange    = "change"
 	StockPeriodicBarAdjuestedSnapshotFieldPctChg    = "pct_chg"
 )
-
-// Frequencies accepted by the stk_week_month_adj API.
-var stockPeriodicBarAdjuestedSnapshotFreqs = []StockPeriodicBarAdjuestedSnapshotFreq{
-	StockPeriodicBarAdjuestedSnapshotFreqWeek,
-	StockPeriodicBarAdjuestedSnapshotFreqMonth,
-}
 
 // Values accepted by the stk_week_month_adj API.
 var stockPeriodicBarAdjuestedSnapshotFields = []string{
@@ -90,7 +74,7 @@ type StockPeriodicBarAdjuestedSnapshotParams struct {
 	// EndDate is the last trading day of the range, formatted as YYYYMMDD.
 	EndDate string `json:"end_date,omitempty"`
 	// Freq is the frequency of the bars, it is required.
-	Freq StockPeriodicBarAdjuestedSnapshotFreq `json:"freq,omitempty"`
+	Freq StockPeriodicBarFreq `json:"freq,omitempty"`
 	// Fields limits the returned columns, all default columns are returned when empty.
 	Fields []string `json:"-"`
 }
@@ -112,7 +96,7 @@ func (p *StockPeriodicBarAdjuestedSnapshotParams) validate() error {
 	if p.Freq == "" {
 		return fmt.Errorf("stk_week_month_adj: freq is required")
 	}
-	if !slices.Contains(stockPeriodicBarAdjuestedSnapshotFreqs, p.Freq) {
+	if !slices.Contains(stockPeriodicBarFreqs, p.Freq) {
 		return fmt.Errorf("stk_week_month_adj: invalid freq %q", p.Freq)
 	}
 	for _, field := range p.Fields {
@@ -127,27 +111,27 @@ func (p *StockPeriodicBarAdjuestedSnapshotParams) validate() error {
 // StockPeriodicBarAdjuestedSnapshotItem is one row of the stk_week_month_adj
 // response.
 type StockPeriodicBarAdjuestedSnapshotItem struct {
-	TSCode    string                                `json:"ts_code"`
-	TradeDate string                                `json:"trade_date"`
-	EndDate   string                                `json:"end_date"`
-	Freq      StockPeriodicBarAdjuestedSnapshotFreq `json:"freq"`
-	Open      float64                               `json:"open"`
-	High      float64                               `json:"high"`
-	Low       float64                               `json:"low"`
-	Close     float64                               `json:"close"`
-	PreClose  float64                               `json:"pre_close"`
-	OpenQFQ   float64                               `json:"open_qfq"`
-	HighQFQ   float64                               `json:"high_qfq"`
-	LowQFQ    float64                               `json:"low_qfq"`
-	CloseQFQ  float64                               `json:"close_qfq"`
-	OpenHFQ   float64                               `json:"open_hfq"`
-	HighHFQ   float64                               `json:"high_hfq"`
-	LowHFQ    float64                               `json:"low_hfq"`
-	CloseHFQ  float64                               `json:"close_hfq"`
-	Vol       float64                               `json:"vol"`
-	Amount    float64                               `json:"amount"`
-	Change    float64                               `json:"change"`
-	PctChg    float64                               `json:"pct_chg"`
+	TSCode    string               `json:"ts_code"`
+	TradeDate string               `json:"trade_date"`
+	EndDate   string               `json:"end_date"`
+	Freq      StockPeriodicBarFreq `json:"freq"`
+	Open      float64              `json:"open"`
+	High      float64              `json:"high"`
+	Low       float64              `json:"low"`
+	Close     float64              `json:"close"`
+	PreClose  float64              `json:"pre_close"`
+	OpenQFQ   float64              `json:"open_qfq"`
+	HighQFQ   float64              `json:"high_qfq"`
+	LowQFQ    float64              `json:"low_qfq"`
+	CloseQFQ  float64              `json:"close_qfq"`
+	OpenHFQ   float64              `json:"open_hfq"`
+	HighHFQ   float64              `json:"high_hfq"`
+	LowHFQ    float64              `json:"low_hfq"`
+	CloseHFQ  float64              `json:"close_hfq"`
+	Vol       float64              `json:"vol"`
+	Amount    float64              `json:"amount"`
+	Change    float64              `json:"change"`
+	PctChg    float64              `json:"pct_chg"`
 }
 
 // StockPeriodicBarAdjuestedSnapshotList is a list of stk_week_month_adj rows.

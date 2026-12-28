@@ -24,7 +24,7 @@ func TestStockPeriodicBarSnapshot(t *testing.T) {
 
 	items, err := api.PeriodicBarSnapshot(context.Background(), &StockPeriodicBarSnapshotParams{
 		TradeDate: "20251024",
-		Freq:      StockPeriodicBarSnapshotFreqWeek,
+		Freq:      StockPeriodicBarFreqWeek,
 		Fields: []string{
 			StockPeriodicBarSnapshotFieldTSCode,
 			StockPeriodicBarSnapshotFieldTradeDate,
@@ -76,8 +76,8 @@ func TestStockPeriodicBarSnapshot(t *testing.T) {
 	if first.TradeDate != "20251024" {
 		t.Errorf("expected trade_date %q, got %q", "20251024", first.TradeDate)
 	}
-	if first.Freq != StockPeriodicBarSnapshotFreqWeek {
-		t.Errorf("expected freq %q, got %q", StockPeriodicBarSnapshotFreqWeek, first.Freq)
+	if first.Freq != StockPeriodicBarFreqWeek {
+		t.Errorf("expected freq %q, got %q", StockPeriodicBarFreqWeek, first.Freq)
 	}
 	if first.Close != 11.68 {
 		t.Errorf("expected close %v, got %v", 11.68, first.Close)
@@ -106,7 +106,7 @@ func TestStockPeriodicBarSnapshotAllFields(t *testing.T) {
 
 	items, err := api.PeriodicBarSnapshot(context.Background(), &StockPeriodicBarSnapshotParams{
 		TSCode: "600137.SH",
-		Freq:   StockPeriodicBarSnapshotFreqWeek,
+		Freq:   StockPeriodicBarFreqWeek,
 		Fields: stockPeriodicBarSnapshotFields,
 	})
 	if err != nil {
@@ -126,7 +126,7 @@ func TestStockPeriodicBarSnapshotAllFields(t *testing.T) {
 		TSCode:    "600137.SH",
 		TradeDate: "20251024",
 		EndDate:   "20251023",
-		Freq:      StockPeriodicBarSnapshotFreqWeek,
+		Freq:      StockPeriodicBarFreqWeek,
 		Open:      10.5,
 		High:      11.86,
 		Low:       10.42,
@@ -149,7 +149,7 @@ func TestStockPeriodicBarSnapshotAPIError(t *testing.T) {
 	})
 
 	_, err := api.PeriodicBarSnapshot(context.Background(), &StockPeriodicBarSnapshotParams{
-		Freq: StockPeriodicBarSnapshotFreqMonth,
+		Freq: StockPeriodicBarFreqMonth,
 	})
 
 	var apiErr *APIError
@@ -169,7 +169,7 @@ func TestStockPeriodicBarSnapshotWithoutData(t *testing.T) {
 	})
 
 	items, err := api.PeriodicBarSnapshot(context.Background(), &StockPeriodicBarSnapshotParams{
-		Freq: StockPeriodicBarSnapshotFreqMonth,
+		Freq: StockPeriodicBarFreqMonth,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
@@ -197,7 +197,7 @@ func TestStockPeriodicBarSnapshotAllParams(t *testing.T) {
 		TradeDate: "20251024",
 		StartDate: "20251001",
 		EndDate:   "20251024",
-		Freq:      StockPeriodicBarSnapshotFreqWeek,
+		Freq:      StockPeriodicBarFreqWeek,
 	}); err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
@@ -236,17 +236,17 @@ func TestStockPeriodicBarSnapshotInvalidParams(t *testing.T) {
 		{"missing freq", &StockPeriodicBarSnapshotParams{TSCode: "600137.SH"}},
 		{"unknown freq", &StockPeriodicBarSnapshotParams{Freq: "weekly"}},
 		{"uppercase freq", &StockPeriodicBarSnapshotParams{Freq: "WEEK"}},
-		{"ts_code without suffix", &StockPeriodicBarSnapshotParams{TSCode: "600137", Freq: StockPeriodicBarSnapshotFreqWeek}},
-		{"ts_code with an unknown suffix", &StockPeriodicBarSnapshotParams{TSCode: "600137.HK", Freq: StockPeriodicBarSnapshotFreqWeek}},
-		{"ts_code with a space", &StockPeriodicBarSnapshotParams{TSCode: "600137.SH, 600236.SH", Freq: StockPeriodicBarSnapshotFreqWeek}},
-		{"trade_date with dashes", &StockPeriodicBarSnapshotParams{TradeDate: "2025-10-24", Freq: StockPeriodicBarSnapshotFreqWeek}},
-		{"trade_date out of the calendar", &StockPeriodicBarSnapshotParams{TradeDate: "20251032", Freq: StockPeriodicBarSnapshotFreqWeek}},
-		{"start_date with dashes", &StockPeriodicBarSnapshotParams{StartDate: "2025-10-01", Freq: StockPeriodicBarSnapshotFreqWeek}},
-		{"start_date out of the calendar", &StockPeriodicBarSnapshotParams{StartDate: "20251032", Freq: StockPeriodicBarSnapshotFreqWeek}},
-		{"end_date with dashes", &StockPeriodicBarSnapshotParams{EndDate: "2025-10-24", Freq: StockPeriodicBarSnapshotFreqWeek}},
-		{"end_date out of the calendar", &StockPeriodicBarSnapshotParams{EndDate: "20251032", Freq: StockPeriodicBarSnapshotFreqWeek}},
-		{"unknown field", &StockPeriodicBarSnapshotParams{Freq: StockPeriodicBarSnapshotFreqWeek, Fields: []string{StockPeriodicBarSnapshotFieldClose, "close_qfq"}}},
-		{"empty field", &StockPeriodicBarSnapshotParams{Freq: StockPeriodicBarSnapshotFreqWeek, Fields: []string{""}}},
+		{"ts_code without suffix", &StockPeriodicBarSnapshotParams{TSCode: "600137", Freq: StockPeriodicBarFreqWeek}},
+		{"ts_code with an unknown suffix", &StockPeriodicBarSnapshotParams{TSCode: "600137.HK", Freq: StockPeriodicBarFreqWeek}},
+		{"ts_code with a space", &StockPeriodicBarSnapshotParams{TSCode: "600137.SH, 600236.SH", Freq: StockPeriodicBarFreqWeek}},
+		{"trade_date with dashes", &StockPeriodicBarSnapshotParams{TradeDate: "2025-10-24", Freq: StockPeriodicBarFreqWeek}},
+		{"trade_date out of the calendar", &StockPeriodicBarSnapshotParams{TradeDate: "20251032", Freq: StockPeriodicBarFreqWeek}},
+		{"start_date with dashes", &StockPeriodicBarSnapshotParams{StartDate: "2025-10-01", Freq: StockPeriodicBarFreqWeek}},
+		{"start_date out of the calendar", &StockPeriodicBarSnapshotParams{StartDate: "20251032", Freq: StockPeriodicBarFreqWeek}},
+		{"end_date with dashes", &StockPeriodicBarSnapshotParams{EndDate: "2025-10-24", Freq: StockPeriodicBarFreqWeek}},
+		{"end_date out of the calendar", &StockPeriodicBarSnapshotParams{EndDate: "20251032", Freq: StockPeriodicBarFreqWeek}},
+		{"unknown field", &StockPeriodicBarSnapshotParams{Freq: StockPeriodicBarFreqWeek, Fields: []string{StockPeriodicBarSnapshotFieldClose, "close_qfq"}}},
+		{"empty field", &StockPeriodicBarSnapshotParams{Freq: StockPeriodicBarFreqWeek, Fields: []string{""}}},
 	}
 
 	for _, tt := range tests {
@@ -289,7 +289,7 @@ func TestStockPeriodicBarSnapshotInvalidRequestOption(t *testing.T) {
 		},
 	}
 
-	params := &StockPeriodicBarSnapshotParams{Freq: StockPeriodicBarSnapshotFreqWeek}
+	params := &StockPeriodicBarSnapshotParams{Freq: StockPeriodicBarFreqWeek}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -325,7 +325,7 @@ func TestStockPeriodicBarSnapshotDoesNotPaginate(t *testing.T) {
 
 	if _, err := api.PeriodicBarSnapshot(context.Background(), &StockPeriodicBarSnapshotParams{
 		TSCode: "600137.SH",
-		Freq:   StockPeriodicBarSnapshotFreqWeek,
+		Freq:   StockPeriodicBarFreqWeek,
 	}, &RequestOption{RateLimit: &RateLimitConfig{}}); err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
@@ -348,7 +348,7 @@ func TestStockPeriodicBarSnapshotDecodeError(t *testing.T) {
 	})
 
 	items, err := api.PeriodicBarSnapshot(context.Background(), &StockPeriodicBarSnapshotParams{
-		Freq: StockPeriodicBarSnapshotFreqWeek,
+		Freq: StockPeriodicBarFreqWeek,
 	})
 	if err == nil {
 		t.Fatal("expected an error")
@@ -372,7 +372,7 @@ func TestStockPeriodicBarSnapshotParamsJSON(t *testing.T) {
 				TradeDate: "20251024",
 				StartDate: "20251001",
 				EndDate:   "20251024",
-				Freq:      StockPeriodicBarSnapshotFreqMonth,
+				Freq:      StockPeriodicBarFreqMonth,
 				Fields:    []string{StockPeriodicBarSnapshotFieldClose, StockPeriodicBarSnapshotFieldPctChg},
 			},
 			want: `{"ts_code":"600137.SH","trade_date":"20251024","start_date":"20251001","end_date":"20251024","freq":"month"}`,
