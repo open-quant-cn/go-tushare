@@ -238,7 +238,7 @@ Grouped like the [TuShare documentation](https://tushare.pro/document/2), listin
 #### Reference Data
 | Interface | api_name | Points | Status |
 | --- | --- | --- | --- |
-| [前十大股东](https://tushare.pro/document/2?doc_id=61) | `top10_holders` | 2000 | ⬜ |
+| [前十大股东](https://tushare.pro/document/2?doc_id=61) | `top10_holders` | 2000 | ✅ |
 | [前十大流通股东](https://tushare.pro/document/2?doc_id=62) | `top10_floatholders` | 2000 | ⬜ |
 | [股权质押统计数据](https://tushare.pro/document/2?doc_id=110) | `pledge_stat` | 2000 | ⬜ |
 | [股权质押明细数据](https://tushare.pro/document/2?doc_id=111) | `pledge_detail` | 2000 | ⬜ |
