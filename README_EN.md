@@ -231,7 +231,7 @@ Grouped like the [TuShare documentation](https://tushare.pro/document/2), listin
 | [业绩快报](https://tushare.pro/document/2?doc_id=46) | `express` | 2000 | ✅ |
 | [分红送股数据](https://tushare.pro/document/2?doc_id=103) | `dividend` | 2000 | ✅ |
 | [财务指标数据](https://tushare.pro/document/2?doc_id=79) | `fina_indicator` | 2000 | ✅ |
-| [财务审计意见](https://tushare.pro/document/2?doc_id=80) | `fina_audit` | 2000 | ⬜ |
+| [财务审计意见](https://tushare.pro/document/2?doc_id=80) | `fina_audit` | 2000 | ✅ |
 | [主营业务构成](https://tushare.pro/document/2?doc_id=81) | `fina_mainbz` | 2000 | ⬜ |
 | [财报披露日期表](https://tushare.pro/document/2?doc_id=162) | `disclosure_date` | 2000 | ⬜ |
 
