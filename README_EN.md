@@ -225,7 +225,7 @@ Grouped like the [TuShare documentation](https://tushare.pro/document/2), listin
 | Interface | api_name | Points | Status |
 | --- | --- | --- | --- |
 | [利润表](https://tushare.pro/document/2?doc_id=33) | `income` | 2000 | ✅ |
-| [资产负债表](https://tushare.pro/document/2?doc_id=36) | `balancesheet` | 2000 | ⬜ |
+| [资产负债表](https://tushare.pro/document/2?doc_id=36) | `balancesheet` | 2000 | ✅ |
 | [现金流量表](https://tushare.pro/document/2?doc_id=44) | `cashflow` | 2000 | ⬜ |
 | [业绩预告](https://tushare.pro/document/2?doc_id=45) | `forecast` | 2000 | ⬜ |
 | [业绩快报](https://tushare.pro/document/2?doc_id=46) | `express` | 2000 | ⬜ |
