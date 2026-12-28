@@ -249,10 +249,13 @@ func TestStockDailyBarExtendedInvalidParams(t *testing.T) {
 		{"ts_code with a space", &StockDailyBarExtendedParams{TSCode: "300605.SZ, 301017.SZ"}},
 		{"trade_date with dashes", &StockDailyBarExtendedParams{TradeDate: "2021-10-12"}},
 		{"trade_date out of the calendar", &StockDailyBarExtendedParams{TradeDate: "20211032"}},
+		{"trade_date before the first date", &StockDailyBarExtendedParams{TradeDate: "20161231"}},
 		{"start_date with dashes", &StockDailyBarExtendedParams{StartDate: "2021-10-01"}},
 		{"start_date out of the calendar", &StockDailyBarExtendedParams{StartDate: "20211032"}},
+		{"start_date before the first date", &StockDailyBarExtendedParams{StartDate: "20161231"}},
 		{"end_date with dashes", &StockDailyBarExtendedParams{EndDate: "2021-10-12"}},
 		{"end_date out of the calendar", &StockDailyBarExtendedParams{EndDate: "20211032"}},
+		{"end_date before the first date", &StockDailyBarExtendedParams{EndDate: "20161231"}},
 		{"unknown field", &StockDailyBarExtendedParams{Fields: []string{StockDailyBarExtendedFieldClose, "turnover_rate"}}},
 		{"empty field", &StockDailyBarExtendedParams{Fields: []string{""}}},
 	}
@@ -267,6 +270,24 @@ func TestStockDailyBarExtendedInvalidParams(t *testing.T) {
 
 	if got := calls.Load(); got != 0 {
 		t.Fatalf("expected no request to be sent, got %d", got)
+	}
+}
+
+func TestStockDailyBarExtendedMinDate(t *testing.T) {
+	var calls atomic.Int32
+
+	api := newStockTestAPI(t, func(w http.ResponseWriter, _ *http.Request) {
+		calls.Add(1)
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(`{"code":0,"msg":null,"data":null}`))
+	})
+
+	if _, err := api.DailyBarExtended(context.Background(), &StockDailyBarExtendedParams{TradeDate: stockDailyBarExtendedMinDate}); err != nil {
+		t.Fatalf("expected %s to be accepted, got %v", stockDailyBarExtendedMinDate, err)
+	}
+
+	if got := calls.Load(); got != 1 {
+		t.Fatalf("expected 1 request, got %d", got)
 	}
 }
 

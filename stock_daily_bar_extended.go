@@ -85,6 +85,11 @@ const stockDailyBarExtendedAPIName = "bak_daily"
 // returns at most 7000 rows per call.
 const stockDailyBarExtendedPageSize = 7000
 
+// stockDailyBarExtendedMinDate is the first date the API has data for. The API
+// documents that its data starts around the middle of 2017, so the dates
+// before 20170101 cannot be fetched.
+const stockDailyBarExtendedMinDate = "20170101"
+
 // StockDailyBarExtendedParams holds the input parameters of the bak_daily API.
 type StockDailyBarExtendedParams struct {
 	// TSCode is the TS stock code, a single code or several codes separated by commas.
@@ -99,18 +104,32 @@ type StockDailyBarExtendedParams struct {
 	Fields []string `json:"-"`
 }
 
+// validateDailyBarExtendedDate checks that a date parameter of the API is
+// empty, a real date formatted as YYYYMMDD and not earlier than the first
+// date the API has data for.
+func validateDailyBarExtendedDate(name, value string) error {
+	if err := validateDate(stockDailyBarExtendedAPIName, name, value); err != nil {
+		return err
+	}
+	if value != "" && value < stockDailyBarExtendedMinDate {
+		return fmt.Errorf("bak_daily: %s %q is earlier than %s", name, value, stockDailyBarExtendedMinDate)
+	}
+
+	return nil
+}
+
 // validate checks the parameters against the values accepted by the API.
 func (p *StockDailyBarExtendedParams) validate() error {
 	if p.TSCode != "" && !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("bak_daily: invalid ts_code %q", p.TSCode)
 	}
-	if err := validateDate(stockDailyBarExtendedAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDailyBarExtendedDate("trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockDailyBarExtendedAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDailyBarExtendedDate("start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockDailyBarExtendedAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDailyBarExtendedDate("end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
@@ -174,9 +193,10 @@ type stockDailyBarExtendedRequestParams struct {
 // API: bak_daily, see https://tushare.pro/document/2?doc_id=255.
 // The API requires 5000 points and returns at most 7000 rows per call with no
 // limit on the total, the range can be narrowed with start_date and end_date.
-// The request is paginated with 7000 rows per page, and it documents no
-// frequency limit, so every page falls back to the base rate limit of the
-// client.
+// It documents that its data starts around the middle of 2017, so the dates
+// before 20170101 are rejected. The request is paginated with 7000 rows per
+// page, and it documents no frequency limit, so every page falls back to the
+// base rate limit of the client.
 //
 // The options of the request override the retry and rate limit configuration
 // of the client.
