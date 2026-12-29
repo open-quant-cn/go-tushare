@@ -328,7 +328,7 @@ Grouped like the [TuShare documentation](https://tushare.pro/document/2), listin
 | [ETF份额规模](https://tushare.pro/document/2?doc_id=408) | `etf_share_size` | 8000 | ✅ |
 | [每日篮子组合(沪市PCF）](https://tushare.pro/document/2?doc_id=471) | `etf_sh_cons` | 8000 | ✅ |
 | [每日篮子组合(深市PCF）](https://tushare.pro/document/2?doc_id=472) | `etf_sz_cons` | 8000 | ✅ |
-| [ETF申赎清单明细(沪市)](https://tushare.pro/document/2?doc_id=535) | `etf_bs_sh_detail` | 8000 | ⬜ |
+| [ETF申赎清单明细(沪市)](https://tushare.pro/document/2?doc_id=535) | `etf_bs_sh_detail` | 8000 | ✅ |
 | [ETF申赎清单明细(深市)](https://tushare.pro/document/2?doc_id=536) | `etf_bs_sz_detail` | 8000 | ⬜ |
 
 ### [Indices](https://tushare.pro/document/2?doc_id=93) (18)
