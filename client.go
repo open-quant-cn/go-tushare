@@ -693,6 +693,9 @@ var apiRateLimits = map[string]RateLimitConfig{
 	// fund_factor_pro allows 30 requests per minute with 5000 points and 500 with
 	// 8000 points, see https://tushare.pro/document/2?doc_id=359.
 	fundProDailyTechFactorsAPIName: {RequestsPerMinute: 30},
+	// idx_factor_pro allows 30 requests per minute with 5000 points and 500 with
+	// 8000 points, see https://tushare.pro/document/2?doc_id=358.
+	indexDailyTechnicalFactorsAPIName: {RequestsPerMinute: 30},
 }
 
 // -------------------------------------------------------------------------------------

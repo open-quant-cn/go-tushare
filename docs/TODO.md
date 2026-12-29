@@ -30,6 +30,7 @@
 | `kpl_list` | [doc_id=347](https://tushare.pro/document/2?doc_id=347) | 5000 积分每分钟 200 次；8000 积分以上每分钟 500 次 |
 | `etf_basic` | [doc_id=385](https://tushare.pro/document/2?doc_id=385) | 5000 积分未给出每分钟限额；8000 积分每分钟 500 次 |
 | `fund_factor_pro` | [doc_id=359](https://tushare.pro/document/2?doc_id=359) | 5000 积分每分钟 30 次；8000 积分以上每分钟 500 次 |
+| `idx_factor_pro` | [doc_id=358](https://tushare.pro/document/2?doc_id=358) | 5000 积分每分钟 30 次；8000 积分以上每分钟 500 次 |
 
 ### 需要的能力（方案待定）
 
