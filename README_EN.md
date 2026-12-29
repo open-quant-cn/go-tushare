@@ -305,7 +305,7 @@ Grouped like the [TuShare documentation](https://tushare.pro/document/2), listin
 | [DC概念板块分类](https://tushare.pro/document/2?doc_id=362) | `dc_index` | 6000 | ✅ |
 | [DC概念板块成分](https://tushare.pro/document/2?doc_id=363) | `dc_member` | 6000 | ✅ |
 | [DC概念板块行情](https://tushare.pro/document/2?doc_id=382) | `dc_daily` | 6000 | ✅ |
-| [THS热榜](https://tushare.pro/document/2?doc_id=320) | `ths_hot` | 6000 | ⬜ |
+| [THS热榜](https://tushare.pro/document/2?doc_id=320) | `ths_hot` | 6000 | ✅ |
 | [TDX概念板块分类](https://tushare.pro/document/2?doc_id=376) | `tdx_index` | 6000 | ✅ |
 | [TDX概念板块成分](https://tushare.pro/document/2?doc_id=377) | `tdx_member` | 6000 | ✅ |
 | [TDX概念板块行情](https://tushare.pro/document/2?doc_id=378) | `tdx_daily` | 6000 | ✅ |
