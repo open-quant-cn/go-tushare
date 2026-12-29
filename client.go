@@ -705,6 +705,10 @@ var apiRateLimits = map[string]RateLimitConfig{
 	// idx_anns allows 50 requests per minute and 1000 requests per day, see
 	// https://tushare.pro/document/2?doc_id=460.
 	indexProviderAnnouncementAPIName: {RequestsPerMinute: 50},
+	// shibor_lpr allows 500 requests per minute with 5000 points, the base
+	// points document no requests per minute and 50 are assumed, see
+	// https://tushare.pro/document/2?doc_id=151.
+	cnlprAPIName: {RequestsPerMinute: 50},
 }
 
 // -------------------------------------------------------------------------------------

@@ -33,7 +33,7 @@
 | `fund_factor_pro` | [doc_id=359](https://tushare.pro/document/2?doc_id=359) | 5000 积分每分钟 30 次；8000 积分以上每分钟 500 次 |
 | `idx_factor_pro` | [doc_id=358](https://tushare.pro/document/2?doc_id=358) | 5000 积分每分钟 30 次；8000 积分以上每分钟 500 次 |
 | `fund_portfolio` | [doc_id=121](https://tushare.pro/document/2?doc_id=121) | 5000 积分每分钟 200 次；8000 积分以上每分钟 500 次 |
-| `shibor_lpr` | [doc_id=151](https://tushare.pro/document/2?doc_id=151) | 120 积分未给出每分钟限额；5000 积分每分钟 500 次 |
+| `shibor_lpr` | [doc_id=151](https://tushare.pro/document/2?doc_id=151) | 120 积分未给出每分钟限额，按 50 次配置；5000 积分每分钟 500 次 |
 
 ### 需要的能力（方案待定）
 
@@ -45,3 +45,4 @@
 
 - 文档给了每分钟限额的接口，照常配进 `apiRateLimits`，取最低档位的数值（`daily` 50 次、`cyq_chips` 200 次、`stk_holdernumber` 200 次）。
 - 只有按天限额、或高档位没给数值的接口，不配 `apiRateLimits`，限额要求写在方法注释里。
+- 基础档没给每分钟限额、按经验值配置的接口（`shibor_lpr` 按 50 次），在 `apiRateLimits` 的注释里写明是假设值。

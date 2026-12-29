@@ -647,6 +647,11 @@ func TestResolveRateLimit(t *testing.T) {
 			want:    50,
 		},
 		{
+			name:    "rate limit of the shibor_lpr api",
+			apiName: cnlprAPIName,
+			want:    50,
+		},
+		{
 			name:    "options of the request",
 			apiName: stockBasicAPIName,
 			options: RequestOption{RateLimit: &RateLimitConfig{RequestsPerMinute: 5}},

@@ -74,9 +74,9 @@ type CNLPRList []*CNLPRItem
 // API: shibor_lpr, see https://tushare.pro/document/2?doc_id=151.
 // The API requires 120 points, the formal access requires 5000 points and
 // allows 500 requests per minute, the base points document no requests per
-// minute, so the request falls back to the base rate limit of the client. It
-// returns at most 4000 rows per request and documents no limit and offset, so
-// the request is not paginated.
+// minute and 50 requests per minute are assumed for them. It returns at most
+// 4000 rows per request and documents no limit and offset, so the request is
+// not paginated.
 //
 // The options of the request override the retry and rate limit configuration
 // of the client.
