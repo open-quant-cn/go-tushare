@@ -459,7 +459,7 @@ Grouped like the [TuShare documentation](https://tushare.pro/document/2), listin
 | Interface | api_name | Points | Status |
 | --- | --- | --- | --- |
 | [国债收益率曲线利率](https://tushare.pro/document/2?doc_id=219) | `us_tycr` | 120 | ✅ |
-| [国债实际收益率曲线利率](https://tushare.pro/document/2?doc_id=220) | `us_trycr` | 120 | ⬜ |
+| [国债实际收益率曲线利率](https://tushare.pro/document/2?doc_id=220) | `us_trycr` | 120 | ✅ |
 | [短期国债利率](https://tushare.pro/document/2?doc_id=221) | `us_tbr` | 120 | ⬜ |
 | [国债长期利率](https://tushare.pro/document/2?doc_id=222) | `us_tltr` | 120 | ⬜ |
 | [国债长期利率平均值](https://tushare.pro/document/2?doc_id=223) | `us_trltr` | 120 | ⬜ |
