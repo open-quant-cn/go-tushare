@@ -437,7 +437,7 @@ Grouped like the [TuShare documentation](https://tushare.pro/document/2), listin
 #### China Macro / Price Indices
 | Interface | api_name | Points | Status |
 | --- | --- | --- | --- |
-| [居民消费价格指数（CPI）](https://tushare.pro/document/2?doc_id=228) | `cn_cpi` | 600 | ⬜ |
+| [居民消费价格指数（CPI）](https://tushare.pro/document/2?doc_id=228) | `cn_cpi` | 600 | ✅ |
 | [工业生产者出厂价格指数（PPI）](https://tushare.pro/document/2?doc_id=245) | `cn_ppi` | 600 | ⬜ |
 
 #### China Macro / Finance / Money Supply
