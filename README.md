@@ -369,7 +369,7 @@ stocks, err := api.Stock.StockBasic(ctx, params, &tushare.RequestOption{
 ### [债券专题](https://tushare.pro/document/2?doc_id=184)（15）
 | 接口 | api_name | 积分 | 状态 |
 | --- | --- | --- | --- |
-| [柜台流通式债券报价](https://tushare.pro/document/2?doc_id=322) | `bc_otcqt` | 500 | ⬜ |
+| [柜台流通式债券报价](https://tushare.pro/document/2?doc_id=322) | `bc_otcqt` | 500 | ✅ |
 | [柜台流通式债券最优报价](https://tushare.pro/document/2?doc_id=323) | `bc_bestotcqt` | 500 | ⬜ |
 | [可转债历史日线](https://tushare.pro/document/2?doc_id=187) | `cb_daily` | 2000 | ✅ |
 | [可转债基础信息](https://tushare.pro/document/2?doc_id=185) | `cb_basic` | 2000 | ✅ |
