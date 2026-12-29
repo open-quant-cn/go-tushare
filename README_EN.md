@@ -389,7 +389,7 @@ Grouped like the [TuShare documentation](https://tushare.pro/document/2), listin
 | Interface | api_name | Points | Status |
 | --- | --- | --- | --- |
 | [人民币汇率中间价](https://tushare.pro/document/2?doc_id=517) | `fx_midrate` | 2000 | ⬜ |
-| [外汇基础信息（海外）](https://tushare.pro/document/2?doc_id=178) | `fx_obasic` | 2000 | ⬜ |
+| [外汇基础信息（海外）](https://tushare.pro/document/2?doc_id=178) | `fx_obasic` | 2000 | ✅ |
 | [外汇日线行情](https://tushare.pro/document/2?doc_id=179) | `fx_daily` | 2000 | ⬜ |
 
 #### Official Reserves
