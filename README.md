@@ -493,7 +493,7 @@ stocks, err := api.Stock.StockBasic(ctx, params, &tushare.RequestOption{
 | [韩国基金资金流](https://tushare.pro/document/2?doc_id=513) | `fund_flow_kofia` | 5000 | ✅ |
 | [韩国货币市场基金MMF](https://tushare.pro/document/2?doc_id=514) | `fund_mmf_kofia` | 5000 | ✅ |
 | [韩国海外投资基金规模](https://tushare.pro/document/2?doc_id=516) | `fund_overseas_kofia` | 5000 | ✅ |
-| [韩国分销渠道划分的销售余额](https://tushare.pro/document/2?doc_id=515) | `fund_sales_kofia` | 5000 | ⬜ |
+| [韩国分销渠道划分的销售余额](https://tushare.pro/document/2?doc_id=515) | `fund_sales_kofia` | 5000 | ✅ |
 
 ### [大模型语料](https://tushare.pro/document/2?doc_id=142)（1）
 | 接口 | api_name | 积分 | 状态 |
