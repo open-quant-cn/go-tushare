@@ -323,7 +323,7 @@ Grouped like the [TuShare documentation](https://tushare.pro/document/2), listin
 | [ETF每日涨跌停价格](https://tushare.pro/document/2?doc_id=491) | `etf_limit` | 2000 | ✅ |
 | [ETF基本信息](https://tushare.pro/document/2?doc_id=385) | `etf_basic` | 5000 | ✅ |
 | [ETF日线行情](https://tushare.pro/document/2?doc_id=127) | `fund_daily` | 5000 | ✅ |
-| [技术面因子(专业版)](https://tushare.pro/document/2?doc_id=359) | `fund_factor_pro` | 5000 | ⬜ |
+| [技术面因子(专业版)](https://tushare.pro/document/2?doc_id=359) | `fund_factor_pro` | 5000 | ✅ |
 | [ETF跟踪指数](https://tushare.pro/document/2?doc_id=386) | `etf_index` | 8000 | ⬜ |
 | [ETF份额规模](https://tushare.pro/document/2?doc_id=408) | `etf_share_size` | 8000 | ⬜ |
 | [每日篮子组合(沪市PCF）](https://tushare.pro/document/2?doc_id=471) | `etf_sh_cons` | 8000 | ⬜ |

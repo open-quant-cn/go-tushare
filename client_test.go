@@ -622,6 +622,11 @@ func TestResolveRateLimit(t *testing.T) {
 			want:    200,
 		},
 		{
+			name:    "rate limit of the fund_factor_pro api",
+			apiName: fundProDailyTechFactorsAPIName,
+			want:    30,
+		},
+		{
 			name:    "options of the request",
 			apiName: stockBasicAPIName,
 			options: RequestOption{RateLimit: &RateLimitConfig{RequestsPerMinute: 5}},
