@@ -422,7 +422,7 @@ stocks, err := api.Stock.StockBasic(ctx, params, &tushare.RequestOption{
 | 接口 | api_name | 积分 | 状态 |
 | --- | --- | --- | --- |
 | [Shibor利率](https://tushare.pro/document/2?doc_id=149) | `shibor` | 120 | ✅ |
-| [Shibor报价数据](https://tushare.pro/document/2?doc_id=150) | `shibor_quote` | 120 | ⬜ |
+| [Shibor报价数据](https://tushare.pro/document/2?doc_id=150) | `shibor_quote` | 120 | ✅ |
 | [LPR贷款基础利率](https://tushare.pro/document/2?doc_id=151) | `shibor_lpr` | 120 | ⬜ |
 | [Libor利率](https://tushare.pro/document/2?doc_id=152) | `libor` | 120 | ⬜ |
 | [Hibor利率](https://tushare.pro/document/2?doc_id=153) | `hibor` | 120 | ⬜ |
