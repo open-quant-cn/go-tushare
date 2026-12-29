@@ -408,7 +408,7 @@ stocks, err := api.Stock.StockBasic(ctx, params, &tushare.RequestOption{
 ### [美股数据](https://tushare.pro/document/2?doc_id=251)（3）
 | 接口 | api_name | 积分 | 状态 |
 | --- | --- | --- | --- |
-| [美股基础信息](https://tushare.pro/document/2?doc_id=252) | `us_basic` | 120 | ⬜ |
+| [美股基础信息](https://tushare.pro/document/2?doc_id=252) | `us_basic` | 120 | ✅ |
 | [美股交易日历](https://tushare.pro/document/2?doc_id=253) | `us_tradecal` | 5000 | ⬜ |
 | [美股ETF列表](https://tushare.pro/document/2?doc_id=504) | `us_etf_basic` | 5000 | ⬜ |
 
