@@ -12,6 +12,8 @@ type APIClient struct {
 	Bond BondAPI
 	// Macro holds the macroeconomic APIs.
 	Macro MacroAPI
+	// Forex holds the foreign exchange APIs.
+	Forex ForexAPI
 
 	client *Client
 }
@@ -29,6 +31,7 @@ func New(config ClientConfig, opts ...ClientOption) (*APIClient, error) {
 		Index:  NewIndexAPI(client),
 		Bond:   NewBondAPI(client),
 		Macro:  NewMacroAPI(client),
+		Forex:  NewForexAPI(client),
 		client: client,
 	}, nil
 }
