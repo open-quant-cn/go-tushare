@@ -17,7 +17,7 @@ const (
 	FXBasicFieldMaxUnit         = "max_unit"
 	FXBasicFieldPip             = "pip"
 	FXBasicFieldPipCost         = "pip_cost"
-	FXBasicFieldTragetSpread    = "traget_spread"
+	FXBasicFieldTargetSpread    = "traget_spread"
 	FXBasicFieldMinStopDistance = "min_stop_distance"
 	FXBasicFieldTradingHours    = "trading_hours"
 	FXBasicFieldBreakTime       = "break_time"
@@ -33,7 +33,7 @@ var fxBasicFields = []string{
 	FXBasicFieldMaxUnit,
 	FXBasicFieldPip,
 	FXBasicFieldPipCost,
-	FXBasicFieldTragetSpread,
+	FXBasicFieldTargetSpread,
 	FXBasicFieldMinStopDistance,
 	FXBasicFieldTradingHours,
 	FXBasicFieldBreakTime,
@@ -105,7 +105,7 @@ type FXBasicItem struct {
 	MaxUnit         float64 `json:"max_unit"`
 	Pip             float64 `json:"pip"`
 	PipCost         float64 `json:"pip_cost"`
-	TragetSpread    float64 `json:"traget_spread"`
+	TargetSpread    float64 `json:"traget_spread"`
 	MinStopDistance float64 `json:"min_stop_distance"`
 	TradingHours    string  `json:"trading_hours"`
 	BreakTime       string  `json:"break_time"`

@@ -151,7 +151,7 @@ func TestFXBasicAllFields(t *testing.T) {
 		MaxUnit:         6.5,
 		Pip:             7.5,
 		PipCost:         8.5,
-		TragetSpread:    9.5,
+		TargetSpread:    9.5,
 		MinStopDistance: 10.5,
 		TradingHours:    "trading_hours",
 		BreakTime:       "break_time",
