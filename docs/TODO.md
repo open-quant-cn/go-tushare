@@ -17,6 +17,7 @@
 | `cyq_chips` | [doc_id=294](https://tushare.pro/document/2?doc_id=294) | 5000 积分每天 20000 次，且每分钟 200 次；10000 积分每天 200000 次；15000 积分不限总量 |
 | `limit_list_d` | [doc_id=298](https://tushare.pro/document/2?doc_id=298) | 5000 积分每天 10000 次；8000 积分以上不限总量 |
 | `kpl_list` | [doc_id=347](https://tushare.pro/document/2?doc_id=347) | 5000 积分每天 10000 次；8000 积分以上不限总量 |
+| `idx_anns` | [doc_id=460](https://tushare.pro/document/2?doc_id=460) | 每天 1000 次，且每分钟 50 次 |
 
 ### 2. 区分积分档位
 

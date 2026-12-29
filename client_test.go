@@ -632,6 +632,11 @@ func TestResolveRateLimit(t *testing.T) {
 			want:    30,
 		},
 		{
+			name:    "rate limit of the idx_anns api",
+			apiName: indexProviderAnnouncementAPIName,
+			want:    50,
+		},
+		{
 			name:    "options of the request",
 			apiName: stockBasicAPIName,
 			options: RequestOption{RateLimit: &RateLimitConfig{RequestsPerMinute: 5}},
