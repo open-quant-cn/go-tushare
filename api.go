@@ -14,6 +14,8 @@ type APIClient struct {
 	Macro MacroAPI
 	// Forex holds the foreign exchange APIs.
 	Forex ForexAPI
+	// Corpus holds the large model corpus APIs.
+	Corpus CorpusAPI
 
 	client *Client
 }
@@ -32,6 +34,7 @@ func New(config ClientConfig, opts ...ClientOption) (*APIClient, error) {
 		Bond:   NewBondAPI(client),
 		Macro:  NewMacroAPI(client),
 		Forex:  NewForexAPI(client),
+		Corpus: NewCorpusAPI(client),
 		client: client,
 	}, nil
 }
