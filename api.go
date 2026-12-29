@@ -4,6 +4,8 @@ package tushare
 type APIClient struct {
 	// Stock holds the stock APIs.
 	Stock StockAPI
+	// Fund holds the fund APIs.
+	Fund FundAPI
 
 	client *Client
 }
@@ -17,6 +19,7 @@ func New(config ClientConfig, opts ...ClientOption) (*APIClient, error) {
 
 	return &APIClient{
 		Stock:  NewStockAPI(client),
+		Fund:   NewFundAPI(client),
 		client: client,
 	}, nil
 }
