@@ -320,7 +320,7 @@ Grouped like the [TuShare documentation](https://tushare.pro/document/2), listin
 | Interface | api_name | Points | Status |
 | --- | --- | --- | --- |
 | [ETF复权因子](https://tushare.pro/document/2?doc_id=199) | `fund_adj` | 2000 | ✅ |
-| [ETF每日涨跌停价格](https://tushare.pro/document/2?doc_id=491) | `etf_limit` | 2000 | ⬜ |
+| [ETF每日涨跌停价格](https://tushare.pro/document/2?doc_id=491) | `etf_limit` | 2000 | ✅ |
 | [ETF基本信息](https://tushare.pro/document/2?doc_id=385) | `etf_basic` | 5000 | ⬜ |
 | [ETF日线行情](https://tushare.pro/document/2?doc_id=127) | `fund_daily` | 5000 | ⬜ |
 | [技术面因子(专业版)](https://tushare.pro/document/2?doc_id=359) | `fund_factor_pro` | 5000 | ⬜ |
