@@ -261,7 +261,7 @@ Grouped like the [TuShare documentation](https://tushare.pro/document/2), listin
 | [每日筹码及胜率](https://tushare.pro/document/2?doc_id=293) | `cyq_perf` | 5000 | ✅ |
 | [每日筹码分布](https://tushare.pro/document/2?doc_id=294) | `cyq_chips` | 5000 | ✅ |
 | [AH股比价](https://tushare.pro/document/2?doc_id=399) | `stk_ah_comparison` | 5000 | ✅ |
-| [机构调研数据](https://tushare.pro/document/2?doc_id=275) | `stk_surv` | 5000 | ⬜ |
+| [机构调研数据](https://tushare.pro/document/2?doc_id=275) | `stk_surv` | 5000 | ✅ |
 | [神奇九转指标](https://tushare.pro/document/2?doc_id=364) | `stk_nineturn` | 6000 | ⬜ |
 | [券商月度金股](https://tushare.pro/document/2?doc_id=267) | `broker_recommend` | 6000 | ⬜ |
 
