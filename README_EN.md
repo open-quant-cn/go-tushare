@@ -443,7 +443,7 @@ Grouped like the [TuShare documentation](https://tushare.pro/document/2), listin
 #### China Macro / Finance / Money Supply
 | Interface | api_name | Points | Status |
 | --- | --- | --- | --- |
-| [货币供应量（月）](https://tushare.pro/document/2?doc_id=242) | `cn_m` | 600 | ⬜ |
+| [货币供应量（月）](https://tushare.pro/document/2?doc_id=242) | `cn_m` | 600 | ✅ |
 
 #### China Macro / Finance / Social Financing
 | Interface | api_name | Points | Status |

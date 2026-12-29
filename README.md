@@ -443,7 +443,7 @@ stocks, err := api.Stock.StockBasic(ctx, params, &tushare.RequestOption{
 #### 国内宏观 / 金融 / 货币供应量
 | 接口 | api_name | 积分 | 状态 |
 | --- | --- | --- | --- |
-| [货币供应量（月）](https://tushare.pro/document/2?doc_id=242) | `cn_m` | 600 | ⬜ |
+| [货币供应量（月）](https://tushare.pro/document/2?doc_id=242) | `cn_m` | 600 | ✅ |
 
 #### 国内宏观 / 金融 / 社会融资
 | 接口 | api_name | 积分 | 状态 |
