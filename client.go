@@ -678,6 +678,9 @@ var apiRateLimits = map[string]RateLimitConfig{
 	// kpl_list allows 200 requests per minute with 5000 points and 500 with 8000
 	// points, see https://tushare.pro/document/2?doc_id=347.
 	stockDailyPriceLimitListKPLAPIName: {RequestsPerMinute: 200},
+	// limit_list_ths allows 500 requests per minute with 8000 points, see
+	// https://tushare.pro/document/2?doc_id=355.
+	stockDailyPriceLimitListTHSAPIName: {RequestsPerMinute: 500},
 }
 
 // -------------------------------------------------------------------------------------

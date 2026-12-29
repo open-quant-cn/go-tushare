@@ -602,6 +602,11 @@ func TestResolveRateLimit(t *testing.T) {
 			want:    200,
 		},
 		{
+			name:    "rate limit of the limit_list_ths api",
+			apiName: stockDailyPriceLimitListTHSAPIName,
+			want:    500,
+		},
+		{
 			name:    "options of the request",
 			apiName: stockBasicAPIName,
 			options: RequestOption{RateLimit: &RateLimitConfig{RequestsPerMinute: 5}},
