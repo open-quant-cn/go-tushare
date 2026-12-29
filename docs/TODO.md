@@ -28,6 +28,7 @@
 | `report_rc`、`cyq_perf`、`cyq_chips` | 见上表 | 按天限额同样按档位区分 |
 | `limit_list_d` | [doc_id=298](https://tushare.pro/document/2?doc_id=298) | 5000 积分每分钟 200 次；8000 积分以上每分钟 500 次 |
 | `kpl_list` | [doc_id=347](https://tushare.pro/document/2?doc_id=347) | 5000 积分每分钟 200 次；8000 积分以上每分钟 500 次 |
+| `etf_basic` | [doc_id=385](https://tushare.pro/document/2?doc_id=385) | 5000 积分未给出每分钟限额；8000 积分每分钟 500 次 |
 
 ### 需要的能力（方案待定）
 
