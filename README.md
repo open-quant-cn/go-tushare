@@ -319,7 +319,7 @@ stocks, err := api.Stock.StockBasic(ctx, params, &tushare.RequestOption{
 ### [ETF专题](https://tushare.pro/document/2?doc_id=384)（11）
 | 接口 | api_name | 积分 | 状态 |
 | --- | --- | --- | --- |
-| [ETF复权因子](https://tushare.pro/document/2?doc_id=199) | `fund_adj` | 2000 | ⬜ |
+| [ETF复权因子](https://tushare.pro/document/2?doc_id=199) | `fund_adj` | 2000 | ✅ |
 | [ETF每日涨跌停价格](https://tushare.pro/document/2?doc_id=491) | `etf_limit` | 2000 | ⬜ |
 | [ETF基本信息](https://tushare.pro/document/2?doc_id=385) | `etf_basic` | 5000 | ⬜ |
 | [ETF日线行情](https://tushare.pro/document/2?doc_id=127) | `fund_daily` | 5000 | ⬜ |
