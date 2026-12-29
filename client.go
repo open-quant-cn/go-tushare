@@ -684,6 +684,9 @@ var apiRateLimits = map[string]RateLimitConfig{
 	// limit_step allows 500 requests per minute with 8000 points, see
 	// https://tushare.pro/document/2?doc_id=356.
 	stockDailyPriceLimitUpLadderAPIName: {RequestsPerMinute: 500},
+	// limit_cpt_list allows 500 requests per minute with 8000 points, see
+	// https://tushare.pro/document/2?doc_id=357.
+	stockDailyPriceLimitUpSectorListAPIName: {RequestsPerMinute: 500},
 }
 
 // -------------------------------------------------------------------------------------
