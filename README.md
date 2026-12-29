@@ -313,7 +313,7 @@ stocks, err := api.Stock.StockBasic(ctx, params, &tushare.RequestOption{
 | [THS涨跌停榜单](https://tushare.pro/document/2?doc_id=355) | `limit_list_ths` | 8000 | ✅ |
 | [涨停股票连板天梯](https://tushare.pro/document/2?doc_id=356) | `limit_step` | 8000 | ✅ |
 | [涨停最强板块统计](https://tushare.pro/document/2?doc_id=357) | `limit_cpt_list` | 8000 | ✅ |
-| [DC热榜](https://tushare.pro/document/2?doc_id=321) | `dc_hot` | 8000 | ⬜ |
+| [DC热榜](https://tushare.pro/document/2?doc_id=321) | `dc_hot` | 8000 | ✅ |
 | [游资交易每日明细](https://tushare.pro/document/2?doc_id=312) | `hm_detail` | 10000 | ⬜ |
 
 ### [ETF专题](https://tushare.pro/document/2?doc_id=384)（11）
