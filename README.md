@@ -283,7 +283,7 @@ stocks, err := api.Stock.StockBasic(ctx, params, &tushare.RequestOption{
 | [个股资金流向](https://tushare.pro/document/2?doc_id=170) | `moneyflow` | 2000 | ✅ |
 | [个股资金流向（DC）](https://tushare.pro/document/2?doc_id=349) | `moneyflow_dc` | 5000 | ✅ |
 | [个股资金流向（THS）](https://tushare.pro/document/2?doc_id=348) | `moneyflow_ths` | 6000 | ✅ |
-| [板块资金流向（THS)](https://tushare.pro/document/2?doc_id=371) | `moneyflow_cnt_ths` | 6000 | ⬜ |
+| [板块资金流向（THS)](https://tushare.pro/document/2?doc_id=371) | `moneyflow_cnt_ths` | 6000 | ✅ |
 | [行业资金流向（THS）](https://tushare.pro/document/2?doc_id=343) | `moneyflow_ind_ths` | 6000 | ⬜ |
 | [板块资金流向（DC）](https://tushare.pro/document/2?doc_id=344) | `moneyflow_ind_dc` | 6000 | ⬜ |
 
