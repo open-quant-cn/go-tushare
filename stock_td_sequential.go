@@ -46,24 +46,22 @@ var stockTDSequentialFields = []string{
 // rate limit declared by the API in apiRateLimits.
 const stockTDSequentialAPIName = "stk_nineturn"
 
-// stockTDSequentialDateTimeLayouts are the layouts accepted by the date and
-// time parameters of the stk_nineturn API.
-var stockTDSequentialDateTimeLayouts = []string{"2006-01-02 15:04:05", "2006-01-02"}
+// stockTDSequentialDateTimeLayout is the layout of the date and time
+// parameters of the stk_nineturn API.
+const stockTDSequentialDateTimeLayout = "2006-01-02 15:04:05"
 
 // validateTDSequentialDateTime checks that a date and time parameter of the
 // stk_nineturn API is empty or a real date and time, formatted as
-// YYYY-MM-DD HH:MM:SS, a date without the time is accepted too.
+// YYYY-MM-DD HH:MM:SS.
 func validateTDSequentialDateTime(name, value string) error {
 	if value == "" {
 		return nil
 	}
-	for _, layout := range stockTDSequentialDateTimeLayouts {
-		if _, err := time.Parse(layout, value); err == nil {
-			return nil
-		}
+	if _, err := time.Parse(stockTDSequentialDateTimeLayout, value); err != nil {
+		return fmt.Errorf("%s: invalid %s %q, expected YYYY-MM-DD HH:MM:SS", stockTDSequentialAPIName, name, value)
 	}
 
-	return fmt.Errorf("%s: invalid %s %q, expected YYYY-MM-DD HH:MM:SS", stockTDSequentialAPIName, name, value)
+	return nil
 }
 
 // StockTDSequentialFreq is the frequency of the nine turn indicator.
