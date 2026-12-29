@@ -690,6 +690,9 @@ var apiRateLimits = map[string]RateLimitConfig{
 	// ths_member allows 200 requests per minute with 6000 points, see
 	// https://tushare.pro/document/2?doc_id=261.
 	stockSectorMemberTHSAPIName: {RequestsPerMinute: 200},
+	// fund_portfolio allows 200 requests per minute with 5000 points and 500 with
+	// 8000 points, see https://tushare.pro/document/2?doc_id=121.
+	fundHoldingAPIName: {RequestsPerMinute: 200},
 	// fund_factor_pro allows 30 requests per minute with 5000 points and 500 with
 	// 8000 points, see https://tushare.pro/document/2?doc_id=359.
 	fundProDailyTechFactorsAPIName: {RequestsPerMinute: 30},
