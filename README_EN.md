@@ -292,7 +292,7 @@ Grouped like the [TuShare documentation](https://tushare.pro/document/2), listin
 | --- | --- | --- | --- |
 | [龙虎榜每日统计单](https://tushare.pro/document/2?doc_id=106) | `top_list` | 2000 | ✅ |
 | [龙虎榜机构交易单](https://tushare.pro/document/2?doc_id=107) | `top_inst` | 5000 | ✅ |
-| [涨跌停和炸板数据](https://tushare.pro/document/2?doc_id=298) | `limit_list_d` | 5000 | ⬜ |
+| [涨跌停和炸板数据](https://tushare.pro/document/2?doc_id=298) | `limit_list_d` | 5000 | ✅ |
 | [市场游资最全名录](https://tushare.pro/document/2?doc_id=311) | `hm_list` | 5000 | ⬜ |
 | [榜单数据（KP）](https://tushare.pro/document/2?doc_id=347) | `kpl_list` | 5000 | ⬜ |
 | [题材成分（KP）](https://tushare.pro/document/2?doc_id=351) | `kpl_concept_cons` | 5000 | ⬜ |

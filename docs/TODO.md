@@ -15,6 +15,7 @@
 | `report_rc` | [doc_id=292](https://tushare.pro/document/2?doc_id=292) | 2000 积分试用每天 10 次；8000 积分每天 100000 次；10000 积分以上不限总量 |
 | `cyq_perf` | [doc_id=293](https://tushare.pro/document/2?doc_id=293) | 5000 积分每天 20000 次；10000 积分每天 200000 次；15000 积分不限总量 |
 | `cyq_chips` | [doc_id=294](https://tushare.pro/document/2?doc_id=294) | 5000 积分每天 20000 次，且每分钟 200 次；10000 积分每天 200000 次；15000 积分不限总量 |
+| `limit_list_d` | [doc_id=298](https://tushare.pro/document/2?doc_id=298) | 5000 积分每天 10000 次；8000 积分以上不限总量 |
 
 ### 2. 区分积分档位
 
@@ -24,6 +25,7 @@
 | --- | --- | --- |
 | `daily` | [doc_id=27](https://tushare.pro/document/2?doc_id=27) | 120 积分每分钟 50 次；5000 积分每分钟 500 次 |
 | `report_rc`、`cyq_perf`、`cyq_chips` | 见上表 | 按天限额同样按档位区分 |
+| `limit_list_d` | [doc_id=298](https://tushare.pro/document/2?doc_id=298) | 5000 积分每分钟 200 次；8000 积分以上每分钟 500 次 |
 
 ### 需要的能力（方案待定）
 

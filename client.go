@@ -672,6 +672,9 @@ var apiRateLimits = map[string]RateLimitConfig{
 	// slb_len allows 200 requests per minute with 2000 points, see
 	// https://tushare.pro/document/2?doc_id=331.
 	stockDailyMarginRefinancingSummaryAPIName: {RequestsPerMinute: 200},
+	// limit_list_d allows 200 requests per minute with 5000 points and 500 with
+	// 8000 points, see https://tushare.pro/document/2?doc_id=298.
+	stockDailyPriceLimitListAPIName: {RequestsPerMinute: 200},
 }
 
 // -------------------------------------------------------------------------------------
