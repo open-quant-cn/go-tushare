@@ -582,6 +582,11 @@ func TestResolveRateLimit(t *testing.T) {
 			want:    200,
 		},
 		{
+			name:    "rate limit of the cyq_chips api",
+			apiName: stockDailyChipDistributionAPIName,
+			want:    200,
+		},
+		{
 			name:    "options of the request",
 			apiName: stockBasicAPIName,
 			options: RequestOption{RateLimit: &RateLimitConfig{RequestsPerMinute: 5}},
