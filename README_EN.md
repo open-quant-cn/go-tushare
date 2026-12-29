@@ -279,7 +279,7 @@ Grouped like the [TuShare documentation](https://tushare.pro/document/2), listin
 #### Money Flow
 | Interface | api_name | Points | Status |
 | --- | --- | --- | --- |
-| [大盘资金流向（DC）](https://tushare.pro/document/2?doc_id=345) | `moneyflow_mkt_dc` | 120 | ⬜ |
+| [大盘资金流向（DC）](https://tushare.pro/document/2?doc_id=345) | `moneyflow_mkt_dc` | 120 | ✅ |
 | [个股资金流向](https://tushare.pro/document/2?doc_id=170) | `moneyflow` | 2000 | ⬜ |
 | [个股资金流向（DC）](https://tushare.pro/document/2?doc_id=349) | `moneyflow_dc` | 5000 | ⬜ |
 | [个股资金流向（THS）](https://tushare.pro/document/2?doc_id=348) | `moneyflow_ths` | 6000 | ⬜ |
