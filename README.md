@@ -475,7 +475,7 @@ stocks, err := api.Stock.StockBasic(ctx, params, &tushare.RequestOption{
 | [美国劳工统计局BLS](https://tushare.pro/document/2?doc_id=526) | `us_unemployment` | 5000 | ✅ |
 | [美国零售销售月度变化](https://tushare.pro/document/2?doc_id=527) | `us_rs` | 5000 | ✅ |
 | [美国新房开工数量](https://tushare.pro/document/2?doc_id=528) | `us_hs` | 5000 | ✅ |
-| [美国新发建筑许可](https://tushare.pro/document/2?doc_id=531) | `us_bp` | 5000 | ⬜ |
+| [美国新发建筑许可](https://tushare.pro/document/2?doc_id=531) | `us_bp` | 5000 | ✅ |
 | [美国职位空缺与劳动力流动调查](https://tushare.pro/document/2?doc_id=533) | `us_job_offers` | 5000 | ⬜ |
 
 #### 国际宏观 / 美国价格指数
