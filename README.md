@@ -268,7 +268,7 @@ stocks, err := api.Stock.StockBasic(ctx, params, &tushare.RequestOption{
 #### 两融及转融通
 | 接口 | api_name | 积分 | 状态 |
 | --- | --- | --- | --- |
-| [融资融券交易汇总](https://tushare.pro/document/2?doc_id=58) | `margin` | 2000 | ⬜ |
+| [融资融券交易汇总](https://tushare.pro/document/2?doc_id=58) | `margin` | 2000 | ✅ |
 | [融资融券交易明细](https://tushare.pro/document/2?doc_id=59) | `margin_detail` | 2000 | ⬜ |
 | [融资融券标的（盘前）](https://tushare.pro/document/2?doc_id=326) | `margin_secs` | 2000 | ⬜ |
 | [转融资交易汇总](https://tushare.pro/document/2?doc_id=331) | `slb_len` | 2000 | ⬜ |
