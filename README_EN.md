@@ -467,7 +467,7 @@ Grouped like the [TuShare documentation](https://tushare.pro/document/2), listin
 #### Global Macro / US Sentiment
 | Interface | api_name | Points | Status |
 | --- | --- | --- | --- |
-| [采购经理人指数](https://tushare.pro/document/2?doc_id=524) | `us_pmi` | 5000 | ⬜ |
+| [采购经理人指数](https://tushare.pro/document/2?doc_id=524) | `us_pmi` | 5000 | ✅ |
 
 #### Global Macro / US National Accounts
 | Interface | api_name | Points | Status |
