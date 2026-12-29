@@ -481,7 +481,7 @@ Grouped like the [TuShare documentation](https://tushare.pro/document/2), listin
 #### Global Macro / US Price Indices
 | Interface | api_name | Points | Status |
 | --- | --- | --- | --- |
-| [美国生产者价格指数](https://tushare.pro/document/2?doc_id=532) | `us_ppi` | 5000 | ⬜ |
+| [美国生产者价格指数](https://tushare.pro/document/2?doc_id=532) | `us_ppi` | 5000 | ✅ |
 
 #### Global Macro / Korea
 | Interface | api_name | Points | Status |

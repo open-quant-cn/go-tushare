@@ -481,7 +481,7 @@ stocks, err := api.Stock.StockBasic(ctx, params, &tushare.RequestOption{
 #### 国际宏观 / 美国价格指数
 | 接口 | api_name | 积分 | 状态 |
 | --- | --- | --- | --- |
-| [美国生产者价格指数](https://tushare.pro/document/2?doc_id=532) | `us_ppi` | 5000 | ⬜ |
+| [美国生产者价格指数](https://tushare.pro/document/2?doc_id=532) | `us_ppi` | 5000 | ✅ |
 
 #### 国际宏观 / 韩国市场
 | 接口 | api_name | 积分 | 状态 |
