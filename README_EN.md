@@ -359,7 +359,7 @@ Grouped like the [TuShare documentation](https://tushare.pro/document/2), listin
 | [基金分红](https://tushare.pro/document/2?doc_id=120) | `fund_div` | 400 | ⬜ |
 | [基金经理](https://tushare.pro/document/2?doc_id=208) | `fund_manager` | 500 | ⬜ |
 | [基金管理人](https://tushare.pro/document/2?doc_id=118) | `fund_company` | 1500 | ⬜ |
-| [基金列表](https://tushare.pro/document/2?doc_id=19) | `fund_basic` | 2000 | ⬜ |
+| [基金列表](https://tushare.pro/document/2?doc_id=19) | `fund_basic` | 2000 | ✅ |
 | [基金规模](https://tushare.pro/document/2?doc_id=207) | `fund_share` | 2000 | ⬜ |
 | [基金净值](https://tushare.pro/document/2?doc_id=119) | `fund_nav` | 2000 | ⬜ |
 | [基金业绩基准](https://tushare.pro/document/2?doc_id=462) | `mkt_idx_bmk` | 5000 | ⬜ |
