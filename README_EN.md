@@ -416,7 +416,7 @@ Grouped like the [TuShare documentation](https://tushare.pro/document/2), listin
 #### China Macro
 | Interface | api_name | Points | Status |
 | --- | --- | --- | --- |
-| [中国经济数据发布日程](https://tushare.pro/document/2?doc_id=461) | `cn_schedule` | 2000 | ⬜ |
+| [中国经济数据发布日程](https://tushare.pro/document/2?doc_id=461) | `cn_schedule` | 2000 | ✅ |
 
 #### China Macro / Interest Rates
 | Interface | api_name | Points | Status |

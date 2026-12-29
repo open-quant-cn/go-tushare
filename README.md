@@ -416,7 +416,7 @@ stocks, err := api.Stock.StockBasic(ctx, params, &tushare.RequestOption{
 #### 国内宏观
 | 接口 | api_name | 积分 | 状态 |
 | --- | --- | --- | --- |
-| [中国经济数据发布日程](https://tushare.pro/document/2?doc_id=461) | `cn_schedule` | 2000 | ⬜ |
+| [中国经济数据发布日程](https://tushare.pro/document/2?doc_id=461) | `cn_schedule` | 2000 | ✅ |
 
 #### 国内宏观 / 利率数据
 | 接口 | api_name | 积分 | 状态 |
