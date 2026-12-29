@@ -432,7 +432,7 @@ Grouped like the [TuShare documentation](https://tushare.pro/document/2), listin
 #### China Macro / National Accounts
 | Interface | api_name | Points | Status |
 | --- | --- | --- | --- |
-| [国内生产总值（GDP）](https://tushare.pro/document/2?doc_id=227) | `cn_gdp` | 600 | ⬜ |
+| [国内生产总值（GDP）](https://tushare.pro/document/2?doc_id=227) | `cn_gdp` | 600 | ✅ |
 
 #### China Macro / Price Indices
 | Interface | api_name | Points | Status |

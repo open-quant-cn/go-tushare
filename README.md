@@ -432,7 +432,7 @@ stocks, err := api.Stock.StockBasic(ctx, params, &tushare.RequestOption{
 #### 国内宏观 / 国民经济
 | 接口 | api_name | 积分 | 状态 |
 | --- | --- | --- | --- |
-| [国内生产总值（GDP）](https://tushare.pro/document/2?doc_id=227) | `cn_gdp` | 600 | ⬜ |
+| [国内生产总值（GDP）](https://tushare.pro/document/2?doc_id=227) | `cn_gdp` | 600 | ✅ |
 
 #### 国内宏观 / 价格指数
 | 接口 | api_name | 积分 | 状态 |
