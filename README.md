@@ -498,7 +498,7 @@ stocks, err := api.Stock.StockBasic(ctx, params, &tushare.RequestOption{
 ### [大模型语料](https://tushare.pro/document/2?doc_id=142)（1）
 | 接口 | api_name | 积分 | 状态 |
 | --- | --- | --- | --- |
-| [金融科技发展奖获奖](https://tushare.pro/document/2?doc_id=534) | `fintech_award` | 免费 | ⬜ |
+| [金融科技发展奖获奖](https://tushare.pro/document/2?doc_id=534) | `fintech_award` | 免费 | ✅ |
 
 ## 未列入的接口
 

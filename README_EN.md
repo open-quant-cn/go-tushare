@@ -498,7 +498,7 @@ Grouped like the [TuShare documentation](https://tushare.pro/document/2), listin
 ### [LLM Corpus](https://tushare.pro/document/2?doc_id=142) (1)
 | Interface | api_name | Points | Status |
 | --- | --- | --- | --- |
-| [金融科技发展奖获奖](https://tushare.pro/document/2?doc_id=534) | `fintech_award` | Free | ⬜ |
+| [金融科技发展奖获奖](https://tushare.pro/document/2?doc_id=534) | `fintech_award` | Free | ✅ |
 
 ## Interfaces not listed
 
