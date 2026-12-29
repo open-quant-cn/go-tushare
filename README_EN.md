@@ -409,7 +409,7 @@ Grouped like the [TuShare documentation](https://tushare.pro/document/2), listin
 | Interface | api_name | Points | Status |
 | --- | --- | --- | --- |
 | [美股基础信息](https://tushare.pro/document/2?doc_id=252) | `us_basic` | 120 | ✅ |
-| [美股交易日历](https://tushare.pro/document/2?doc_id=253) | `us_tradecal` | 5000 | ⬜ |
+| [美股交易日历](https://tushare.pro/document/2?doc_id=253) | `us_tradecal` | 5000 | ✅ |
 | [美股ETF列表](https://tushare.pro/document/2?doc_id=504) | `us_etf_basic` | 5000 | ⬜ |
 
 ### [Macroeconomics](https://tushare.pro/document/2?doc_id=147) (34)
