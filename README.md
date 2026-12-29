@@ -349,7 +349,7 @@ stocks, err := api.Stock.StockBasic(ctx, params, &tushare.RequestOption{
 | [中信行业指数日行情](https://tushare.pro/document/2?doc_id=308) | `ci_daily` | 5000 | ✅ |
 | [指数技术面因子(专业版)](https://tushare.pro/document/2?doc_id=358) | `idx_factor_pro` | 5000 | ✅ |
 | [美股恐慌指数行情](https://tushare.pro/document/2?doc_id=498) | `vix_index` | 5000 | ✅ |
-| [国际主要指数](https://tushare.pro/document/2?doc_id=211) | `index_global` | 6000 | ⬜ |
+| [国际主要指数](https://tushare.pro/document/2?doc_id=211) | `index_global` | 6000 | ✅ |
 | [指数公司公告](https://tushare.pro/document/2?doc_id=460) | `idx_anns` | 6000 | ⬜ |
 | [中信指数日度成分权重](https://tushare.pro/document/2?doc_id=518) | `ci_index_weight_d` | 10000 | ✅ |
 
