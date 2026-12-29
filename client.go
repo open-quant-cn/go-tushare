@@ -279,25 +279,60 @@ func hasMoreRows(res *Response, request Request) bool {
 // rate limiter, so the limit travels in the context of the request.
 func (c *Client) applyRequestRateLimit(ctx context.Context, request Request, options RequestOption) context.Context {
 	rateLimit := c.resolveRateLimit(request.APIName, options)
-	if rateLimit.RequestsPerMinute == 0 {
+	if rateLimit.RequestsPerMinute == 0 && rateLimit.RequestsPerDay == 0 {
 		return ctx
 	}
 
-	return withRateLimit(ctx, request.APIName, rateLimit.RequestsPerMinute)
+	return withRateLimit(ctx, request.APIName, rateLimit)
 }
 
 // resolveRateLimit returns the rate limit that applies to a request: the
-// options of the request first, then the limit declared by the API, then the
-// base rate limit of the client.
+// options of the request first, then the tier of the API the points of the
+// client reach, then the base rate limit of the client.
 func (c *Client) resolveRateLimit(apiName string, options RequestOption) RateLimitConfig {
+	resolved := c.resolveAPIRateLimit(apiName)
+
 	if options.RateLimit != nil {
-		return *options.RateLimit
-	}
-	if rateLimit, ok := apiRateLimits[apiName]; ok && rateLimit.RequestsPerMinute > 0 {
-		return rateLimit
+		// An empty configuration turns both limits off, a positive value
+		// overrides a single limit and a zero value keeps the resolved one.
+		if *options.RateLimit == (RateLimitConfig{}) {
+			return RateLimitConfig{}
+		}
+		if options.RateLimit.RequestsPerMinute > 0 {
+			resolved.RequestsPerMinute = options.RateLimit.RequestsPerMinute
+		}
+		if options.RateLimit.RequestsPerDay > 0 {
+			resolved.RequestsPerDay = options.RateLimit.RequestsPerDay
+		}
 	}
 
-	return c.Config.RateLimit
+	return resolved
+}
+
+// resolveAPIRateLimit returns the rate limit of the tier the points of the
+// client reach: the first tier of the API, raised to every higher tier the
+// points reach. An API that declares no tier uses the base rate limit of the
+// client, and so does a tier that declares no requests per minute. A tier
+// that declares no requests per day has no daily limit, the client
+// configuration never provides one.
+func (c *Client) resolveAPIRateLimit(apiName string) RateLimitConfig {
+	limit := RateLimitConfig{RequestsPerMinute: c.Config.RateLimit.RequestsPerMinute}
+
+	if tiers, ok := apiRateLimits[apiName]; ok && len(tiers) > 0 {
+		limit = tiers[0].limit
+		for _, tier := range tiers[1:] {
+			if c.Config.Points < tier.minPoints {
+				break
+			}
+			limit = tier.limit
+		}
+	}
+
+	if limit.RequestsPerMinute == 0 {
+		limit.RequestsPerMinute = c.Config.RateLimit.RequestsPerMinute
+	}
+
+	return limit
 }
 
 // applyRequestRetry overrides the retry configuration of the client for a
@@ -375,10 +410,21 @@ func WithCircuitBreakerConfig(cbConfig CircuitBreakerConfig) ClientOption {
 }
 
 // WithRateLimitConfig sets the base rate limit configuration for the Tushare API client.
-// It applies to every API that does not declare its own limit.
+// It applies to every API that does not declare its own limit, only its
+// requests per minute are used: an API that declares no requests per day has
+// no daily limit.
 func WithRateLimitConfig(rateLimitConfig RateLimitConfig) ClientOption {
 	return func(c *Client) {
 		c.Config.RateLimit = rateLimitConfig
+	}
+}
+
+// WithPoints sets the points of the account for the Tushare API client. Every
+// API selects the rate limit tier its points reach, the first tier is used
+// when no points are set.
+func WithPoints(points uint) ClientOption {
+	return func(c *Client) {
+		c.Config.Points = points
 	}
 }
 
@@ -401,6 +447,10 @@ const (
 var (
 	// ErrMissingToken is returned when the client configuration does not include a token.
 	ErrMissingToken = errors.New("missing token in client configuration")
+	// ErrDailyLimitExceeded is returned when the requests an API allows per
+	// day are used up. It wraps resty.ErrRateLimitExceeded, so errors.Is
+	// tells the daily quota apart from the rate limit per minute.
+	ErrDailyLimitExceeded = fmt.Errorf("tushare: daily limit exceeded: %w", resty.ErrRateLimitExceeded)
 )
 
 // -------------------------------------------------------------------------------------
@@ -413,6 +463,9 @@ type ClientConfig struct {
 	Token string `json:"token"`
 	// Endpoint is the base URL for the Tushare API. If not set, it defaults to DeafaultEndpoint.
 	Endpoint string `json:"endpoint"`
+	// Points is the number of points of the account, it selects the rate limit
+	// tier of every API. A zero value selects the first tier of every API.
+	Points uint `json:"points,omitempty"`
 
 	// CircuitBreaker holds the configuration for the circuit breaker functionality.
 	CircuitBreaker CircuitBreakerConfig `json:"circuit_breaker,omitempty"`
@@ -649,66 +702,154 @@ func circuitBreakerPolicies(policies []CircuitBreakerPolicy) []resty.CircuitBrea
 type RateLimitConfig struct {
 	// RequestsPerMinute is the maximum number of requests allowed per minute.
 	// A zero value falls back to DefaultRequestsPerMinute in the client
-	// configuration and disables the rate limit in the options of a request.
+	// configuration, and in the options of a request it keeps the resolved
+	// limit. An empty RateLimitConfig in the options of a request disables
+	// both limits.
 	RequestsPerMinute uint `json:"requests_per_minute,omitempty"`
+	// RequestsPerDay limits requests per Beijing calendar day. Zero in an API
+	// tier means no daily limit. In a request override, zero keeps the tier's
+	// daily limit unless the entire RateLimitConfig is empty, which disables
+	// both limits. The client configuration provides no daily fallback.
+	RequestsPerDay uint `json:"requests_per_day,omitempty"`
 }
 
-// apiRateLimits holds the rate limit declared by each Tushare API. An API that
-// is not listed, or that is listed with a zero limit, falls back to the base
-// rate limit of the client.
-var apiRateLimits = map[string]RateLimitConfig{
+// rateLimitTier is one tier of the rate limit of an API: the limit applies to
+// an account with at least minPoints points. The tiers of an API are sorted by
+// minPoints, the first one is the default tier.
+type rateLimitTier struct {
+	minPoints uint
+	limit     RateLimitConfig
+}
+
+// apiRateLimits holds the rate limit tiers declared by each Tushare API. An
+// API that is not listed falls back to the base rate limit of the client. A
+// tier that declares no requests per minute falls back to the base rate limit
+// of the client too, and a tier that declares no requests per day has no
+// daily limit.
+var apiRateLimits = map[string][]rateLimitTier{
 	// stock_basic allows 50 requests per minute, see
 	// https://tushare.pro/document/2?doc_id=25.
-	stockBasicAPIName: {RequestsPerMinute: 50},
+	stockBasicAPIName: {
+		{limit: RateLimitConfig{RequestsPerMinute: 50}},
+	},
 	// daily allows 50 requests per minute with 120 points and 500 with 5000
 	// points, see https://tushare.pro/document/2?doc_id=27.
-	stockDailyBarAPIName: {RequestsPerMinute: 50},
+	stockDailyBarAPIName: {
+		{limit: RateLimitConfig{RequestsPerMinute: 50}},
+		{minPoints: 5000, limit: RateLimitConfig{RequestsPerMinute: 500}},
+	},
+	// report_rc allows 10 requests per day with 2000 points, 100000 with 8000
+	// points and no daily limit with 10000 points, it documents no requests
+	// per minute, see https://tushare.pro/document/2?doc_id=292.
+	stockAnalystEarningsForecastAPIName: {
+		{limit: RateLimitConfig{RequestsPerDay: 10}},
+		{minPoints: 8000, limit: RateLimitConfig{RequestsPerDay: 100000}},
+		{minPoints: 10000, limit: RateLimitConfig{}},
+	},
+	// cyq_perf allows 20000 requests per day with 5000 points, 200000 with
+	// 10000 points and no daily limit with 15000 points, it documents no
+	// requests per minute, see https://tushare.pro/document/2?doc_id=293.
+	stockDailyChipStatisticsAPIName: {
+		{limit: RateLimitConfig{RequestsPerDay: 20000}},
+		{minPoints: 10000, limit: RateLimitConfig{RequestsPerDay: 200000}},
+		{minPoints: 15000, limit: RateLimitConfig{}},
+	},
 	// stk_holdernumber allows 200 requests per minute with the base points, see
 	// https://tushare.pro/document/2?doc_id=166.
-	stockShareholderCountAPIName: {RequestsPerMinute: 200},
-	// cyq_chips allows 200 requests per minute with 5000 points, see
+	stockShareholderCountAPIName: {
+		{limit: RateLimitConfig{RequestsPerMinute: 200}},
+	},
+	// cyq_chips allows 200 requests per minute and 20000 requests per day with
+	// 5000 points, 200000 requests per day with 10000 points and no daily
+	// limit with 15000 points, see
 	// https://tushare.pro/document/2?doc_id=294.
-	stockDailyChipDistributionAPIName: {RequestsPerMinute: 200},
+	// The higher tiers document no requests per minute, 200 is kept so that a
+	// higher tier does not drop to the base rate limit of the client.
+	stockDailyChipDistributionAPIName: {
+		{limit: RateLimitConfig{RequestsPerMinute: 200, RequestsPerDay: 20000}},
+		{minPoints: 10000, limit: RateLimitConfig{RequestsPerMinute: 200, RequestsPerDay: 200000}},
+		{minPoints: 15000, limit: RateLimitConfig{RequestsPerMinute: 200}},
+	},
 	// slb_len allows 200 requests per minute with 2000 points, see
 	// https://tushare.pro/document/2?doc_id=331.
-	stockDailyMarginRefinancingSummaryAPIName: {RequestsPerMinute: 200},
-	// limit_list_d allows 200 requests per minute with 5000 points and 500 with
-	// 8000 points, see https://tushare.pro/document/2?doc_id=298.
-	stockDailyPriceLimitListAPIName: {RequestsPerMinute: 200},
-	// kpl_list allows 200 requests per minute with 5000 points and 500 with 8000
+	stockDailyMarginRefinancingSummaryAPIName: {
+		{limit: RateLimitConfig{RequestsPerMinute: 200}},
+	},
+	// limit_list_d allows 200 requests per minute and 10000 requests per day
+	// with 5000 points, 500 requests per minute and no daily limit with 8000
+	// points, see https://tushare.pro/document/2?doc_id=298.
+	stockDailyPriceLimitListAPIName: {
+		{limit: RateLimitConfig{RequestsPerMinute: 200, RequestsPerDay: 10000}},
+		{minPoints: 8000, limit: RateLimitConfig{RequestsPerMinute: 500}},
+	},
+	// kpl_list allows 200 requests per minute and 10000 requests per day with
+	// 5000 points, 500 requests per minute and no daily limit with 8000
 	// points, see https://tushare.pro/document/2?doc_id=347.
-	stockDailyPriceLimitListKPLAPIName: {RequestsPerMinute: 200},
+	stockDailyPriceLimitListKPLAPIName: {
+		{limit: RateLimitConfig{RequestsPerMinute: 200, RequestsPerDay: 10000}},
+		{minPoints: 8000, limit: RateLimitConfig{RequestsPerMinute: 500}},
+	},
 	// limit_list_ths allows 500 requests per minute with 8000 points, see
 	// https://tushare.pro/document/2?doc_id=355.
-	stockDailyPriceLimitListTHSAPIName: {RequestsPerMinute: 500},
+	stockDailyPriceLimitListTHSAPIName: {
+		{limit: RateLimitConfig{RequestsPerMinute: 500}},
+	},
 	// limit_step allows 500 requests per minute with 8000 points, see
 	// https://tushare.pro/document/2?doc_id=356.
-	stockDailyPriceLimitUpLadderAPIName: {RequestsPerMinute: 500},
+	stockDailyPriceLimitUpLadderAPIName: {
+		{limit: RateLimitConfig{RequestsPerMinute: 500}},
+	},
 	// limit_cpt_list allows 500 requests per minute with 8000 points, see
 	// https://tushare.pro/document/2?doc_id=357.
-	stockDailyPriceLimitUpSectorListAPIName: {RequestsPerMinute: 500},
+	stockDailyPriceLimitUpSectorListAPIName: {
+		{limit: RateLimitConfig{RequestsPerMinute: 500}},
+	},
 	// ths_member allows 200 requests per minute with 6000 points, see
 	// https://tushare.pro/document/2?doc_id=261.
-	stockSectorMemberTHSAPIName: {RequestsPerMinute: 200},
+	stockSectorMemberTHSAPIName: {
+		{limit: RateLimitConfig{RequestsPerMinute: 200}},
+	},
+	// etf_basic documents no requests per minute with 5000 points and allows
+	// 500 with 8000 points, see https://tushare.pro/document/2?doc_id=385.
+	fundETFBasicAPIName: {
+		{limit: RateLimitConfig{}},
+		{minPoints: 8000, limit: RateLimitConfig{RequestsPerMinute: 500}},
+	},
 	// fund_portfolio allows 200 requests per minute with 5000 points and 500 with
 	// 8000 points, see https://tushare.pro/document/2?doc_id=121.
-	fundHoldingAPIName: {RequestsPerMinute: 200},
+	fundHoldingAPIName: {
+		{limit: RateLimitConfig{RequestsPerMinute: 200}},
+		{minPoints: 8000, limit: RateLimitConfig{RequestsPerMinute: 500}},
+	},
 	// cb_factor_pro allows 500 requests per minute with 8000 points, see
 	// https://tushare.pro/document/2?doc_id=392.
-	convertibleBondDailyTechnicalFactorsAPIName: {RequestsPerMinute: 500},
+	convertibleBondDailyTechnicalFactorsAPIName: {
+		{limit: RateLimitConfig{RequestsPerMinute: 500}},
+	},
 	// fund_factor_pro allows 30 requests per minute with 5000 points and 500 with
 	// 8000 points, see https://tushare.pro/document/2?doc_id=359.
-	fundProDailyTechFactorsAPIName: {RequestsPerMinute: 30},
+	fundProDailyTechFactorsAPIName: {
+		{limit: RateLimitConfig{RequestsPerMinute: 30}},
+		{minPoints: 8000, limit: RateLimitConfig{RequestsPerMinute: 500}},
+	},
 	// idx_factor_pro allows 30 requests per minute with 5000 points and 500 with
 	// 8000 points, see https://tushare.pro/document/2?doc_id=358.
-	indexDailyTechnicalFactorsAPIName: {RequestsPerMinute: 30},
+	indexDailyTechnicalFactorsAPIName: {
+		{limit: RateLimitConfig{RequestsPerMinute: 30}},
+		{minPoints: 8000, limit: RateLimitConfig{RequestsPerMinute: 500}},
+	},
 	// idx_anns allows 50 requests per minute and 1000 requests per day, see
 	// https://tushare.pro/document/2?doc_id=460.
-	indexProviderAnnouncementAPIName: {RequestsPerMinute: 50},
+	indexProviderAnnouncementAPIName: {
+		{limit: RateLimitConfig{RequestsPerMinute: 50, RequestsPerDay: 1000}},
+	},
 	// shibor_lpr allows 500 requests per minute with 5000 points, the base
 	// points document no requests per minute and 50 are assumed, see
 	// https://tushare.pro/document/2?doc_id=151.
-	cnlprAPIName: {RequestsPerMinute: 50},
+	cnlprAPIName: {
+		{limit: RateLimitConfig{RequestsPerMinute: 50}},
+		{minPoints: 5000, limit: RateLimitConfig{RequestsPerMinute: 500}},
+	},
 }
 
 // -------------------------------------------------------------------------------------
@@ -719,6 +860,12 @@ var apiRateLimits = map[string]RateLimitConfig{
 // request.
 type rateLimitContextKey struct{}
 
+// rateLimit holds the rate limit resolved for a request.
+type rateLimit struct {
+	apiName string
+	limit   RateLimitConfig
+}
+
 // rateLimitBucket identifies the token bucket of an API, every API and rate
 // is counted on its own.
 type rateLimitBucket struct {
@@ -727,38 +874,167 @@ type rateLimitBucket struct {
 }
 
 // withRateLimit returns a context that makes the rate limiter of the client
-// apply the given limit to every attempt of the request, retries included.
-func withRateLimit(ctx context.Context, apiName string, requestsPerMinute uint) context.Context {
-	return context.WithValue(ctx, rateLimitContextKey{}, rateLimitBucket{
-		apiName:           apiName,
-		requestsPerMinute: requestsPerMinute,
-	})
+// apply the given limits to every attempt of the request, retries included.
+func withRateLimit(ctx context.Context, apiName string, limit RateLimitConfig) context.Context {
+	return context.WithValue(ctx, rateLimitContextKey{}, rateLimit{apiName: apiName, limit: limit})
+}
+
+// beijingZone is the zone of the daily counters. Tushare does not document
+// when a daily limit resets, midnight in Beijing is assumed.
+var beijingZone = time.FixedZone("CST", 8*60*60)
+
+// dailyDate is the day of a daily counter in beijingZone.
+type dailyDate struct {
+	year  int
+	month time.Month
+	day   int
+}
+
+// minuteWaiters tracks each pending token wait by its own Done channel.
+type minuteWaiters map[<-chan struct{}]context.CancelCauseFunc
+
+// dailyCounter counts the requests an API made on a single day. Every limit
+// of an API shares the counter, so changing the limit of a request does not
+// hand out a fresh quota.
+type dailyCounter struct {
+	date    dailyDate
+	used    uint
+	waiters map[uint]minuteWaiters // Keyed by the daily limit of each wait.
 }
 
 // apiRateLimiter is the resty rate limiter of the client. It applies one
-// token bucket per API and rate, and leaves the requests that carry no rate
-// limit in their context untouched.
+// token bucket per API and rate and one daily counter per API, and leaves the
+// requests that carry no rate limit in their context untouched.
 type apiRateLimiter struct {
 	mu      sync.Mutex
 	buckets map[rateLimitBucket]resty.RateLimiter
+	daily   map[string]*dailyCounter
+	now     func() time.Time
 }
 
 var _ resty.RateLimiter = (*apiRateLimiter)(nil)
 
 func newAPIRateLimiter() *apiRateLimiter {
-	return &apiRateLimiter{buckets: make(map[rateLimitBucket]resty.RateLimiter)}
+	return &apiRateLimiter{
+		buckets: make(map[rateLimitBucket]resty.RateLimiter),
+		daily:   make(map[string]*dailyCounter),
+		now:     time.Now,
+	}
 }
 
 // Allow implements resty.RateLimiter: it blocks until a token is available
-// and returns an error wrapping resty.ErrRateLimitExceeded when the context
-// is done first.
+// and returns an error wrapping resty.ErrRateLimitExceeded when the daily
+// quota of the API is used up or when the context is done first.
 func (l *apiRateLimiter) Allow(ctx context.Context) error {
-	bucket, ok := ctx.Value(rateLimitContextKey{}).(rateLimitBucket)
+	request, ok := ctx.Value(rateLimitContextKey{}).(rateLimit)
 	if !ok {
 		return nil
 	}
 
-	return l.limiter(bucket).Allow(ctx)
+	if err := ctx.Err(); err != nil {
+		return rateLimitError(err)
+	}
+
+	limit := request.limit
+	if limit.RequestsPerMinute > 0 {
+		bucket := rateLimitBucket{apiName: request.apiName, requestsPerMinute: limit.RequestsPerMinute}
+		if err := l.waitMinute(ctx, bucket, limit.RequestsPerDay); err != nil {
+			return err
+		}
+	}
+
+	if limit.RequestsPerDay > 0 {
+		return l.consumeDaily(ctx, request.apiName, limit.RequestsPerDay)
+	}
+
+	return nil
+}
+
+// waitMinute lets another request interrupt the token wait when it spends
+// the last daily slot, even if it uses a different minute bucket.
+func (l *apiRateLimiter) waitMinute(ctx context.Context, bucket rateLimitBucket, perDay uint) error {
+	if perDay == 0 {
+		return l.limiter(bucket).Allow(ctx)
+	}
+
+	waitCtx, cancel := context.WithCancelCause(ctx)
+	defer cancel(nil)
+	done := waitCtx.Done()
+
+	// Check and register under the same lock so no exhaustion is missed.
+	l.mu.Lock()
+	counter := l.dailyCounter(bucket.apiName)
+	if counter.used >= perDay {
+		l.mu.Unlock()
+		return ErrDailyLimitExceeded
+	}
+	waiters := counter.waiters[perDay]
+	if waiters == nil {
+		waiters = make(minuteWaiters)
+		counter.waiters[perDay] = waiters
+	}
+	waiters[done] = cancel
+	l.mu.Unlock()
+
+	err := l.limiter(bucket).Allow(waitCtx)
+
+	l.mu.Lock()
+	delete(waiters, done)
+	if len(waiters) == 0 {
+		delete(counter.waiters, perDay)
+	}
+	l.mu.Unlock()
+
+	if context.Cause(waitCtx) == ErrDailyLimitExceeded {
+		return ErrDailyLimitExceeded
+	}
+	return err
+}
+
+// consumeDaily counts one request of the API, it fails when the daily quota
+// is used up or when the context is done. The date is read again under the
+// lock, so a request that waited for a minute token across midnight counts
+// for the new day, and checking the quota and counting the request in one
+// step lets at most one request through for the last request of the quota.
+func (l *apiRateLimiter) consumeDaily(ctx context.Context, apiName string, requestsPerDay uint) error {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+
+	if err := ctx.Err(); err != nil {
+		return rateLimitError(err)
+	}
+
+	counter := l.dailyCounter(apiName)
+	if counter.used >= requestsPerDay {
+		return ErrDailyLimitExceeded
+	}
+	counter.used++
+	for _, cancel := range counter.waiters[counter.used] {
+		cancel(ErrDailyLimitExceeded)
+	}
+
+	return nil
+}
+
+// dailyCounter returns today's counter with the lock held. Pending minute
+// waits carry over to the new day, but yesterday's usage does not.
+func (l *apiRateLimiter) dailyCounter(apiName string) *dailyCounter {
+	counter := l.daily[apiName]
+	if counter == nil {
+		counter = &dailyCounter{waiters: make(map[uint]minuteWaiters)}
+		l.daily[apiName] = counter
+	}
+	year, month, day := l.now().In(beijingZone).Date()
+	if date := (dailyDate{year: year, month: month, day: day}); counter.date != date {
+		counter.date = date
+		counter.used = 0
+	}
+	return counter
+}
+
+// rateLimitError preserves the error chain of the resty rate limiters.
+func rateLimitError(err error) error {
+	return fmt.Errorf("%w: %w", resty.ErrRateLimitExceeded, err)
 }
 
 func (l *apiRateLimiter) limiter(bucket rateLimitBucket) resty.RateLimiter {
@@ -815,7 +1091,8 @@ type RequestOption struct {
 	// It only applies when Disabled is true or a strategy is set.
 	Retry RetryConfig `json:"retry,omitempty"`
 	// RateLimit overrides the rate limit of the API for this request, a nil
-	// value keeps the limit of the API and 0 disables the rate limit.
+	// value keeps the resolved limit, an empty value disables both limits and
+	// a positive value overrides a single limit.
 	RateLimit *RateLimitConfig `json:"rate_limit,omitempty"`
 	// MaxPages limits the number of pages fetched by a paginated request, a
 	// zero value does not limit them. query stops and returns the rows fetched

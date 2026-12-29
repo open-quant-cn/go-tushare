@@ -103,8 +103,9 @@ type IndexProviderAnnouncementList []*IndexProviderAnnouncementItem
 //
 // API: idx_anns, see https://tushare.pro/document/2?doc_id=460.
 // The API requires 6000 points, returns at most 1000 rows per request and
-// allows 50 requests per minute and 1000 requests per day. It documents no
-// limit and offset, so the request is not paginated.
+// allows 50 requests per minute and 1000 requests per day, declared in
+// apiRateLimits. It documents no limit and offset, so the request is not
+// paginated.
 //
 // The options of the request override the retry and rate limit configuration
 // of the client.

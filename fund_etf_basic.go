@@ -152,7 +152,8 @@ type FundETFBasicList []*FundETFBasicItem
 // The API requires 5000 points, 8000 points allow 500 requests per minute. It
 // returns at most 5000 rows per request. It documents no limit and offset, so
 // the request is not paginated. The 5000 points tier documents no requests per
-// minute, so the request falls back to the base rate limit of the client.
+// minute, so the request falls back to the base rate limit of the client,
+// WithPoints selects the 8000 points tier.
 //
 // The options of the request override the retry and rate limit configuration
 // of the client.

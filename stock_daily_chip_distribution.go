@@ -86,9 +86,9 @@ type StockDailyChipDistributionList []*StockDailyChipDistributionItem
 // API: cyq_chips, see https://tushare.pro/document/2?doc_id=294.
 // The API requires 5000 points, which allows 20000 requests per day and 200
 // requests per minute, declared in apiRateLimits, 10000 points allow 200000
-// requests per day and 15000 points remove the limit on the total. It
-// returns at most 6000 rows per request. It documents no limit and offset,
-// so the request is not paginated.
+// requests per day and 15000 points remove the limit on the total, WithPoints
+// selects the tier of the account. It returns at most 6000 rows per request.
+// It documents no limit and offset, so the request is not paginated.
 //
 // The options of the request override the retry and rate limit configuration
 // of the client.

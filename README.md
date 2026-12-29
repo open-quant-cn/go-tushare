@@ -12,7 +12,7 @@
 
 - 接口清单透明：整理了 [TuShare 数据接口](https://tushare.pro/document/2) 里 10000 积分可用的 191 个接口，逐个标注实现情况，见[接口支持情况](#接口支持情况)
 - 类型化返回：每个接口直接返回结构体切片，不用手动解析 JSON
-- 自动限流：默认 50 次/分钟，接口自带限流要求时以接口为准，不会把账号刷爆
+- 自动限流：默认 50 次/分钟，接口自带限流要求时以接口为准；部分接口还有每日限额，用完立即报错，不会把账号刷爆
 - 失败重试：网络错误、HTTP 5xx、HTTP 429 和接口返回的[频率超限](https://tushare.pro/document/2?doc_id=130)会自动指数退避重试
 - 参数本地校验：填错枚举值或字段名直接报错，不浪费调用次数
 - 单次请求可以单独覆盖限流和重试
@@ -113,6 +113,8 @@ if errors.As(err, &apiErr) {
 
 Token 无效、积分不够都属于这种情况；频率超限会先自动重试，重试次数用完后也是它。
 
+本地限流不经过接口，用 sentinel 错误区分：某个接口当天的次数用完返回 `tushare.ErrDailyLimitExceeded`（它同时满足 `errors.Is(err, resty.ErrRateLimitExceeded)`），不重试，由调用方决定何时再试；等分钟令牌超时返回的是 `resty.ErrRateLimitExceeded`。
+
 ## 默认行为
 
 | 项目 | 默认值 |
@@ -120,7 +122,9 @@ Token 无效、积分不够都属于这种情况；频率超限会先自动重�
 | 请求地址 | `https://api.tushare.pro` |
 | 重试 | 开启，指数退避：失败后最多重试 3 次，间隔 1 秒起，最长 30 秒 |
 | 什么会重试 | 网络错误、HTTP 5xx（501 除外）、HTTP 429、接口返回频率超限（code 40203） |
-| 限流 | 50 次/分钟，接口自带限流时以接口为准 |
+| 限流 | 50 次/分钟，接口自带限流时以接口为准，默认取每个接口的最低积分档 |
+| 每日限额 | 只有 6 个接口有，额度用完立即返回 `tushare.ErrDailyLimitExceeded` |
+| 每日限额何时清零 | 北京时间自然日，进程内计数，重启清零 |
 | 熔断 | 关闭 |
 
 其他业务错误不重试，直接返回。
@@ -148,7 +152,8 @@ api, err := tushare.New(
 | `WithToken` | 覆盖配置里的 Token |
 | `WithHTTPURL` | 换请求地址 |
 | `WithRetryConfig` | 改重试；`RetryConfig{Disabled: true}` 表示关闭重试 |
-| `WithRateLimitConfig` | 改兜底限流 |
+| `WithRateLimitConfig` | 改兜底限流；只提供分钟兜底，不提供每日限额 |
+| `WithPoints` | 设置账号积分，各接口按积分选限流档位 |
 | `WithCircuitBreakerConfig` | 开启并配置熔断 |
 
 同时配置两种重试策略（`ExponentialBackoff` 和 `ConstantDelay`）时，以指数退避为准。
@@ -175,13 +180,57 @@ stocks, err := api.Stock.StockBasic(ctx, params, &tushare.RequestOption{
 })
 ```
 
-- `RateLimit`：这次调用单独限流；传 `&tushare.RateLimitConfig{}` 表示不限流。
+- `RateLimit`：这次调用单独限流；正值逐项覆盖已解析的限额，传 `&tushare.RateLimitConfig{}` 表示不限流。
 - `Retry`：这次调用单独的重试配置。
 - `MaxPages`：分页请求最多翻几页，取满就返回已取到的数据、不报错。
 
 可以传多个 `*RequestOption`，后面的覆盖前面的。
 
-**限流优先级**：单次请求 `RequestOption.RateLimit` > 接口自带限流 > 客户端兜底限流。
+**限流优先级**：单次请求 `RequestOption.RateLimit` > 接口自带限流（按 `WithPoints` 选档） > 客户端兜底限流。
+
+### 按积分选档与每日限额
+
+接口的限流按积分分档，默认取每个接口的最低档。提高限额有两种方式。
+
+1. 创建客户端时用 `WithPoints` 设置积分，所有接口分别按自己的规则选档。
+2. 单次调用传 `RequestOption.RateLimit`，直接指定这个接口的限额；只改日限额时保留已解析的分钟频率。
+
+```go
+api, err := tushare.New(
+	tushare.ClientConfig{Token: os.Getenv("TUSHARE_TOKEN")},
+	tushare.WithPoints(8000),
+)
+```
+
+下面是独立示例。客户端使用默认最低档，账号实际有 8000 积分。这次调用将 `report_rc` 的日限额从 10 次提高到 100000 次。
+
+```go
+rows, err := api.Stock.AnalystEarningsForecast(ctx, params, &tushare.RequestOption{
+	RateLimit: &tushare.RateLimitConfig{RequestsPerDay: 100000},
+})
+```
+
+选项只调整 SDK 本地限流，实际权限由 TuShare 判断。
+
+有每日限额的接口（其余接口不按天计数）：
+
+| 接口 | 默认最低档（每分钟 / 每天） | 更高档 |
+| --- | --- | --- |
+| `report_rc` | 兜底 / 10 | 8000 → 兜底 / 100000，10000 → 兜底 / 不限 |
+| `cyq_perf` | 兜底 / 20000 | 10000 → 兜底 / 200000，15000 → 兜底 / 不限 |
+| `cyq_chips` | 200 / 20000 | 10000 → 200 / 200000，15000 → 200 / 不限 |
+| `limit_list_d`、`kpl_list` | 200 / 10000 | 8000 → 500 / 不限 |
+| `idx_anns` | 50 / 1000 | 固定 |
+
+「兜底」指客户端的分钟频率，「不限」表示不启用日计数。
+
+每日限额的计数口径：
+
+- 只有配置了正数日限额的接口才计数，请求明确关闭日限额时既不检查也不累加。
+- 额度用尽立即返回 `tushare.ErrDailyLimitExceeded`，不重试。正在等分钟令牌的请求达到各自的日限额时也会立即结束等待。
+- 同一个接口的不同限值共享已用量：先用每天 2 次的配置放行两次，再改成每天 3 次，只能再放行一次。
+- 分页的每一页、每次重试都各算一次；被熔断拦下的尝试也可能计入，放行后不退回额度。
+- 按北京时间自然日切换，进程内计数；不同 Client 独立，重启清零，不跨进程共享。
 
 ## 接口支持情况
 

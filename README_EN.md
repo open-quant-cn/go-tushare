@@ -12,7 +12,7 @@ Fetch financial data from [TuShare](https://tushare.pro/) in Go in a few lines o
 
 - Transparent coverage: the 191 interfaces of the [TuShare data APIs](https://tushare.pro/document/2) that a 10000-point account can call are listed with their implementation status, see [Interface support](#interface-support)
 - Typed results: every interface returns a slice of structs, no manual JSON parsing
-- Built-in rate limiting: 50 requests per minute by default, the limit declared by an interface wins, so your account is never burned
+- Built-in rate limiting: 50 requests per minute by default, the limit declared by an interface wins; some interfaces also have a daily limit that fails as soon as it is used up, so your account is never burned
 - Automatic retries: transport errors, HTTP 5xx, HTTP 429 and the [rate limit exceeded](https://tushare.pro/document/2?doc_id=130) code returned by the API are retried with exponential backoff
 - Parameters are validated locally: an invalid enum value or field name fails immediately and costs no API call
 - Rate limit and retry can be overridden per request
@@ -113,6 +113,8 @@ if errors.As(err, &apiErr) {
 
 An invalid token or missing points end up here; a rate limit exceeded is retried first and ends up here once the retries are used up.
 
+Local rate limiting never reaches the API and uses sentinel errors: when the requests an interface allows per day are used up, the error is `tushare.ErrDailyLimitExceeded` (which also satisfies `errors.Is(err, resty.ErrRateLimitExceeded)`), it is not retried and the caller decides when to try again; a timeout while waiting for a minute token is `resty.ErrRateLimitExceeded`.
+
 ## Defaults
 
 | Item | Default |
@@ -120,7 +122,9 @@ An invalid token or missing points end up here; a rate limit exceeded is retried
 | Endpoint | `https://api.tushare.pro` |
 | Retry | Enabled, exponential backoff: up to 3 retries after a failure, from 1 second to at most 30 seconds |
 | What is retried | Transport errors, HTTP 5xx (except 501), HTTP 429, the API reporting a rate limit exceeded (code 40203) |
-| Rate limit | 50 requests per minute, the limit declared by an interface wins |
+| Rate limit | 50 requests per minute, the limit declared by an interface wins, the lowest points tier of every interface by default |
+| Daily limit | Only 6 interfaces have one, an exhausted quota returns `tushare.ErrDailyLimitExceeded` right away |
+| When the daily limit resets | Midnight in Beijing, counted in process, cleared on restart |
 | Circuit breaker | Disabled |
 
 Any other business error is not retried and is returned as is.
@@ -148,7 +152,8 @@ api, err := tushare.New(
 | `WithToken` | Overrides the token of the configuration |
 | `WithHTTPURL` | Changes the endpoint |
 | `WithRetryConfig` | Changes the retry; `RetryConfig{Disabled: true}` turns it off |
-| `WithRateLimitConfig` | Changes the fallback rate limit |
+| `WithRateLimitConfig` | Changes the fallback rate limit; it only provides the fallback per minute, never a daily limit |
+| `WithPoints` | Sets the points of the account, every interface selects its rate limit tier by points |
 | `WithCircuitBreakerConfig` | Enables and configures the circuit breaker |
 
 When both retry strategies (`ExponentialBackoff` and `ConstantDelay`) are configured, the exponential backoff wins.
@@ -175,13 +180,57 @@ stocks, err := api.Stock.StockBasic(ctx, params, &tushare.RequestOption{
 })
 ```
 
-- `RateLimit`: the rate limit of this call; `&tushare.RateLimitConfig{}` disables it.
+- `RateLimit`: the rate limit of this call; a positive value overrides a resolved limit field by field, `&tushare.RateLimitConfig{}` disables it.
 - `Retry`: the retry configuration of this call.
 - `MaxPages`: how many pages a paginated request fetches at most, it returns the rows fetched so far without an error.
 
 Several `*RequestOption` can be passed, the last one that sets a field wins.
 
-**Rate limit precedence**: `RequestOption.RateLimit` of the request > the limit declared by the API > the fallback limit of the client.
+**Rate limit precedence**: `RequestOption.RateLimit` of the request > the limit declared by the API (the tier selected by `WithPoints`) > the fallback limit of the client.
+
+### Points tiers and daily limits
+
+The rate limit of an interface is tiered by points, the lowest tier of every interface is used by default. There are two ways to raise a limit.
+
+1. Set the points with `WithPoints` when creating the client, every interface then selects its own tier.
+2. Pass `RequestOption.RateLimit` for a single call to set the limit of that interface directly; changing only the daily limit keeps the resolved requests per minute.
+
+```go
+api, err := tushare.New(
+	tushare.ClientConfig{Token: os.Getenv("TUSHARE_TOKEN")},
+	tushare.WithPoints(8000),
+)
+```
+
+In this separate example, the client uses the lowest tier by default, but the account has 8000 points. This call raises the daily limit for `report_rc` from 10 to 100000.
+
+```go
+rows, err := api.Stock.AnalystEarningsForecast(ctx, params, &tushare.RequestOption{
+	RateLimit: &tushare.RateLimitConfig{RequestsPerDay: 100000},
+})
+```
+
+The options only change the local rate limiting of the SDK, TuShare decides the actual permission.
+
+Interfaces with a daily limit (the others are not counted per day):
+
+| Interface | Lowest tier (per minute / per day) | Higher tiers |
+| --- | --- | --- |
+| `report_rc` | fallback / 10 | 8000 → fallback / 100000, 10000 → fallback / none |
+| `cyq_perf` | fallback / 20000 | 10000 → fallback / 200000, 15000 → fallback / none |
+| `cyq_chips` | 200 / 20000 | 10000 → 200 / 200000, 15000 → 200 / none |
+| `limit_list_d`, `kpl_list` | 200 / 10000 | 8000 → 500 / none |
+| `idx_anns` | 50 / 1000 | fixed |
+
+"fallback" is the requests per minute of the client and "none" means no daily counting.
+
+How the daily limit is counted:
+
+- Only interfaces configured with a positive daily limit are counted, a request that turns the daily limit off is neither checked nor counted.
+- An exhausted quota returns `tushare.ErrDailyLimitExceeded` immediately without retrying. Requests already waiting for a minute token stop waiting as soon as their own daily limit is reached.
+- Different limits of the same interface share the usage: two requests allowed with a limit of 2 per day leave a single request with a limit of 3 per day.
+- Every page and every retry counts once; an attempt the circuit breaker rejects may count too, and an allowed request is never refunded.
+- The quota resets at midnight in Beijing and is counted in process: clients are independent, a restart clears it and it is not shared across processes.
 
 ## Interface support
 

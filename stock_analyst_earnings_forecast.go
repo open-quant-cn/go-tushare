@@ -150,10 +150,11 @@ type stockAnalystEarningsForecastRequestParams struct {
 // API: report_rc, see https://tushare.pro/document/2?doc_id=292.
 // The API can be tried with 2000 points, which allows 10 requests per day,
 // the full access requires 8000 points, which allows 100000 requests per
-// day, and 10000 points remove the limit on the total. It returns at most
-// 3000 rows per request and supports paging, the request is paginated with
-// 3000 rows per page. It documents no requests per minute, so every page
-// falls back to the base rate limit of the client.
+// day, and 10000 points remove the limit on the total, every tier is
+// declared in apiRateLimits and WithPoints selects the tier of the account.
+// It returns at most 3000 rows per request and supports paging, the request
+// is paginated with 3000 rows per page. It documents no requests per minute,
+// so every page falls back to the base rate limit of the client.
 //
 // The options of the request override the retry and rate limit configuration
 // of the client.

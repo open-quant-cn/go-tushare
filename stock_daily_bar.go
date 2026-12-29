@@ -112,7 +112,8 @@ type StockDailyBarList []*StockDailyBarItem
 // so the request is not paginated: the quotes of the whole market are fetched
 // by calling it once per trade_date, as the API documentation recommends. It
 // allows 50 requests per minute, declared in apiRateLimits, an account with
-// 5000 points raises it to 500 with the rate limit option of a request.
+// 5000 points raises it to 500, selected with WithPoints or with the rate
+// limit option of a request.
 //
 // The options of the request override the retry and rate limit configuration
 // of the client.
