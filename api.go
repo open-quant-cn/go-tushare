@@ -10,6 +10,8 @@ type APIClient struct {
 	Index IndexAPI
 	// Bond holds the bond APIs.
 	Bond BondAPI
+	// Macro holds the macroeconomic APIs.
+	Macro MacroAPI
 
 	client *Client
 }
@@ -26,6 +28,7 @@ func New(config ClientConfig, opts ...ClientOption) (*APIClient, error) {
 		Fund:   NewFundAPI(client),
 		Index:  NewIndexAPI(client),
 		Bond:   NewBondAPI(client),
+		Macro:  NewMacroAPI(client),
 		client: client,
 	}, nil
 }
