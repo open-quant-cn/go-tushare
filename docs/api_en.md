@@ -2,9 +2,9 @@
 
 [Home](../README_EN.md) · [Usage guide](usage_en.md) · [简体中文](api.md)
 
-[Stocks](#stocks) · [ETFs](#etfs) · [Indices](#indices) · [Mutual funds](#mutual-funds) · [Bonds](#bonds) · [Foreign exchange](#foreign-exchange) · [Hong Kong stocks](#hong-kong-stocks) · [US stocks](#us-stocks) · [Macroeconomics](#macroeconomics) · [LLM corpus](#llm-corpus)
+[Stocks](#stocks) · [ETFs](#etfs) · [Indices](#indices) · [Mutual funds](#mutual-funds) · [Bonds](#bonds) · [Foreign exchange](#foreign-exchange) · [Hong Kong stocks](#hong-kong-stocks) · [US stocks](#us-stocks) · [Macroeconomics](#macroeconomics) · [LLM corpus](#llm-corpus) · [Futures](#futures) · [Spot](#spot) · [Options](#options)
 
-Browse 191 endpoints by [TuShare category](https://tushare.pro/document/2). Select a dataset to open the official documentation in Chinese, or a Go method to see its parameters, return fields, and implementation.
+Browse 220 endpoints by [TuShare category](https://tushare.pro/document/2). Select a dataset to open the official documentation in Chinese, or a Go method to see its parameters, return fields, and implementation.
 
 For example, search for `daily_basic` or “Daily fundamentals” to find `Stock.DailyFundamentals`. Call it on your client as `api.Stock.DailyFundamentals`.
 
@@ -352,11 +352,55 @@ For example, search for `daily_basic` or “Daily fundamentals” to find `Stock
 | --- | --- | --- | ---: | :---: |
 | [Financial technology award winners](https://tushare.pro/document/2?doc_id=534) | `fintech_award` | [`Corpus.FinTechAward`](../tushare/corpus_fin_tech_award.go) | Free | ✅ |
 
+## [Futures](https://tushare.pro/document/2?doc_id=134)
+
+| Dataset | TuShare API | Go method | Min. points | Status |
+| --- | --- | --- | ---: | :---: |
+| [Futures contracts](https://tushare.pro/document/2?doc_id=135) | `fut_basic` | [`Futures.FuturesContractBasic`](../tushare/futures_contract_basic.go) | 2000 | ✅ |
+| [Futures trading calendar](https://tushare.pro/document/2?doc_id=467) | `fut_trade_cal` | [`Futures.FuturesTradingCalendar`](../tushare/futures_trading_calendar.go) | 2000 | ✅ |
+| [Daily futures bars](https://tushare.pro/document/2?doc_id=138) | `fut_daily` | [`Futures.FuturesDailyBar`](../tushare/futures_daily_bar.go) | 2000 | ✅ |
+| [Adjusted futures prices](https://tushare.pro/document/2?doc_id=492) | `fut_daily_adj` | [`Futures.FuturesAdjustedDailyBar`](../tushare/futures_adjusted_daily_bar.go) | 5000 | ✅ |
+| [Futures adjustment factors](https://tushare.pro/document/2?doc_id=499) | `fut_adjfactor` | [`Futures.FuturesAdjustmentFactor`](../tushare/futures_adjustment_factor.go) | 5000 | ✅ |
+| [Daily warehouse receipts](https://tushare.pro/document/2?doc_id=140) | `fut_wsr` | [`Futures.FuturesDailyWarehouseReceipt`](../tushare/futures_daily_warehouse_receipt.go) | 2000 | ✅ |
+| [Daily futures settlement parameters](https://tushare.pro/document/2?doc_id=141) | `fut_settle` | [`Futures.FuturesDailySettlementParams`](../tushare/futures_daily_settlement_params.go) | 2000 | ✅ |
+| [Daily futures position rankings](https://tushare.pro/document/2?doc_id=139) | `fut_holding` | [`Futures.FuturesDailyPositionRanking`](../tushare/futures_daily_position_ranking.go) | 2000 | ✅ |
+| [Daily Nanhua futures index bars](https://tushare.pro/document/2?doc_id=468) | `fut_index_daily` | [`Futures.FuturesIndexDailyBarNH`](../tushare/futures_index_daily_bar_nh.go) | 2000 | ✅ |
+| [Weekly futures exchange inventory](https://tushare.pro/document/2?doc_id=495) | `fut_inv_weekly` | [`Futures.FuturesWeeklyInventory`](../tushare/futures_weekly_inventory.go) | 5000 | ✅ |
+| [Expiring standard warehouse receipts](https://tushare.pro/document/2?doc_id=496) | `fut_rcpt_mat` | [`Futures.FuturesWarehouseReceiptMaturity`](../tushare/futures_warehouse_receipt_maturity.go) | 5000 | ✅ |
+| [Zhengzhou futures trading parameters](https://tushare.pro/document/2?doc_id=497) | `fut_trade_param` | [`Futures.FuturesTradingParamsCZCE`](../tushare/futures_trading_params_czce.go) | 5000 | ✅ |
+| [CFFEX trading parameters](https://tushare.pro/document/2?doc_id=500) | `fut_trade_param_cfx` | [`Futures.FuturesTradingParamsCFFEX`](../tushare/futures_trading_params_cffex.go) | 5000 | ✅ |
+| [Guangzhou futures trading parameters](https://tushare.pro/document/2?doc_id=501) | `fut_trade_param_gfe` | [`Futures.FuturesTradingParamsGFEX`](../tushare/futures_trading_params_gfex.go) | 5000 | ✅ |
+| [Dalian futures trading parameters](https://tushare.pro/document/2?doc_id=502) | `fut_trade_param_dce` | [`Futures.FuturesTradingParamsDCE`](../tushare/futures_trading_params_dce.go) | 5000 | ✅ |
+| [Main and continuous futures contracts](https://tushare.pro/document/2?doc_id=189) | `fut_mapping` | [`Futures.FuturesContractMapping`](../tushare/futures_contract_mapping.go) | 2000 | ✅ |
+| [Weekly futures trading report](https://tushare.pro/document/2?doc_id=216) | `fut_weekly_detail` | [`Futures.FuturesWeeklyTradingReport`](../tushare/futures_weekly_trading_report.go) | 600 | ✅ |
+| [Futures price limits](https://tushare.pro/document/2?doc_id=368) | `ft_limit` | [`Futures.FuturesDailyPriceLimit`](../tushare/futures_daily_price_limit.go) | 5000 | ✅ |
+
+## [Spot](https://tushare.pro/document/2?doc_id=283)
+
+| Dataset | TuShare API | Go method | Min. points | Status |
+| --- | --- | --- | ---: | :---: |
+| [Shanghai Gold Exchange products](https://tushare.pro/document/2?doc_id=284) | `sge_basic` | [`Spot.SpotBasicSGE`](../tushare/spot_basic_sge.go) | 5000 | ✅ |
+| [Daily Shanghai spot gold prices](https://tushare.pro/document/2?doc_id=285) | `sge_daily` | [`Spot.SpotDailyBarSGE`](../tushare/spot_daily_bar_sge.go) | 2000 | ✅ |
+
+## [Options](https://tushare.pro/document/2?doc_id=157)
+
+| Dataset | TuShare API | Go method | Min. points | Status |
+| --- | --- | --- | ---: | :---: |
+| [Option products](https://tushare.pro/document/2?doc_id=542) | `opt_undl` | [`Options.OptionProduct`](../tushare/options_product.go) | 5000 | ✅ |
+| [Option contracts](https://tushare.pro/document/2?doc_id=158) | `opt_basic` | [`Options.OptionContractBasic`](../tushare/options_contract_basic.go) | 5000 | ✅ |
+| [Daily option bars](https://tushare.pro/document/2?doc_id=159) | `opt_daily` | [`Options.OptionDailyBar`](../tushare/options_daily_bar.go) | 2000 | ✅ |
+| [Daily option risk indicators](https://tushare.pro/document/2?doc_id=543) | `opt_factor` | [`Options.OptionDailyRiskIndicators`](../tushare/options_daily_risk_indicators.go) | 6000 | ✅ |
+| [Daily option trading report](https://tushare.pro/document/2?doc_id=544) | `opt_mkt_d` | [`Options.OptionDailyTradingReport`](../tushare/options_daily_trading_report.go) | 6000 | ✅ |
+| [Monthly option trading report](https://tushare.pro/document/2?doc_id=545) | `opt_mkt_m` | [`Options.OptionMonthlyTradingReport`](../tushare/options_monthly_trading_report.go) | 6000 | ✅ |
+| [Option trading by institution](https://tushare.pro/document/2?doc_id=546) | `opt_vol_org` | [`Options.OptionDailyBrokerVolumeRanking`](../tushare/options_daily_broker_volume_ranking.go) | 6000 | ✅ |
+| [Option positions by institution](https://tushare.pro/document/2?doc_id=547) | `opt_oi_org` | [`Options.OptionDailyBrokerOpenInterestRanking`](../tushare/options_daily_broker_open_interest_ranking.go) | 6000 | ✅ |
+| [Option position rankings](https://tushare.pro/document/2?doc_id=548) | `opt_rank_org` | [`Options.OptionDailyMemberRanking`](../tushare/options_daily_member_ranking.go) | 6000 | ✅ |
+
 ## Excluded endpoints
 
-As of 2026-12-29, **100 entries** in the [TuShare directory](https://tushare.pro/document/2) have no corresponding Go method. Counts refer to documentation pages. Two pages can describe different uses of the same method. Select a dataset for details.
+As of 2026-12-29, **71 entries** in the [TuShare directory](https://tushare.pro/document/2) have no corresponding Go method. Counts refer to documentation pages. Two pages can describe different uses of the same method. Select a dataset for details.
 
-[Separate access (56)](#separate-access) · [Not implemented (29)](#not-implemented) · [Points unspecified (8)](#points-unspecified) · [No HTTP endpoint (3)](#no-http-endpoint) · [Discontinued (4)](#discontinued)
+[Separate access (56)](#separate-access) · [Points unspecified (8)](#points-unspecified) · [No HTTP endpoint (3)](#no-http-endpoint) · [Discontinued (4)](#discontinued)
 
 ### Separate access
 
@@ -420,42 +464,6 @@ Full access requires separate authorization. See the [permission center](https:/
 | LLM corpus | [Global AI supply chain data](https://tushare.pro/document/2?doc_id=551) | `aichain_data` | Global AI supply chain or LLM corpus plan |
 | Factors | [Factor directory](https://tushare.pro/document/2?doc_id=486) | `factor_list` | Factor library |
 | Factors | [Factor data](https://tushare.pro/document/2?doc_id=490) | `factor_value` | Factor library (trial at 5000 points) |
-
-### Not implemented
-
-TuShare publishes points requirements for these endpoints. The SDK does not yet implement them.
-
-| Category | Dataset | TuShare API | Min. points |
-| --- | --- | --- | --- |
-| Futures | [Futures contracts](https://tushare.pro/document/2?doc_id=135) | `fut_basic` | 2000 |
-| Futures | [Futures trading calendar](https://tushare.pro/document/2?doc_id=467) | `fut_trade_cal` | 2000 |
-| Futures | [Daily futures bars](https://tushare.pro/document/2?doc_id=138) | `fut_daily` | 2000 |
-| Futures | [Adjusted futures prices](https://tushare.pro/document/2?doc_id=492) | `fut_daily_adj` | 5000 |
-| Futures | [Futures adjustment factors](https://tushare.pro/document/2?doc_id=499) | `fut_adjfactor` | 5000 |
-| Futures | [Daily warehouse receipts](https://tushare.pro/document/2?doc_id=140) | `fut_wsr` | 2000 |
-| Futures | [Daily futures settlement parameters](https://tushare.pro/document/2?doc_id=141) | `fut_settle` | 2000 |
-| Futures | [Daily futures position rankings](https://tushare.pro/document/2?doc_id=139) | `fut_holding` | 2000 |
-| Futures | [Daily Nanhua futures index bars](https://tushare.pro/document/2?doc_id=468) | `fut_index_daily` | 2000 |
-| Futures | [Weekly futures exchange inventory](https://tushare.pro/document/2?doc_id=495) | `fut_inv_weekly` | 5000 |
-| Futures | [Expiring standard warehouse receipts](https://tushare.pro/document/2?doc_id=496) | `fut_rcpt_mat` | 5000 |
-| Futures | [Zhengzhou futures trading parameters](https://tushare.pro/document/2?doc_id=497) | `fut_trade_param` | 5000 |
-| Futures | [CFFEX trading parameters](https://tushare.pro/document/2?doc_id=500) | `fut_trade_param_cfx` | 5000 |
-| Futures | [Guangzhou futures trading parameters](https://tushare.pro/document/2?doc_id=501) | `fut_trade_param_gfe` | 5000 |
-| Futures | [Dalian futures trading parameters](https://tushare.pro/document/2?doc_id=502) | `fut_trade_param_dce` | 5000 |
-| Futures | [Main and continuous futures contracts](https://tushare.pro/document/2?doc_id=189) | `fut_mapping` | 2000 |
-| Futures | [Weekly futures trading report](https://tushare.pro/document/2?doc_id=216) | `fut_weekly_detail` | 600 |
-| Futures | [Futures price limits](https://tushare.pro/document/2?doc_id=368) | `ft_limit` | 5000 |
-| Spot | [Shanghai Gold Exchange products](https://tushare.pro/document/2?doc_id=284) | `sge_basic` | 5000 |
-| Spot | [Daily Shanghai spot gold prices](https://tushare.pro/document/2?doc_id=285) | `sge_daily` | 2000 |
-| Options | [Option products](https://tushare.pro/document/2?doc_id=542) | `opt_undl` | 5000 |
-| Options | [Option contracts](https://tushare.pro/document/2?doc_id=158) | `opt_basic` | 5000 |
-| Options | [Daily option bars](https://tushare.pro/document/2?doc_id=159) | `opt_daily` | 2000 |
-| Options | [Daily option risk indicators](https://tushare.pro/document/2?doc_id=543) | `opt_factor` | 6000 |
-| Options | [Daily option trading report](https://tushare.pro/document/2?doc_id=544) | `opt_mkt_d` | 6000 |
-| Options | [Monthly option trading report](https://tushare.pro/document/2?doc_id=545) | `opt_mkt_m` | 6000 |
-| Options | [Option trading by institution](https://tushare.pro/document/2?doc_id=546) | `opt_vol_org` | 6000 |
-| Options | [Option positions by institution](https://tushare.pro/document/2?doc_id=547) | `opt_oi_org` | 6000 |
-| Options | [Option position rankings](https://tushare.pro/document/2?doc_id=548) | `opt_rank_org` | 6000 |
 
 ### Points unspecified
 

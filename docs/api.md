@@ -2,15 +2,15 @@
 
 [返回首页](../README.md) · [使用指南](usage.md) · [English](api_en.md)
 
-[股票](#股票) · [ETF](#etf) · [指数](#指数) · [公募基金](#公募基金) · [债券](#债券) · [外汇](#外汇) · [港股](#港股) · [美股](#美股) · [宏观经济](#宏观经济) · [大模型语料](#大模型语料)
+[股票](#股票) · [ETF](#etf) · [指数](#指数) · [公募基金](#公募基金) · [债券](#债券) · [外汇](#外汇) · [港股](#港股) · [美股](#美股) · [宏观经济](#宏观经济) · [大模型语料](#大模型语料) · [期货](#期货) · [现货](#现货) · [期权](#期权)
 
-按 [TuShare 数据分类](https://tushare.pro/document/2)整理，共 191 个接口。点击数据名称查看官方参数和权限，点击 Go 方法查看参数类型、返回字段和实现。
+按 [TuShare 数据分类](https://tushare.pro/document/2)整理，共 220 个接口。点击数据名称查看官方参数和权限，点击 Go 方法查看参数类型、返回字段和实现。
 
 例如，搜索 `daily_basic` 或「每日指标」，就能找到 `Stock.DailyFundamentals`。调用时在方法前加上客户端变量名，如 `api.Stock.DailyFundamentals`。
 
 - ✅ 表示 SDK 已实现。账号能否调用取决于 TuShare 授权。
 - 积分列显示最低门槛。标有「试用」的接口在该档位有使用限制，频率、条数和正式权限以官方文档为准。
-- 191 个接口均已实现。查不到想要的数据时，请查看[未列入的接口](#未列入的接口)。
+- 220 个接口均已实现。查不到想要的数据时，请查看[未列入的接口](#未列入的接口)。
 
 ## [股票](https://tushare.pro/document/2?doc_id=14)
 
@@ -352,11 +352,55 @@
 | --- | --- | --- | ---: | :---: |
 | [金融科技发展奖获奖](https://tushare.pro/document/2?doc_id=534) | `fintech_award` | [`Corpus.FinTechAward`](../tushare/corpus_fin_tech_award.go) | 免费 | ✅ |
 
+## [期货](https://tushare.pro/document/2?doc_id=134)
+
+| 数据接口 | TuShare API | Go 方法 | 最低积分 | 状态 |
+| --- | --- | --- | ---: | :---: |
+| [期货合约信息](https://tushare.pro/document/2?doc_id=135) | `fut_basic` | [`Futures.FuturesContractBasic`](../tushare/futures_contract_basic.go) | 2000 | ✅ |
+| [期货交易日历](https://tushare.pro/document/2?doc_id=467) | `fut_trade_cal` | [`Futures.FuturesTradingCalendar`](../tushare/futures_trading_calendar.go) | 2000 | ✅ |
+| [期货日线行情](https://tushare.pro/document/2?doc_id=138) | `fut_daily` | [`Futures.FuturesDailyBar`](../tushare/futures_daily_bar.go) | 2000 | ✅ |
+| [期货复权行情](https://tushare.pro/document/2?doc_id=492) | `fut_daily_adj` | [`Futures.FuturesAdjustedDailyBar`](../tushare/futures_adjusted_daily_bar.go) | 5000 | ✅ |
+| [期货复权因子](https://tushare.pro/document/2?doc_id=499) | `fut_adjfactor` | [`Futures.FuturesAdjustmentFactor`](../tushare/futures_adjustment_factor.go) | 5000 | ✅ |
+| [期货仓单日报](https://tushare.pro/document/2?doc_id=140) | `fut_wsr` | [`Futures.FuturesDailyWarehouseReceipt`](../tushare/futures_daily_warehouse_receipt.go) | 2000 | ✅ |
+| [期货每日结算参数](https://tushare.pro/document/2?doc_id=141) | `fut_settle` | [`Futures.FuturesDailySettlementParams`](../tushare/futures_daily_settlement_params.go) | 2000 | ✅ |
+| [期货每日持仓排名](https://tushare.pro/document/2?doc_id=139) | `fut_holding` | [`Futures.FuturesDailyPositionRanking`](../tushare/futures_daily_position_ranking.go) | 2000 | ✅ |
+| [南华期货指数日线行情](https://tushare.pro/document/2?doc_id=468) | `fut_index_daily` | [`Futures.FuturesIndexDailyBarNH`](../tushare/futures_index_daily_bar_nh.go) | 2000 | ✅ |
+| [期货交易所库存周报](https://tushare.pro/document/2?doc_id=495) | `fut_inv_weekly` | [`Futures.FuturesWeeklyInventory`](../tushare/futures_weekly_inventory.go) | 5000 | ✅ |
+| [期货标准仓单到期数量](https://tushare.pro/document/2?doc_id=496) | `fut_rcpt_mat` | [`Futures.FuturesWarehouseReceiptMaturity`](../tushare/futures_warehouse_receipt_maturity.go) | 5000 | ✅ |
+| [郑商所期货交易参数](https://tushare.pro/document/2?doc_id=497) | `fut_trade_param` | [`Futures.FuturesTradingParamsCZCE`](../tushare/futures_trading_params_czce.go) | 5000 | ✅ |
+| [中金期货交易参数](https://tushare.pro/document/2?doc_id=500) | `fut_trade_param_cfx` | [`Futures.FuturesTradingParamsCFFEX`](../tushare/futures_trading_params_cffex.go) | 5000 | ✅ |
+| [广州期货交易参数](https://tushare.pro/document/2?doc_id=501) | `fut_trade_param_gfe` | [`Futures.FuturesTradingParamsGFEX`](../tushare/futures_trading_params_gfex.go) | 5000 | ✅ |
+| [大连商品交易所交易参数](https://tushare.pro/document/2?doc_id=502) | `fut_trade_param_dce` | [`Futures.FuturesTradingParamsDCE`](../tushare/futures_trading_params_dce.go) | 5000 | ✅ |
+| [期货主力与连续合约](https://tushare.pro/document/2?doc_id=189) | `fut_mapping` | [`Futures.FuturesContractMapping`](../tushare/futures_contract_mapping.go) | 2000 | ✅ |
+| [期货主要品种交易周报](https://tushare.pro/document/2?doc_id=216) | `fut_weekly_detail` | [`Futures.FuturesWeeklyTradingReport`](../tushare/futures_weekly_trading_report.go) | 600 | ✅ |
+| [期货合约涨跌停价格](https://tushare.pro/document/2?doc_id=368) | `ft_limit` | [`Futures.FuturesDailyPriceLimit`](../tushare/futures_daily_price_limit.go) | 5000 | ✅ |
+
+## [现货](https://tushare.pro/document/2?doc_id=283)
+
+| 数据接口 | TuShare API | Go 方法 | 最低积分 | 状态 |
+| --- | --- | --- | ---: | :---: |
+| [上海黄金基础信息](https://tushare.pro/document/2?doc_id=284) | `sge_basic` | [`Spot.SpotBasicSGE`](../tushare/spot_basic_sge.go) | 5000 | ✅ |
+| [上海黄金现货日行情](https://tushare.pro/document/2?doc_id=285) | `sge_daily` | [`Spot.SpotDailyBarSGE`](../tushare/spot_daily_bar_sge.go) | 2000 | ✅ |
+
+## [期权](https://tushare.pro/document/2?doc_id=157)
+
+| 数据接口 | TuShare API | Go 方法 | 最低积分 | 状态 |
+| --- | --- | --- | ---: | :---: |
+| [期权品种](https://tushare.pro/document/2?doc_id=542) | `opt_undl` | [`Options.OptionProduct`](../tushare/options_product.go) | 5000 | ✅ |
+| [期权合约信息](https://tushare.pro/document/2?doc_id=158) | `opt_basic` | [`Options.OptionContractBasic`](../tushare/options_contract_basic.go) | 5000 | ✅ |
+| [期权日线行情](https://tushare.pro/document/2?doc_id=159) | `opt_daily` | [`Options.OptionDailyBar`](../tushare/options_daily_bar.go) | 2000 | ✅ |
+| [期权风险指标日报](https://tushare.pro/document/2?doc_id=543) | `opt_factor` | [`Options.OptionDailyRiskIndicators`](../tushare/options_daily_risk_indicators.go) | 6000 | ✅ |
+| [期权交易日报](https://tushare.pro/document/2?doc_id=544) | `opt_mkt_d` | [`Options.OptionDailyTradingReport`](../tushare/options_daily_trading_report.go) | 6000 | ✅ |
+| [期权交易月报](https://tushare.pro/document/2?doc_id=545) | `opt_mkt_m` | [`Options.OptionMonthlyTradingReport`](../tushare/options_monthly_trading_report.go) | 6000 | ✅ |
+| [期权经营机构交易](https://tushare.pro/document/2?doc_id=546) | `opt_vol_org` | [`Options.OptionDailyBrokerVolumeRanking`](../tushare/options_daily_broker_volume_ranking.go) | 6000 | ✅ |
+| [期权经营机构持仓](https://tushare.pro/document/2?doc_id=547) | `opt_oi_org` | [`Options.OptionDailyBrokerOpenInterestRanking`](../tushare/options_daily_broker_open_interest_ranking.go) | 6000 | ✅ |
+| [期权持仓排名](https://tushare.pro/document/2?doc_id=548) | `opt_rank_org` | [`Options.OptionDailyMemberRanking`](../tushare/options_daily_member_ranking.go) | 6000 | ✅ |
+
 ## 未列入的接口
 
-截至 2026-12-29，[TuShare 官方目录](https://tushare.pro/document/2)中还有 **100 个文档条目**没有对应的 Go 方法。下表按文档页统计，同一方法的不同用法可能各占一页。点击名称可查看官方说明。
+截至 2026-12-29，[TuShare 官方目录](https://tushare.pro/document/2)中还有 **71 个文档条目**没有对应的 Go 方法。下表按文档页统计，同一方法的不同用法可能各占一页。点击名称可查看官方说明。
 
-[单独授权（56）](#单独授权) · [暂未实现（29）](#暂未实现) · [积分未明确（8）](#积分未明确) · [不支持 HTTP（3）](#不支持-http) · [停止更新（4）](#停止更新)
+[单独授权（56）](#单独授权) · [积分未明确（8）](#积分未明确) · [不支持 HTTP（3）](#不支持-http) · [停止更新（4）](#停止更新)
 
 ### 单独授权
 
@@ -420,42 +464,6 @@
 | 大模型语料 | [海外AI产业链指标数据](https://tushare.pro/document/2?doc_id=551) | `aichain_data` | 海外AI产业链或大模型语料套餐 |
 | 量化因子 | [因子列表](https://tushare.pro/document/2?doc_id=486) | `factor_list` | 因子库 |
 | 量化因子 | [因子数据](https://tushare.pro/document/2?doc_id=490) | `factor_value` | 因子库（5000 积分起可试用） |
-
-### 暂未实现
-
-以下接口已公布积分门槛，当前版本尚未提供 Go 方法。
-
-| 分类 | 数据接口 | TuShare API | 最低积分 |
-| --- | --- | --- | --- |
-| 期货 | [期货合约信息](https://tushare.pro/document/2?doc_id=135) | `fut_basic` | 2000 |
-| 期货 | [期货交易日历](https://tushare.pro/document/2?doc_id=467) | `fut_trade_cal` | 2000 |
-| 期货 | [期货日线行情](https://tushare.pro/document/2?doc_id=138) | `fut_daily` | 2000 |
-| 期货 | [期货复权行情](https://tushare.pro/document/2?doc_id=492) | `fut_daily_adj` | 5000 |
-| 期货 | [期货复权因子](https://tushare.pro/document/2?doc_id=499) | `fut_adjfactor` | 5000 |
-| 期货 | [期货仓单日报](https://tushare.pro/document/2?doc_id=140) | `fut_wsr` | 2000 |
-| 期货 | [期货每日结算参数](https://tushare.pro/document/2?doc_id=141) | `fut_settle` | 2000 |
-| 期货 | [期货每日持仓排名](https://tushare.pro/document/2?doc_id=139) | `fut_holding` | 2000 |
-| 期货 | [南华期货指数日线行情](https://tushare.pro/document/2?doc_id=468) | `fut_index_daily` | 2000 |
-| 期货 | [期货交易所库存周报](https://tushare.pro/document/2?doc_id=495) | `fut_inv_weekly` | 5000 |
-| 期货 | [期货标准仓单到期数量](https://tushare.pro/document/2?doc_id=496) | `fut_rcpt_mat` | 5000 |
-| 期货 | [郑商所期货交易参数](https://tushare.pro/document/2?doc_id=497) | `fut_trade_param` | 5000 |
-| 期货 | [中金期货交易参数](https://tushare.pro/document/2?doc_id=500) | `fut_trade_param_cfx` | 5000 |
-| 期货 | [广州期货交易参数](https://tushare.pro/document/2?doc_id=501) | `fut_trade_param_gfe` | 5000 |
-| 期货 | [大连商品交易所交易参数](https://tushare.pro/document/2?doc_id=502) | `fut_trade_param_dce` | 5000 |
-| 期货 | [期货主力与连续合约](https://tushare.pro/document/2?doc_id=189) | `fut_mapping` | 2000 |
-| 期货 | [期货主要品种交易周报](https://tushare.pro/document/2?doc_id=216) | `fut_weekly_detail` | 600 |
-| 期货 | [期货合约涨跌停价格](https://tushare.pro/document/2?doc_id=368) | `ft_limit` | 5000 |
-| 现货 | [上海黄金基础信息](https://tushare.pro/document/2?doc_id=284) | `sge_basic` | 5000 |
-| 现货 | [上海黄金现货日行情](https://tushare.pro/document/2?doc_id=285) | `sge_daily` | 2000 |
-| 期权 | [期权品种](https://tushare.pro/document/2?doc_id=542) | `opt_undl` | 5000 |
-| 期权 | [期权合约信息](https://tushare.pro/document/2?doc_id=158) | `opt_basic` | 5000 |
-| 期权 | [期权日线行情](https://tushare.pro/document/2?doc_id=159) | `opt_daily` | 2000 |
-| 期权 | [期权风险指标日报](https://tushare.pro/document/2?doc_id=543) | `opt_factor` | 6000 |
-| 期权 | [期权交易日报](https://tushare.pro/document/2?doc_id=544) | `opt_mkt_d` | 6000 |
-| 期权 | [期权交易月报](https://tushare.pro/document/2?doc_id=545) | `opt_mkt_m` | 6000 |
-| 期权 | [期权经营机构交易](https://tushare.pro/document/2?doc_id=546) | `opt_vol_org` | 6000 |
-| 期权 | [期权经营机构持仓](https://tushare.pro/document/2?doc_id=547) | `opt_oi_org` | 6000 |
-| 期权 | [期权持仓排名](https://tushare.pro/document/2?doc_id=548) | `opt_rank_org` | 6000 |
 
 ### 积分未明确
 

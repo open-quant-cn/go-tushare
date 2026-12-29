@@ -41,6 +41,8 @@ const (
 	ExchangeDCE Exchange = "DCE"
 	// ExchangeINE is the Shanghai International Energy Exchange.
 	ExchangeINE Exchange = "INE"
+	// ExchangeGFEX is the Guangzhou Futures Exchange.
+	ExchangeGFEX Exchange = "GFEX"
 )
 
 // StockPeriodicBarFreq is the frequency of the bars returned by the weekly and

@@ -6,7 +6,7 @@
 
 [Quick start](#quick-start) · [Usage guide](docs/usage_en.md) · [API catalog and points](docs/api_en.md)
 
-- **191 endpoints** across 10 categories, including stocks, funds, indices, and bonds.
+- **220 endpoints** across 13 categories, including stocks, funds, indices, futures, and options.
 - **Typed results** give you the closing price in `bar.Close` and volume in `bar.Vol` without manual JSON parsing.
 - **Built-in rate limiting and retries** let you match request rates to your account’s points and automatically retry transient network errors.
 
@@ -73,7 +73,10 @@ func main() {
 | [US stocks](docs/api_en.md#us-stocks) | 3 | Listings, trading calendar, ETF directory |
 | [Macroeconomics](docs/api_en.md#macroeconomics) | 34 | GDP, CPI, PMI, interest rates |
 | [LLM corpus](docs/api_en.md#llm-corpus) | 1 | Financial technology award winners |
-| **[All endpoints](docs/api_en.md)** | **191** | **Points, TuShare docs, and Go methods** |
+| [Futures](docs/api_en.md#futures) | 18 | Contracts, daily bars, warehouse receipts, settlement parameters |
+| [Spot](docs/api_en.md#spot) | 2 | Shanghai Gold Exchange products, daily spot gold prices |
+| [Options](docs/api_en.md#options) | 9 | Contracts, daily bars, risk indicators, position rankings |
+| **[All endpoints](docs/api_en.md)** | **220** | **Points, TuShare docs, and Go methods** |
 
 Looking for another dataset? Check [excluded endpoints and access requirements](docs/api_en.md#excluded-endpoints).
 
