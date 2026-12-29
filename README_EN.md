@@ -402,7 +402,7 @@ Grouped like the [TuShare documentation](https://tushare.pro/document/2), listin
 ### [Hong Kong Stocks](https://tushare.pro/document/2?doc_id=190) (2)
 | Interface | api_name | Points | Status |
 | --- | --- | --- | --- |
-| [港股基础信息](https://tushare.pro/document/2?doc_id=191) | `hk_basic` | 2000 | ⬜ |
+| [港股基础信息](https://tushare.pro/document/2?doc_id=191) | `hk_basic` | 2000 | ✅ |
 | [港股交易日历](https://tushare.pro/document/2?doc_id=250) | `hk_tradecal` | 2000 | ⬜ |
 
 ### [US Stocks](https://tushare.pro/document/2?doc_id=251) (3)
