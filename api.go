@@ -6,6 +6,8 @@ type APIClient struct {
 	Stock StockAPI
 	// Fund holds the fund APIs.
 	Fund FundAPI
+	// Index holds the index APIs.
+	Index IndexAPI
 
 	client *Client
 }
@@ -20,6 +22,7 @@ func New(config ClientConfig, opts ...ClientOption) (*APIClient, error) {
 	return &APIClient{
 		Stock:  NewStockAPI(client),
 		Fund:   NewFundAPI(client),
+		Index:  NewIndexAPI(client),
 		client: client,
 	}, nil
 }
