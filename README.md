@@ -403,7 +403,7 @@ stocks, err := api.Stock.StockBasic(ctx, params, &tushare.RequestOption{
 | 接口 | api_name | 积分 | 状态 |
 | --- | --- | --- | --- |
 | [港股基础信息](https://tushare.pro/document/2?doc_id=191) | `hk_basic` | 2000 | ✅ |
-| [港股交易日历](https://tushare.pro/document/2?doc_id=250) | `hk_tradecal` | 2000 | ⬜ |
+| [港股交易日历](https://tushare.pro/document/2?doc_id=250) | `hk_tradecal` | 2000 | ✅ |
 
 ### [美股数据](https://tushare.pro/document/2?doc_id=251)（3）
 | 接口 | api_name | 积分 | 状态 |
