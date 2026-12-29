@@ -383,7 +383,7 @@ stocks, err := api.Stock.StockBasic(ctx, params, &tushare.RequestOption{
 | [可转债十大持有人](https://tushare.pro/document/2?doc_id=459) | `top10_cb_holders` | 5000 | ⬜ |
 | [大宗交易](https://tushare.pro/document/2?doc_id=271) | `bond_blk` | 5000 | ⬜ |
 | [大宗交易明细](https://tushare.pro/document/2?doc_id=272) | `bond_blk_detail` | 5000 | ⬜ |
-| [可转债技术面因子(专业版)](https://tushare.pro/document/2?doc_id=392) | `cb_factor_pro` | 8000 | ⬜ |
+| [可转债技术面因子(专业版)](https://tushare.pro/document/2?doc_id=392) | `cb_factor_pro` | 8000 | ✅ |
 
 ### [外汇数据](https://tushare.pro/document/2?doc_id=177)（6）
 | 接口 | api_name | 积分 | 状态 |

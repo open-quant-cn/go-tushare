@@ -627,6 +627,11 @@ func TestResolveRateLimit(t *testing.T) {
 			want:    200,
 		},
 		{
+			name:    "rate limit of the cb_factor_pro api",
+			apiName: convertibleBondDailyTechnicalFactorsAPIName,
+			want:    500,
+		},
+		{
 			name:    "rate limit of the fund_factor_pro api",
 			apiName: fundProDailyTechFactorsAPIName,
 			want:    30,
