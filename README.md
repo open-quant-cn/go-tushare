@@ -335,7 +335,7 @@ stocks, err := api.Stock.StockBasic(ctx, params, &tushare.RequestOption{
 | 接口 | api_name | 积分 | 状态 |
 | --- | --- | --- | --- |
 | [指数周线行情](https://tushare.pro/document/2?doc_id=171) | `index_weekly` | 600 | ✅ |
-| [指数月线行情](https://tushare.pro/document/2?doc_id=172) | `index_monthly` | 600 | ⬜ |
+| [指数月线行情](https://tushare.pro/document/2?doc_id=172) | `index_monthly` | 600 | ✅ |
 | [沪深市场每日交易统计](https://tushare.pro/document/2?doc_id=215) | `daily_info` | 600 | ⬜ |
 | [指数基本信息](https://tushare.pro/document/2?doc_id=94) | `index_basic` | 2000 | ✅ |
 | [指数日线行情](https://tushare.pro/document/2?doc_id=95) | `index_daily` | 2000 | ✅ |
