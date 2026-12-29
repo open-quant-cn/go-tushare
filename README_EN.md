@@ -486,7 +486,7 @@ Grouped like the [TuShare documentation](https://tushare.pro/document/2), listin
 #### Global Macro / Korea
 | Interface | api_name | Points | Status |
 | --- | --- | --- | --- |
-| [韩国股票市场趋势](https://tushare.pro/document/2?doc_id=509) | `stk_trend_kofia` | 5000 | ⬜ |
+| [韩国股票市场趋势](https://tushare.pro/document/2?doc_id=509) | `stk_trend_kofia` | 5000 | ✅ |
 | [韩国股票市场资金详情](https://tushare.pro/document/2?doc_id=510) | `stk_funding_kofia` | 5000 | ⬜ |
 | [韩国资产管理公司的AUM](https://tushare.pro/document/2?doc_id=511) | `fund_aum_amc_kofia` | 5000 | ⬜ |
 | [韩国投资资产类型的基金AUM](https://tushare.pro/document/2?doc_id=512) | `fund_aum_type_kofia` | 5000 | ⬜ |
