@@ -453,7 +453,7 @@ stocks, err := api.Stock.StockBasic(ctx, params, &tushare.RequestOption{
 #### 国内宏观 / 景气度
 | 接口 | api_name | 积分 | 状态 |
 | --- | --- | --- | --- |
-| [采购经理指数（PMI）](https://tushare.pro/document/2?doc_id=325) | `cn_pmi` | 5000 | ⬜ |
+| [采购经理指数（PMI）](https://tushare.pro/document/2?doc_id=325) | `cn_pmi` | 5000 | ✅ |
 
 #### 国际宏观 / 美国利率
 | 接口 | api_name | 积分 | 状态 |

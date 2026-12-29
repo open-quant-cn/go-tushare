@@ -453,7 +453,7 @@ Grouped like the [TuShare documentation](https://tushare.pro/document/2), listin
 #### China Macro / Business Sentiment
 | Interface | api_name | Points | Status |
 | --- | --- | --- | --- |
-| [采购经理指数（PMI）](https://tushare.pro/document/2?doc_id=325) | `cn_pmi` | 5000 | ⬜ |
+| [采购经理指数（PMI）](https://tushare.pro/document/2?doc_id=325) | `cn_pmi` | 5000 | ✅ |
 
 #### Global Macro / US Rates
 | Interface | api_name | Points | Status |
