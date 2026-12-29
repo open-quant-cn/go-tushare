@@ -356,7 +356,7 @@ Grouped like the [TuShare documentation](https://tushare.pro/document/2), listin
 ### [Mutual Funds](https://tushare.pro/document/2?doc_id=18) (9)
 | Interface | api_name | Points | Status |
 | --- | --- | --- | --- |
-| [基金分红](https://tushare.pro/document/2?doc_id=120) | `fund_div` | 400 | ⬜ |
+| [基金分红](https://tushare.pro/document/2?doc_id=120) | `fund_div` | 400 | ✅ |
 | [基金经理](https://tushare.pro/document/2?doc_id=208) | `fund_manager` | 500 | ✅ |
 | [基金管理人](https://tushare.pro/document/2?doc_id=118) | `fund_company` | 1500 | ✅ |
 | [基金列表](https://tushare.pro/document/2?doc_id=19) | `fund_basic` | 2000 | ✅ |

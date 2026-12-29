@@ -356,7 +356,7 @@ stocks, err := api.Stock.StockBasic(ctx, params, &tushare.RequestOption{
 ### [公募基金](https://tushare.pro/document/2?doc_id=18)（9）
 | 接口 | api_name | 积分 | 状态 |
 | --- | --- | --- | --- |
-| [基金分红](https://tushare.pro/document/2?doc_id=120) | `fund_div` | 400 | ⬜ |
+| [基金分红](https://tushare.pro/document/2?doc_id=120) | `fund_div` | 400 | ✅ |
 | [基金经理](https://tushare.pro/document/2?doc_id=208) | `fund_manager` | 500 | ✅ |
 | [基金管理人](https://tushare.pro/document/2?doc_id=118) | `fund_company` | 1500 | ✅ |
 | [基金列表](https://tushare.pro/document/2?doc_id=19) | `fund_basic` | 2000 | ✅ |
