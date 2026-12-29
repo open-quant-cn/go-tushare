@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"slices"
 	"strings"
+	"time"
 )
 
 // Fields of the fintech_award response.
@@ -33,6 +34,23 @@ var finTechAwardFields = []string{
 // rate limit declared by the API in apiRateLimits.
 const finTechAwardAPIName = "fintech_award"
 
+// finTechAwardYearLayout is the layout of the year parameters of the
+// fintech_award API.
+const finTechAwardYearLayout = "2006"
+
+// validateFinTechAwardYear checks that a year parameter of the fintech_award
+// API is empty or a year formatted as YYYY.
+func validateFinTechAwardYear(name, value string) error {
+	if value == "" {
+		return nil
+	}
+	if _, err := time.Parse(finTechAwardYearLayout, value); err != nil {
+		return fmt.Errorf("%s: invalid %s %q, expected YYYY", finTechAwardAPIName, name, value)
+	}
+
+	return nil
+}
+
 // FinTechAwardParams holds the input parameters of the fintech_award API.
 // Every parameter is optional.
 type FinTechAwardParams struct {
@@ -50,6 +68,15 @@ type FinTechAwardParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *FinTechAwardParams) validate() error {
+	if err := validateFinTechAwardYear("year", p.Year); err != nil {
+		return err
+	}
+	if err := validateFinTechAwardYear("start_year", p.StartYear); err != nil {
+		return err
+	}
+	if err := validateFinTechAwardYear("end_year", p.EndYear); err != nil {
+		return err
+	}
 	for _, field := range p.Fields {
 		if !slices.Contains(finTechAwardFields, field) {
 			return fmt.Errorf("fintech_award: unknown field %q", field)

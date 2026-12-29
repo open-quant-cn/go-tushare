@@ -213,6 +213,18 @@ func TestFinTechAwardInvalidParams(t *testing.T) {
 		name   string
 		params *FinTechAwardParams
 	}{
+		{"year with dashes", &FinTechAwardParams{Year: "2025-01"}},
+		{"year with a month", &FinTechAwardParams{Year: "202501"}},
+		{"year too short", &FinTechAwardParams{Year: "202"}},
+		{"year not a number", &FinTechAwardParams{Year: "abcd"}},
+		{"start_year with dashes", &FinTechAwardParams{Year: "2025", StartYear: "2025-01"}},
+		{"start_year with a month", &FinTechAwardParams{Year: "2025", StartYear: "202501"}},
+		{"start_year too short", &FinTechAwardParams{Year: "2025", StartYear: "202"}},
+		{"start_year not a number", &FinTechAwardParams{Year: "2025", StartYear: "abcd"}},
+		{"end_year with dashes", &FinTechAwardParams{Year: "2025", EndYear: "2025-01"}},
+		{"end_year with a month", &FinTechAwardParams{Year: "2025", EndYear: "202501"}},
+		{"end_year too short", &FinTechAwardParams{Year: "2025", EndYear: "202"}},
+		{"end_year not a number", &FinTechAwardParams{Year: "2025", EndYear: "abcd"}},
 		{"unknown field", &FinTechAwardParams{Year: "2025", Fields: []string{FinTechAwardFieldYear, "gross_margin"}}},
 		{"empty field", &FinTechAwardParams{Year: "2025", Fields: []string{""}}},
 	}
