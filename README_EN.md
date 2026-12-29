@@ -421,7 +421,7 @@ Grouped like the [TuShare documentation](https://tushare.pro/document/2), listin
 #### China Macro / Interest Rates
 | Interface | api_name | Points | Status |
 | --- | --- | --- | --- |
-| [Shibor利率](https://tushare.pro/document/2?doc_id=149) | `shibor` | 120 | ⬜ |
+| [Shibor利率](https://tushare.pro/document/2?doc_id=149) | `shibor` | 120 | ✅ |
 | [Shibor报价数据](https://tushare.pro/document/2?doc_id=150) | `shibor_quote` | 120 | ⬜ |
 | [LPR贷款基础利率](https://tushare.pro/document/2?doc_id=151) | `shibor_lpr` | 120 | ⬜ |
 | [Libor利率](https://tushare.pro/document/2?doc_id=152) | `libor` | 120 | ⬜ |
