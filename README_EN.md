@@ -362,7 +362,7 @@ Grouped like the [TuShare documentation](https://tushare.pro/document/2), listin
 | [基金列表](https://tushare.pro/document/2?doc_id=19) | `fund_basic` | 2000 | ✅ |
 | [基金规模](https://tushare.pro/document/2?doc_id=207) | `fund_share` | 2000 | ✅ |
 | [基金净值](https://tushare.pro/document/2?doc_id=119) | `fund_nav` | 2000 | ✅ |
-| [基金业绩基准](https://tushare.pro/document/2?doc_id=462) | `mkt_idx_bmk` | 5000 | ⬜ |
+| [基金业绩基准](https://tushare.pro/document/2?doc_id=462) | `mkt_idx_bmk` | 5000 | ✅ |
 | [基金持仓](https://tushare.pro/document/2?doc_id=121) | `fund_portfolio` | 5000 | ✅ |
 | [新发基金申报数据](https://tushare.pro/document/2?doc_id=537) | `csrc_fund_new` | 5000 | ⬜ |
 
