@@ -364,7 +364,7 @@ stocks, err := api.Stock.StockBasic(ctx, params, &tushare.RequestOption{
 | [基金净值](https://tushare.pro/document/2?doc_id=119) | `fund_nav` | 2000 | ✅ |
 | [基金业绩基准](https://tushare.pro/document/2?doc_id=462) | `mkt_idx_bmk` | 5000 | ✅ |
 | [基金持仓](https://tushare.pro/document/2?doc_id=121) | `fund_portfolio` | 5000 | ✅ |
-| [新发基金申报数据](https://tushare.pro/document/2?doc_id=537) | `csrc_fund_new` | 5000 | ⬜ |
+| [新发基金申报数据](https://tushare.pro/document/2?doc_id=537) | `csrc_fund_new` | 5000 | ✅ |
 
 ### [债券专题](https://tushare.pro/document/2?doc_id=184)（15）
 | 接口 | api_name | 积分 | 状态 |
