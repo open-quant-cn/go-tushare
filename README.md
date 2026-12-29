@@ -438,7 +438,7 @@ stocks, err := api.Stock.StockBasic(ctx, params, &tushare.RequestOption{
 | 接口 | api_name | 积分 | 状态 |
 | --- | --- | --- | --- |
 | [居民消费价格指数（CPI）](https://tushare.pro/document/2?doc_id=228) | `cn_cpi` | 600 | ✅ |
-| [工业生产者出厂价格指数（PPI）](https://tushare.pro/document/2?doc_id=245) | `cn_ppi` | 600 | ⬜ |
+| [工业生产者出厂价格指数（PPI）](https://tushare.pro/document/2?doc_id=245) | `cn_ppi` | 600 | ✅ |
 
 #### 国内宏观 / 金融 / 货币供应量
 | 接口 | api_name | 积分 | 状态 |
