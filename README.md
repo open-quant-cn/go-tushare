@@ -448,7 +448,7 @@ stocks, err := api.Stock.StockBasic(ctx, params, &tushare.RequestOption{
 #### 国内宏观 / 金融 / 社会融资
 | 接口 | api_name | 积分 | 状态 |
 | --- | --- | --- | --- |
-| [社融增量（月度）](https://tushare.pro/document/2?doc_id=310) | `sf_month` | 2000 | ⬜ |
+| [社融增量（月度）](https://tushare.pro/document/2?doc_id=310) | `sf_month` | 2000 | ✅ |
 
 #### 国内宏观 / 景气度
 | 接口 | api_name | 积分 | 状态 |

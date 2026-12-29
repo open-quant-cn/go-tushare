@@ -448,7 +448,7 @@ Grouped like the [TuShare documentation](https://tushare.pro/document/2), listin
 #### China Macro / Finance / Social Financing
 | Interface | api_name | Points | Status |
 | --- | --- | --- | --- |
-| [社融增量（月度）](https://tushare.pro/document/2?doc_id=310) | `sf_month` | 2000 | ⬜ |
+| [社融增量（月度）](https://tushare.pro/document/2?doc_id=310) | `sf_month` | 2000 | ✅ |
 
 #### China Macro / Business Sentiment
 | Interface | api_name | Points | Status |
