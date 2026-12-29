@@ -669,6 +669,9 @@ var apiRateLimits = map[string]RateLimitConfig{
 	// cyq_chips allows 200 requests per minute with 5000 points, see
 	// https://tushare.pro/document/2?doc_id=294.
 	stockDailyChipDistributionAPIName: {RequestsPerMinute: 200},
+	// slb_len allows 200 requests per minute with 2000 points, see
+	// https://tushare.pro/document/2?doc_id=331.
+	stockDailyMarginRefinancingSummaryAPIName: {RequestsPerMinute: 200},
 }
 
 // -------------------------------------------------------------------------------------

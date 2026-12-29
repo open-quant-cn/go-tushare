@@ -271,7 +271,7 @@ Grouped like the [TuShare documentation](https://tushare.pro/document/2), listin
 | [融资融券交易汇总](https://tushare.pro/document/2?doc_id=58) | `margin` | 2000 | ✅ |
 | [融资融券交易明细](https://tushare.pro/document/2?doc_id=59) | `margin_detail` | 2000 | ✅ |
 | [融资融券标的（盘前）](https://tushare.pro/document/2?doc_id=326) | `margin_secs` | 2000 | ✅ |
-| [转融资交易汇总](https://tushare.pro/document/2?doc_id=331) | `slb_len` | 2000 | ⬜ |
+| [转融资交易汇总](https://tushare.pro/document/2?doc_id=331) | `slb_len` | 2000 | ✅ |
 | [融资融券市场每日统计](https://tushare.pro/document/2?doc_id=539) | `margin_mkt_d` | 6000 | ⬜ |
 | [融资融券市场月度统计](https://tushare.pro/document/2?doc_id=540) | `margin_mkt_m` | 6000 | ⬜ |
 | [融资融券担保券统计](https://tushare.pro/document/2?doc_id=541) | `margin_coll` | 6000 | ⬜ |
