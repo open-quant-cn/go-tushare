@@ -492,7 +492,7 @@ Grouped like the [TuShare documentation](https://tushare.pro/document/2), listin
 | [韩国投资资产类型的基金AUM](https://tushare.pro/document/2?doc_id=512) | `fund_aum_type_kofia` | 5000 | ✅ |
 | [韩国基金资金流](https://tushare.pro/document/2?doc_id=513) | `fund_flow_kofia` | 5000 | ✅ |
 | [韩国货币市场基金MMF](https://tushare.pro/document/2?doc_id=514) | `fund_mmf_kofia` | 5000 | ✅ |
-| [韩国海外投资基金规模](https://tushare.pro/document/2?doc_id=516) | `fund_overseas_kofia` | 5000 | ⬜ |
+| [韩国海外投资基金规模](https://tushare.pro/document/2?doc_id=516) | `fund_overseas_kofia` | 5000 | ✅ |
 | [韩国分销渠道划分的销售余额](https://tushare.pro/document/2?doc_id=515) | `fund_sales_kofia` | 5000 | ⬜ |
 
 ### [LLM Corpus](https://tushare.pro/document/2?doc_id=142) (1)
