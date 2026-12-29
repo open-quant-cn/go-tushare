@@ -309,7 +309,7 @@ Grouped like the [TuShare documentation](https://tushare.pro/document/2), listin
 | [TDX概念板块分类](https://tushare.pro/document/2?doc_id=376) | `tdx_index` | 6000 | ⬜ |
 | [TDX概念板块成分](https://tushare.pro/document/2?doc_id=377) | `tdx_member` | 6000 | ⬜ |
 | [TDX概念板块行情](https://tushare.pro/document/2?doc_id=378) | `tdx_daily` | 6000 | ⬜ |
-| [概念成分（KP）](https://tushare.pro/document/2?doc_id=561) | `kpl_member` | 6000 | ⬜ |
+| [概念成分（KP）](https://tushare.pro/document/2?doc_id=561) | `kpl_member` | 6000 | ✅ |
 | [THS涨跌停榜单](https://tushare.pro/document/2?doc_id=355) | `limit_list_ths` | 8000 | ✅ |
 | [涨停股票连板天梯](https://tushare.pro/document/2?doc_id=356) | `limit_step` | 8000 | ✅ |
 | [涨停最强板块统计](https://tushare.pro/document/2?doc_id=357) | `limit_cpt_list` | 8000 | ✅ |
