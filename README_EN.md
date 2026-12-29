@@ -397,7 +397,7 @@ Grouped like the [TuShare documentation](https://tushare.pro/document/2), listin
 | --- | --- | --- | --- |
 | [外汇储备](https://tushare.pro/document/2?doc_id=520) | `fx_reserves` | 5000 | ✅ |
 | [黄金储备](https://tushare.pro/document/2?doc_id=521) | `gold_reserves` | 5000 | ✅ |
-| [特别提款权](https://tushare.pro/document/2?doc_id=522) | `sdr_reserves` | 5000 | ⬜ |
+| [特别提款权](https://tushare.pro/document/2?doc_id=522) | `sdr_reserves` | 5000 | ✅ |
 
 ### [Hong Kong Stocks](https://tushare.pro/document/2?doc_id=190) (2)
 | Interface | api_name | Points | Status |
