@@ -257,7 +257,7 @@ stocks, err := api.Stock.StockBasic(ctx, params, &tushare.RequestOption{
 #### 特色数据
 | 接口 | api_name | 积分 | 状态 |
 | --- | --- | --- | --- |
-| [券商盈利预测数据](https://tushare.pro/document/2?doc_id=292) | `report_rc` | 2000 | ⬜ |
+| [券商盈利预测数据](https://tushare.pro/document/2?doc_id=292) | `report_rc` | 2000 | ✅ |
 | [每日筹码及胜率](https://tushare.pro/document/2?doc_id=293) | `cyq_perf` | 5000 | ⬜ |
 | [每日筹码分布](https://tushare.pro/document/2?doc_id=294) | `cyq_chips` | 5000 | ⬜ |
 | [AH股比价](https://tushare.pro/document/2?doc_id=399) | `stk_ah_comparison` | 5000 | ⬜ |
