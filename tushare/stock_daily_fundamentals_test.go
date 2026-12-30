@@ -112,7 +112,7 @@ func TestStockDailyFundamentalsAllFields(t *testing.T) {
 
 	items, err := api.DailyFundamentals(context.Background(), &StockDailyFundamentalsParams{
 		TradeDate: "20180718",
-		Fields:    stockDailyFundamentalsFields,
+		Fields:    StockDailyFundamentalsFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

@@ -19,7 +19,7 @@ const (
 )
 
 // Values accepted by the gz_index API.
-var guangzhouPrivateLendingRateFields = []string{
+var GuangzhouPrivateLendingRateFields = []string{
 	GuangzhouPrivateLendingRateFieldDate,
 	GuangzhouPrivateLendingRateFieldD10Rate,
 	GuangzhouPrivateLendingRateFieldM1Rate,
@@ -29,9 +29,9 @@ var guangzhouPrivateLendingRateFields = []string{
 	GuangzhouPrivateLendingRateFieldLongRate,
 }
 
-// guangzhouPrivateLendingRateAPIName is the name of the gz_index API, it also keys the
+// GuangzhouPrivateLendingRateAPIName is the name of the gz_index API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const guangzhouPrivateLendingRateAPIName = "gz_index"
+const GuangzhouPrivateLendingRateAPIName = "gz_index"
 
 // GuangzhouPrivateLendingRateParams holds the input parameters of the gz_index API.
 // Every parameter is optional.
@@ -48,17 +48,17 @@ type GuangzhouPrivateLendingRateParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *GuangzhouPrivateLendingRateParams) validate() error {
-	if err := validateDate(guangzhouPrivateLendingRateAPIName, "date", p.Date); err != nil {
+	if err := validateDate(GuangzhouPrivateLendingRateAPIName, "date", p.Date); err != nil {
 		return err
 	}
-	if err := validateDate(guangzhouPrivateLendingRateAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(GuangzhouPrivateLendingRateAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(guangzhouPrivateLendingRateAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(GuangzhouPrivateLendingRateAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(guangzhouPrivateLendingRateFields, field) {
+		if !slices.Contains(GuangzhouPrivateLendingRateFields, field) {
 			return fmt.Errorf("gz_index: unknown field %q", field)
 		}
 	}
@@ -99,7 +99,7 @@ func (s *MacroAPI) GuangzhouPrivateLendingRate(ctx context.Context, params *Guan
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: guangzhouPrivateLendingRateAPIName,
+		APIName: GuangzhouPrivateLendingRateAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

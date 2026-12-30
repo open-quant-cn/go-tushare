@@ -22,7 +22,7 @@ const (
 
 // Values accepted by the opt_mins API.
 var (
-	optionMinuteBarFields = []string{
+	OptionMinuteBarFields = []string{
 		OptionMinuteBarFieldTSCode,
 		OptionMinuteBarFieldTradeTime,
 		OptionMinuteBarFieldOpen,
@@ -35,9 +35,9 @@ var (
 	}
 )
 
-// optionMinuteBarAPIName is the name of the opt_mins API, it also keys the
+// OptionMinuteBarAPIName is the name of the opt_mins API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const optionMinuteBarAPIName = "opt_mins"
+const OptionMinuteBarAPIName = "opt_mins"
 
 // OptionMinuteBarParams holds the input parameters of the opt_mins API.
 // TSCode and Freq are required.
@@ -63,17 +63,17 @@ func (p *OptionMinuteBarParams) validate() error {
 	if p.Freq == "" {
 		return fmt.Errorf("opt_mins: freq is required")
 	}
-	if !slices.Contains(minuteBarFreqs, p.Freq) {
+	if !slices.Contains(MinuteBarFreqs, p.Freq) {
 		return fmt.Errorf("opt_mins: invalid freq %q", p.Freq)
 	}
-	if err := validateDateTime(optionMinuteBarAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDateTime(OptionMinuteBarAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDateTime(optionMinuteBarAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDateTime(OptionMinuteBarAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(optionMinuteBarFields, field) {
+		if !slices.Contains(OptionMinuteBarFields, field) {
 			return fmt.Errorf("opt_mins: unknown field %q", field)
 		}
 	}
@@ -116,7 +116,7 @@ func (s *OptionsAPI) OptionMinuteBar(ctx context.Context, params *OptionMinuteBa
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: optionMinuteBarAPIName,
+		APIName: OptionMinuteBarAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

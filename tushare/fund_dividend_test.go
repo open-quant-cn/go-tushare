@@ -163,7 +163,7 @@ func TestFundDividendAllFields(t *testing.T) {
 
 	items, err := api.Dividend(context.Background(), &FundDividendParams{
 		AnnDate: "20181018",
-		Fields:  fundDividendFields,
+		Fields:  FundDividendFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

@@ -95,7 +95,7 @@ func TestStockManagersAllFields(t *testing.T) {
 	})
 
 	items, err := api.Managers(context.Background(), &StockManagersParams{
-		Fields: stockManagersFields,
+		Fields: StockManagersFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

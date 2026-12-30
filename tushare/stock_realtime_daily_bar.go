@@ -28,7 +28,7 @@ const (
 
 // Values accepted by the rt_k API.
 var (
-	stockRealtimeDailyBarFields = []string{
+	StockRealtimeDailyBarFields = []string{
 		StockRealtimeDailyBarFieldTSCode,
 		StockRealtimeDailyBarFieldName,
 		StockRealtimeDailyBarFieldPreClose,
@@ -47,9 +47,9 @@ var (
 	}
 )
 
-// stockRealtimeDailyBarAPIName is the name of the rt_k API, it also keys the
+// StockRealtimeDailyBarAPIName is the name of the rt_k API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockRealtimeDailyBarAPIName = "rt_k"
+const StockRealtimeDailyBarAPIName = "rt_k"
 
 // StockRealtimeDailyBarParams holds the input parameters of the rt_k API.
 // TSCode is required.
@@ -67,7 +67,7 @@ func (p *StockRealtimeDailyBarParams) validate() error {
 		return fmt.Errorf("rt_k: ts_code is required")
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockRealtimeDailyBarFields, field) {
+		if !slices.Contains(StockRealtimeDailyBarFields, field) {
 			return fmt.Errorf("rt_k: unknown field %q", field)
 		}
 	}
@@ -118,7 +118,7 @@ func (s *StockAPI) RealtimeDailyBar(ctx context.Context, params *StockRealtimeDa
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockRealtimeDailyBarAPIName,
+		APIName: StockRealtimeDailyBarAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

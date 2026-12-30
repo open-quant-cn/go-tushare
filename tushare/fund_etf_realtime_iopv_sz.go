@@ -25,7 +25,7 @@ const (
 
 // Values accepted by the rt_etf_sz_iopv API.
 var (
-	fundETFRealtimeIOPVSZFields = []string{
+	FundETFRealtimeIOPVSZFields = []string{
 		FundETFRealtimeIOPVSZFieldTradeTime,
 		FundETFRealtimeIOPVSZFieldTSCode,
 		FundETFRealtimeIOPVSZFieldVol,
@@ -41,9 +41,9 @@ var (
 	}
 )
 
-// fundETFRealtimeIOPVSZAPIName is the name of the rt_etf_sz_iopv API, it also keys the
+// FundETFRealtimeIOPVSZAPIName is the name of the rt_etf_sz_iopv API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const fundETFRealtimeIOPVSZAPIName = "rt_etf_sz_iopv"
+const FundETFRealtimeIOPVSZAPIName = "rt_etf_sz_iopv"
 
 // FundETFRealtimeIOPVSZParams holds the input parameters of the
 // rt_etf_sz_iopv API. Every parameter is optional.
@@ -58,7 +58,7 @@ type FundETFRealtimeIOPVSZParams struct {
 // validate checks the parameters against the values accepted by the API.
 func (p *FundETFRealtimeIOPVSZParams) validate() error {
 	for _, field := range p.Fields {
-		if !slices.Contains(fundETFRealtimeIOPVSZFields, field) {
+		if !slices.Contains(FundETFRealtimeIOPVSZFields, field) {
 			return fmt.Errorf("rt_etf_sz_iopv: unknown field %q", field)
 		}
 	}
@@ -105,7 +105,7 @@ func (s *FundAPI) ETFRealtimeIOPVSZ(ctx context.Context, params *FundETFRealtime
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: fundETFRealtimeIOPVSZAPIName,
+		APIName: FundETFRealtimeIOPVSZAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

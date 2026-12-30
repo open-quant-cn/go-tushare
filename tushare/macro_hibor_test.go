@@ -135,7 +135,7 @@ func TestHIBORAllFields(t *testing.T) {
 
 	items, err := api.HIBOR(context.Background(), &HIBORParams{
 		Date:   "20181130",
-		Fields: hiborFields,
+		Fields: HiborFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

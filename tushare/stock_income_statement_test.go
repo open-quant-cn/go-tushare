@@ -105,7 +105,7 @@ func TestStockIncomeStatementAllFields(t *testing.T) {
 
 	items, err := api.IncomeStatement(context.Background(), &StockIncomeStatementParams{
 		TSCode: "600000.SH",
-		Fields: stockIncomeStatementFields,
+		Fields: StockIncomeStatementFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

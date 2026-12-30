@@ -17,7 +17,7 @@ const (
 )
 
 // Values accepted by the ths_member API.
-var stockSectorMemberTHSFields = []string{
+var StockSectorMemberTHSFields = []string{
 	StockSectorMemberTHSFieldTSCode,
 	StockSectorMemberTHSFieldConCode,
 	StockSectorMemberTHSFieldConName,
@@ -25,9 +25,9 @@ var stockSectorMemberTHSFields = []string{
 	StockSectorMemberTHSFieldTradeDate,
 }
 
-// stockSectorMemberTHSAPIName is the name of the ths_member API, it also keys the
+// StockSectorMemberTHSAPIName is the name of the ths_member API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockSectorMemberTHSAPIName = "ths_member"
+const StockSectorMemberTHSAPIName = "ths_member"
 
 // StockSectorMemberTHSParams holds the input parameters of the ths_member API.
 // Every parameter is optional.
@@ -51,17 +51,17 @@ func (p *StockSectorMemberTHSParams) validate() error {
 	if p.ConCode != "" && !tsCodePattern.MatchString(p.ConCode) {
 		return fmt.Errorf("ths_member: invalid con_code %q", p.ConCode)
 	}
-	if err := validateDate(stockSectorMemberTHSAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(StockSectorMemberTHSAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockSectorMemberTHSAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(StockSectorMemberTHSAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockSectorMemberTHSAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(StockSectorMemberTHSAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockSectorMemberTHSFields, field) {
+		if !slices.Contains(StockSectorMemberTHSFields, field) {
 			return fmt.Errorf("ths_member: unknown field %q", field)
 		}
 	}
@@ -100,7 +100,7 @@ func (s *StockAPI) SectorMemberTHS(ctx context.Context, params *StockSectorMembe
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockSectorMemberTHSAPIName,
+		APIName: StockSectorMemberTHSAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

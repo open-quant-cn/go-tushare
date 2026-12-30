@@ -19,7 +19,7 @@ const (
 )
 
 // Values accepted by the stk_limit API.
-var stockDailyPriceLimitFields = []string{
+var StockDailyPriceLimitFields = []string{
 	StockDailyPriceLimitFieldTradeDate,
 	StockDailyPriceLimitFieldTSCode,
 	StockDailyPriceLimitFieldPreClose,
@@ -29,9 +29,9 @@ var stockDailyPriceLimitFields = []string{
 	StockDailyPriceLimitFieldExchange,
 }
 
-// stockDailyPriceLimitAPIName is the name of the stk_limit API, it also keys
+// StockDailyPriceLimitAPIName is the name of the stk_limit API, it also keys
 // the rate limit declared by the API in apiRateLimits.
-const stockDailyPriceLimitAPIName = "stk_limit"
+const StockDailyPriceLimitAPIName = "stk_limit"
 
 // stockDailyPriceLimitMinDate is the first date the API has data for, earlier
 // history cannot be fetched.
@@ -55,7 +55,7 @@ type StockDailyPriceLimitParams struct {
 // a real date formatted as YYYYMMDD and not earlier than the first date the API
 // has data for.
 func validateDailyPriceLimitDate(name, value string) error {
-	if err := validateDate(stockDailyPriceLimitAPIName, name, value); err != nil {
+	if err := validateDate(StockDailyPriceLimitAPIName, name, value); err != nil {
 		return err
 	}
 	if value != "" && value < stockDailyPriceLimitMinDate {
@@ -80,7 +80,7 @@ func (p *StockDailyPriceLimitParams) validate() error {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockDailyPriceLimitFields, field) {
+		if !slices.Contains(StockDailyPriceLimitFields, field) {
 			return fmt.Errorf("stk_limit: unknown field %q", field)
 		}
 	}
@@ -124,7 +124,7 @@ func (s *StockAPI) DailyPriceLimit(ctx context.Context, params *StockDailyPriceL
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockDailyPriceLimitAPIName,
+		APIName: StockDailyPriceLimitAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

@@ -114,7 +114,7 @@ func TestBondRepoDailyBarAllFields(t *testing.T) {
 
 	items, err := api.BondRepoDailyBar(context.Background(), &BondRepoDailyBarParams{
 		TradeDate: "20200804",
-		Fields:    bondRepoDailyBarFields,
+		Fields:    BondRepoDailyBarFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

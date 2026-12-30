@@ -114,7 +114,7 @@ func TestCNSDRReservesAllFields(t *testing.T) {
 
 	items, err := api.CNSDRReserves(context.Background(), &CNSDRReservesParams{
 		Month:  "202610",
-		Fields: cnsdrReservesFields,
+		Fields: CnsdrReservesFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

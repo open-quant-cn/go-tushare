@@ -142,7 +142,7 @@ func TestSHIBORAllFields(t *testing.T) {
 
 	items, err := api.SHIBOR(context.Background(), &SHIBORParams{
 		Date:   "20181101",
-		Fields: shiborFields,
+		Fields: ShiborFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

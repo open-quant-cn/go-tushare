@@ -21,7 +21,7 @@ const (
 
 // Values accepted by the rt_etf_min API.
 var (
-	fundETFRealtimeMinuteBarFields = []string{
+	FundETFRealtimeMinuteBarFields = []string{
 		FundETFRealtimeMinuteBarFieldTSCode,
 		FundETFRealtimeMinuteBarFieldTime,
 		FundETFRealtimeMinuteBarFieldOpen,
@@ -33,9 +33,9 @@ var (
 	}
 )
 
-// fundETFRealtimeMinuteBarAPIName is the name of the rt_etf_min API, it also keys the
+// FundETFRealtimeMinuteBarAPIName is the name of the rt_etf_min API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const fundETFRealtimeMinuteBarAPIName = "rt_etf_min"
+const FundETFRealtimeMinuteBarAPIName = "rt_etf_min"
 
 // FundETFRealtimeMinuteBarParams holds the input parameters of the rt_etf_min
 // API. Freq and TSCode are required.
@@ -53,14 +53,14 @@ func (p *FundETFRealtimeMinuteBarParams) validate() error {
 	if p.Freq == "" {
 		return fmt.Errorf("rt_etf_min: freq is required")
 	}
-	if !slices.Contains(realtimeMinuteBarFreqs, p.Freq) {
+	if !slices.Contains(RealtimeMinuteBarFreqs, p.Freq) {
 		return fmt.Errorf("rt_etf_min: invalid freq %q", p.Freq)
 	}
 	if p.TSCode == "" {
 		return fmt.Errorf("rt_etf_min: ts_code is required")
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(fundETFRealtimeMinuteBarFields, field) {
+		if !slices.Contains(FundETFRealtimeMinuteBarFields, field) {
 			return fmt.Errorf("rt_etf_min: unknown field %q", field)
 		}
 	}
@@ -103,7 +103,7 @@ func (s *FundAPI) ETFRealtimeMinuteBar(ctx context.Context, params *FundETFRealt
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: fundETFRealtimeMinuteBarAPIName,
+		APIName: FundETFRealtimeMinuteBarAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

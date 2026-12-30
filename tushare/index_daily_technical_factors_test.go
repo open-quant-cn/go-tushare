@@ -121,7 +121,7 @@ func TestIndexDailyTechnicalFactorsAllFields(t *testing.T) {
 
 	items, err := api.DailyTechnicalFactors(context.Background(), &IndexDailyTechnicalFactorsParams{
 		TSCode: "000001.SH",
-		Fields: indexDailyTechnicalFactorsFields,
+		Fields: IndexDailyTechnicalFactorsFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

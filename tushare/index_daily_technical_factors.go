@@ -101,7 +101,7 @@ const (
 )
 
 // Values accepted by the idx_factor_pro API.
-var indexDailyTechnicalFactorsFields = []string{
+var IndexDailyTechnicalFactorsFields = []string{
 	IndexDailyTechnicalFactorsFieldTSCode,
 	IndexDailyTechnicalFactorsFieldTradeDate,
 	IndexDailyTechnicalFactorsFieldOpen,
@@ -193,9 +193,9 @@ var indexDailyTechnicalFactorsFields = []string{
 	IndexDailyTechnicalFactorsFieldXsiiTd4Bfq,
 }
 
-// indexDailyTechnicalFactorsAPIName is the name of the idx_factor_pro API, it also keys the
+// IndexDailyTechnicalFactorsAPIName is the name of the idx_factor_pro API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const indexDailyTechnicalFactorsAPIName = "idx_factor_pro"
+const IndexDailyTechnicalFactorsAPIName = "idx_factor_pro"
 
 // IndexDailyTechnicalFactorsParams holds the input parameters of the idx_factor_pro API.
 // Every parameter is optional.
@@ -214,17 +214,17 @@ type IndexDailyTechnicalFactorsParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *IndexDailyTechnicalFactorsParams) validate() error {
-	if err := validateDate(indexDailyTechnicalFactorsAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(IndexDailyTechnicalFactorsAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(indexDailyTechnicalFactorsAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(IndexDailyTechnicalFactorsAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
-	if err := validateDate(indexDailyTechnicalFactorsAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(IndexDailyTechnicalFactorsAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(indexDailyTechnicalFactorsFields, field) {
+		if !slices.Contains(IndexDailyTechnicalFactorsFields, field) {
 			return fmt.Errorf("idx_factor_pro: unknown field %q", field)
 		}
 	}
@@ -348,7 +348,7 @@ func (s *IndexAPI) DailyTechnicalFactors(ctx context.Context, params *IndexDaily
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: indexDailyTechnicalFactorsAPIName,
+		APIName: IndexDailyTechnicalFactorsAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

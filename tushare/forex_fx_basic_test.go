@@ -127,7 +127,7 @@ func TestFXBasicAllFields(t *testing.T) {
 	items, err := api.FXBasic(context.Background(), &FXBasicParams{
 		Exchange: "FXCM",
 		Classify: FXBasicClassifyIndex,
-		Fields:   fxBasicFields,
+		Fields:   FxBasicFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

@@ -30,7 +30,7 @@ const (
 )
 
 // Values accepted by the limit_list_d API.
-var stockDailyPriceLimitListFields = []string{
+var StockDailyPriceLimitListFields = []string{
 	StockDailyPriceLimitListFieldTradeDate,
 	StockDailyPriceLimitListFieldTSCode,
 	StockDailyPriceLimitListFieldIndustry,
@@ -51,9 +51,9 @@ var stockDailyPriceLimitListFields = []string{
 	StockDailyPriceLimitListFieldLimit,
 }
 
-// stockDailyPriceLimitListAPIName is the name of the limit_list_d API, it also keys the
+// StockDailyPriceLimitListAPIName is the name of the limit_list_d API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockDailyPriceLimitListAPIName = "limit_list_d"
+const StockDailyPriceLimitListAPIName = "limit_list_d"
 
 // StockDailyPriceLimitListLimitType is the type of the price limit of the limit_list_d API.
 type StockDailyPriceLimitListLimitType string
@@ -65,8 +65,8 @@ const (
 	StockDailyPriceLimitListLimitTypeBroken StockDailyPriceLimitListLimitType = "Z"
 )
 
-// stockDailyPriceLimitListLimitTypes are the limit types accepted by the limit_list_d API.
-var stockDailyPriceLimitListLimitTypes = []StockDailyPriceLimitListLimitType{
+// StockDailyPriceLimitListLimitTypes are the limit types accepted by the limit_list_d API.
+var StockDailyPriceLimitListLimitTypes = []StockDailyPriceLimitListLimitType{
 	StockDailyPriceLimitListLimitTypeUp,
 	StockDailyPriceLimitListLimitTypeDown,
 	StockDailyPriceLimitListLimitTypeBroken,
@@ -82,8 +82,8 @@ const (
 	StockDailyPriceLimitListExchangeBJ StockDailyPriceLimitListExchange = "BJ"
 )
 
-// stockDailyPriceLimitListExchanges are the exchanges accepted by the limit_list_d API.
-var stockDailyPriceLimitListExchanges = []StockDailyPriceLimitListExchange{
+// StockDailyPriceLimitListExchanges are the exchanges accepted by the limit_list_d API.
+var StockDailyPriceLimitListExchanges = []StockDailyPriceLimitListExchange{
 	StockDailyPriceLimitListExchangeSH,
 	StockDailyPriceLimitListExchangeSZ,
 	StockDailyPriceLimitListExchangeBJ,
@@ -110,26 +110,26 @@ type StockDailyPriceLimitListParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *StockDailyPriceLimitListParams) validate() error {
-	if err := validateDate(stockDailyPriceLimitListAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(StockDailyPriceLimitListAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
 	if p.TSCode != "" && !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("limit_list_d: invalid ts_code %q", p.TSCode)
 	}
-	if p.LimitType != "" && !slices.Contains(stockDailyPriceLimitListLimitTypes, p.LimitType) {
+	if p.LimitType != "" && !slices.Contains(StockDailyPriceLimitListLimitTypes, p.LimitType) {
 		return fmt.Errorf("limit_list_d: invalid limit_type %q", p.LimitType)
 	}
-	if p.Exchange != "" && !slices.Contains(stockDailyPriceLimitListExchanges, p.Exchange) {
+	if p.Exchange != "" && !slices.Contains(StockDailyPriceLimitListExchanges, p.Exchange) {
 		return fmt.Errorf("limit_list_d: invalid exchange %q", p.Exchange)
 	}
-	if err := validateDate(stockDailyPriceLimitListAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(StockDailyPriceLimitListAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockDailyPriceLimitListAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(StockDailyPriceLimitListAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockDailyPriceLimitListFields, field) {
+		if !slices.Contains(StockDailyPriceLimitListFields, field) {
 			return fmt.Errorf("limit_list_d: unknown field %q", field)
 		}
 	}
@@ -183,7 +183,7 @@ func (s *StockAPI) DailyPriceLimitList(ctx context.Context, params *StockDailyPr
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockDailyPriceLimitListAPIName,
+		APIName: StockDailyPriceLimitListAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

@@ -17,7 +17,7 @@ const (
 )
 
 // Values accepted by the idx_anns API.
-var indexProviderAnnouncementFields = []string{
+var IndexProviderAnnouncementFields = []string{
 	IndexProviderAnnouncementFieldAnnDate,
 	IndexProviderAnnouncementFieldTitle,
 	IndexProviderAnnouncementFieldUrl,
@@ -25,9 +25,9 @@ var indexProviderAnnouncementFields = []string{
 	IndexProviderAnnouncementFieldType,
 }
 
-// indexProviderAnnouncementAPIName is the name of the idx_anns API, it also keys the
+// IndexProviderAnnouncementAPIName is the name of the idx_anns API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const indexProviderAnnouncementAPIName = "idx_anns"
+const IndexProviderAnnouncementAPIName = "idx_anns"
 
 // IndexProviderAnnouncementSrc is the index provider that published an announcement.
 type IndexProviderAnnouncementSrc string
@@ -40,8 +40,8 @@ const (
 	IndexProviderAnnouncementSrcCHC IndexProviderAnnouncementSrc = "华证指数"
 )
 
-// indexProviderAnnouncementSrcs are the providers accepted by the idx_anns API.
-var indexProviderAnnouncementSrcs = []IndexProviderAnnouncementSrc{
+// IndexProviderAnnouncementSrcs are the providers accepted by the idx_anns API.
+var IndexProviderAnnouncementSrcs = []IndexProviderAnnouncementSrc{
 	IndexProviderAnnouncementSrcCSI,
 	IndexProviderAnnouncementSrcCNI,
 	IndexProviderAnnouncementSrcHSI,
@@ -65,20 +65,20 @@ type IndexProviderAnnouncementParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *IndexProviderAnnouncementParams) validate() error {
-	if err := validateDate(indexProviderAnnouncementAPIName, "ann_date", p.AnnDate); err != nil {
+	if err := validateDate(IndexProviderAnnouncementAPIName, "ann_date", p.AnnDate); err != nil {
 		return err
 	}
-	if err := validateDate(indexProviderAnnouncementAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(IndexProviderAnnouncementAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(indexProviderAnnouncementAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(IndexProviderAnnouncementAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
-	if p.Src != "" && !slices.Contains(indexProviderAnnouncementSrcs, p.Src) {
+	if p.Src != "" && !slices.Contains(IndexProviderAnnouncementSrcs, p.Src) {
 		return fmt.Errorf("idx_anns: invalid src %q", p.Src)
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(indexProviderAnnouncementFields, field) {
+		if !slices.Contains(IndexProviderAnnouncementFields, field) {
 			return fmt.Errorf("idx_anns: unknown field %q", field)
 		}
 	}
@@ -118,7 +118,7 @@ func (s *IndexAPI) ProviderAnnouncement(ctx context.Context, params *IndexProvid
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: indexProviderAnnouncementAPIName,
+		APIName: IndexProviderAnnouncementAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

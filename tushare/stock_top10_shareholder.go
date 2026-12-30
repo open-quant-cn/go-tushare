@@ -21,7 +21,7 @@ const (
 )
 
 // Values accepted by the top10_holders API.
-var stockTop10ShareholderFields = []string{
+var StockTop10ShareholderFields = []string{
 	StockTop10ShareholderFieldTSCode,
 	StockTop10ShareholderFieldAnnDate,
 	StockTop10ShareholderFieldEndDate,
@@ -33,9 +33,9 @@ var stockTop10ShareholderFields = []string{
 	StockTop10ShareholderFieldHolderType,
 }
 
-// stockTop10ShareholderAPIName is the name of the top10_holders API, it also keys the
+// StockTop10ShareholderAPIName is the name of the top10_holders API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockTop10ShareholderAPIName = "top10_holders"
+const StockTop10ShareholderAPIName = "top10_holders"
 
 // StockTop10ShareholderParams holds the input parameters of the top10_holders API.
 // TSCode is required.
@@ -62,20 +62,20 @@ func (p *StockTop10ShareholderParams) validate() error {
 	if !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("top10_holders: invalid ts_code %q", p.TSCode)
 	}
-	if err := validateDate(stockTop10ShareholderAPIName, "period", p.Period); err != nil {
+	if err := validateDate(StockTop10ShareholderAPIName, "period", p.Period); err != nil {
 		return err
 	}
-	if err := validateDate(stockTop10ShareholderAPIName, "ann_date", p.AnnDate); err != nil {
+	if err := validateDate(StockTop10ShareholderAPIName, "ann_date", p.AnnDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockTop10ShareholderAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(StockTop10ShareholderAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockTop10ShareholderAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(StockTop10ShareholderAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockTop10ShareholderFields, field) {
+		if !slices.Contains(StockTop10ShareholderFields, field) {
 			return fmt.Errorf("top10_holders: unknown field %q", field)
 		}
 	}
@@ -120,7 +120,7 @@ func (s *StockAPI) Top10Shareholder(ctx context.Context, params *StockTop10Share
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockTop10ShareholderAPIName,
+		APIName: StockTop10ShareholderAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

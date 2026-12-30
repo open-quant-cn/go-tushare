@@ -142,7 +142,7 @@ func TestCNGDPAllFields(t *testing.T) {
 
 	items, err := api.CNGDP(context.Background(), &CNGDPParams{
 		Quarter: "2019Q4",
-		Fields:  cngdpFields,
+		Fields:  CngdpFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

@@ -107,7 +107,7 @@ func TestIndexIndustryMemberCIAllFields(t *testing.T) {
 
 	items, err := api.IndustryMemberCI(context.Background(), &IndexIndustryMemberCIParams{
 		L2Code: "CI005835.CI",
-		Fields: indexIndustryMemberCIFields,
+		Fields: IndexIndustryMemberCIFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

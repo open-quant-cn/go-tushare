@@ -24,7 +24,7 @@ const (
 
 // Values accepted by the hk_daily API.
 var (
-	hkDailyBarFields = []string{
+	HkDailyBarFields = []string{
 		HKDailyBarFieldTSCode,
 		HKDailyBarFieldTradeDate,
 		HKDailyBarFieldOpen,
@@ -39,9 +39,9 @@ var (
 	}
 )
 
-// hkDailyBarAPIName is the name of the hk_daily API, it also keys the
+// HkDailyBarAPIName is the name of the hk_daily API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const hkDailyBarAPIName = "hk_daily"
+const HkDailyBarAPIName = "hk_daily"
 
 // HKDailyBarParams holds the input parameters of the hk_daily API. Every
 // parameter is optional.
@@ -60,17 +60,17 @@ type HKDailyBarParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *HKDailyBarParams) validate() error {
-	if err := validateDate(hkDailyBarAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(HkDailyBarAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(hkDailyBarAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(HkDailyBarAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(hkDailyBarAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(HkDailyBarAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(hkDailyBarFields, field) {
+		if !slices.Contains(HkDailyBarFields, field) {
 			return fmt.Errorf("hk_daily: unknown field %q", field)
 		}
 	}
@@ -115,7 +115,7 @@ func (s *StockAPI) HKDailyBar(ctx context.Context, params *HKDailyBarParams, opt
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: hkDailyBarAPIName,
+		APIName: HkDailyBarAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

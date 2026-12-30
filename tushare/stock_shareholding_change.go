@@ -26,7 +26,7 @@ const (
 )
 
 // Values accepted by the stk_holdertrade API.
-var stockShareholdingChangeFields = []string{
+var StockShareholdingChangeFields = []string{
 	StockShareholdingChangeFieldTSCode,
 	StockShareholdingChangeFieldAnnDate,
 	StockShareholdingChangeFieldHolderName,
@@ -43,9 +43,9 @@ var stockShareholdingChangeFields = []string{
 	StockShareholdingChangeFieldCurStage,
 }
 
-// stockShareholdingChangeAPIName is the name of the stk_holdertrade API, it also keys the
+// StockShareholdingChangeAPIName is the name of the stk_holdertrade API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockShareholdingChangeAPIName = "stk_holdertrade"
+const StockShareholdingChangeAPIName = "stk_holdertrade"
 
 // StockShareholdingChangeTradeType is the type of a shareholding change.
 type StockShareholdingChangeTradeType string
@@ -56,8 +56,8 @@ const (
 	StockShareholdingChangeTradeTypeDecrease StockShareholdingChangeTradeType = "DE"
 )
 
-// stockShareholdingChangeTradeTypes are the trade types accepted by the stk_holdertrade API.
-var stockShareholdingChangeTradeTypes = []StockShareholdingChangeTradeType{
+// StockShareholdingChangeTradeTypes are the trade types accepted by the stk_holdertrade API.
+var StockShareholdingChangeTradeTypes = []StockShareholdingChangeTradeType{
 	StockShareholdingChangeTradeTypeIncrease,
 	StockShareholdingChangeTradeTypeDecrease,
 }
@@ -72,8 +72,8 @@ const (
 	StockShareholdingChangeHolderTypeExecutive StockShareholdingChangeHolderType = "G"
 )
 
-// stockShareholdingChangeHolderTypes are the shareholder types accepted by the stk_holdertrade API.
-var stockShareholdingChangeHolderTypes = []StockShareholdingChangeHolderType{
+// StockShareholdingChangeHolderTypes are the shareholder types accepted by the stk_holdertrade API.
+var StockShareholdingChangeHolderTypes = []StockShareholdingChangeHolderType{
 	StockShareholdingChangeHolderTypeCompany,
 	StockShareholdingChangeHolderTypePerson,
 	StockShareholdingChangeHolderTypeExecutive,
@@ -103,23 +103,23 @@ func (p *StockShareholdingChangeParams) validate() error {
 	if p.TSCode != "" && !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("stk_holdertrade: invalid ts_code %q", p.TSCode)
 	}
-	if err := validateDate(stockShareholdingChangeAPIName, "ann_date", p.AnnDate); err != nil {
+	if err := validateDate(StockShareholdingChangeAPIName, "ann_date", p.AnnDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockShareholdingChangeAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(StockShareholdingChangeAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockShareholdingChangeAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(StockShareholdingChangeAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
-	if p.TradeType != "" && !slices.Contains(stockShareholdingChangeTradeTypes, p.TradeType) {
+	if p.TradeType != "" && !slices.Contains(StockShareholdingChangeTradeTypes, p.TradeType) {
 		return fmt.Errorf("stk_holdertrade: invalid trade_type %q", p.TradeType)
 	}
-	if p.HolderType != "" && !slices.Contains(stockShareholdingChangeHolderTypes, p.HolderType) {
+	if p.HolderType != "" && !slices.Contains(StockShareholdingChangeHolderTypes, p.HolderType) {
 		return fmt.Errorf("stk_holdertrade: invalid holder_type %q", p.HolderType)
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockShareholdingChangeFields, field) {
+		if !slices.Contains(StockShareholdingChangeFields, field) {
 			return fmt.Errorf("stk_holdertrade: unknown field %q", field)
 		}
 	}
@@ -170,7 +170,7 @@ func (s *StockAPI) ShareholdingChange(ctx context.Context, params *StockSharehol
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockShareholdingChangeAPIName,
+		APIName: StockShareholdingChangeAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

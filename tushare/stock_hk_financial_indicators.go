@@ -100,8 +100,8 @@ const (
 
 // Values accepted by the hk_fina_indicator API.
 var (
-	hkFinancialIndicatorsReportTypes = []HKFinancialIndicatorsReportType{HKFinancialIndicatorsReportTypeQ1, HKFinancialIndicatorsReportTypeQ2, HKFinancialIndicatorsReportTypeQ3, HKFinancialIndicatorsReportTypeQ4}
-	hkFinancialIndicatorsFields      = []string{
+	HkFinancialIndicatorsReportTypes = []HKFinancialIndicatorsReportType{HKFinancialIndicatorsReportTypeQ1, HKFinancialIndicatorsReportTypeQ2, HKFinancialIndicatorsReportTypeQ3, HKFinancialIndicatorsReportTypeQ4}
+	HkFinancialIndicatorsFields      = []string{
 		HKFinancialIndicatorsFieldTSCode,
 		HKFinancialIndicatorsFieldName,
 		HKFinancialIndicatorsFieldEndDate,
@@ -192,9 +192,9 @@ var (
 	}
 )
 
-// hkFinancialIndicatorsAPIName is the name of the hk_fina_indicator API, it also keys the
+// HkFinancialIndicatorsAPIName is the name of the hk_fina_indicator API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const hkFinancialIndicatorsAPIName = "hk_fina_indicator"
+const HkFinancialIndicatorsAPIName = "hk_fina_indicator"
 
 // HKFinancialIndicatorsReportType is the type of the report period.
 type HKFinancialIndicatorsReportType string
@@ -233,20 +233,20 @@ func (p *HKFinancialIndicatorsParams) validate() error {
 	if p.TSCode == "" {
 		return fmt.Errorf("hk_fina_indicator: ts_code is required")
 	}
-	if err := validateDate(hkFinancialIndicatorsAPIName, "period", p.Period); err != nil {
+	if err := validateDate(HkFinancialIndicatorsAPIName, "period", p.Period); err != nil {
 		return err
 	}
-	if p.ReportType != "" && !slices.Contains(hkFinancialIndicatorsReportTypes, p.ReportType) {
+	if p.ReportType != "" && !slices.Contains(HkFinancialIndicatorsReportTypes, p.ReportType) {
 		return fmt.Errorf("hk_fina_indicator: invalid report_type %q", p.ReportType)
 	}
-	if err := validateDate(hkFinancialIndicatorsAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(HkFinancialIndicatorsAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(hkFinancialIndicatorsAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(HkFinancialIndicatorsAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(hkFinancialIndicatorsFields, field) {
+		if !slices.Contains(HkFinancialIndicatorsFields, field) {
 			return fmt.Errorf("hk_fina_indicator: unknown field %q", field)
 		}
 	}
@@ -371,7 +371,7 @@ func (s *StockAPI) HKFinancialIndicators(ctx context.Context, params *HKFinancia
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: hkFinancialIndicatorsAPIName,
+		APIName: HkFinancialIndicatorsAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

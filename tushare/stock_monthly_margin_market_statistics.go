@@ -32,7 +32,7 @@ const (
 )
 
 // Values accepted by the margin_mkt_m API.
-var stockMonthlyMarginMarketStatisticsFields = []string{
+var StockMonthlyMarginMarketStatisticsFields = []string{
 	StockMonthlyMarginMarketStatisticsFieldMonth,
 	StockMonthlyMarginMarketStatisticsFieldTgtSecCnt,
 	StockMonthlyMarginMarketStatisticsFieldRzmre,
@@ -54,9 +54,9 @@ var stockMonthlyMarginMarketStatisticsFields = []string{
 	StockMonthlyMarginMarketStatisticsFieldAvgMaintRatio,
 }
 
-// stockMonthlyMarginMarketStatisticsAPIName is the name of the margin_mkt_m API, it also keys the
+// StockMonthlyMarginMarketStatisticsAPIName is the name of the margin_mkt_m API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockMonthlyMarginMarketStatisticsAPIName = "margin_mkt_m"
+const StockMonthlyMarginMarketStatisticsAPIName = "margin_mkt_m"
 
 // stockMonthlyMarginMarketStatisticsMonthPattern matches a month formatted as
 // YYYYMM with a month between 01 and 12.
@@ -87,7 +87,7 @@ func (p *StockMonthlyMarginMarketStatisticsParams) validate() error {
 		return fmt.Errorf("margin_mkt_m: invalid end_month %q, expected YYYYMM", p.EndMonth)
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockMonthlyMarginMarketStatisticsFields, field) {
+		if !slices.Contains(StockMonthlyMarginMarketStatisticsFields, field) {
 			return fmt.Errorf("margin_mkt_m: unknown field %q", field)
 		}
 	}
@@ -141,7 +141,7 @@ func (s *StockAPI) MonthlyMarginMarketStatistics(ctx context.Context, params *St
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockMonthlyMarginMarketStatisticsAPIName,
+		APIName: StockMonthlyMarginMarketStatisticsAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

@@ -117,7 +117,7 @@ func TestConvertibleBondRatingAllFields(t *testing.T) {
 
 	items, err := api.ConvertibleBondRating(context.Background(), &ConvertibleBondRatingParams{
 		TSCode: "128119.SZ",
-		Fields: convertibleBondRatingFields,
+		Fields: ConvertibleBondRatingFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

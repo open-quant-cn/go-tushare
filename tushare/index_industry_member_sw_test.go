@@ -142,7 +142,7 @@ func TestIndexIndustryMemberSWAllFields(t *testing.T) {
 
 	items, err := api.IndustryMemberSW(context.Background(), &IndexIndustryMemberSWParams{
 		L3Code: "850531.SI",
-		Fields: indexIndustryMemberSWFields,
+		Fields: IndexIndustryMemberSWFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

@@ -23,7 +23,7 @@ const (
 )
 
 // Values accepted by the index_monthly API.
-var indexMonthlyBarFields = []string{
+var IndexMonthlyBarFields = []string{
 	IndexMonthlyBarFieldTSCode,
 	IndexMonthlyBarFieldTradeDate,
 	IndexMonthlyBarFieldClose,
@@ -37,9 +37,9 @@ var indexMonthlyBarFields = []string{
 	IndexMonthlyBarFieldAmount,
 }
 
-// indexMonthlyBarAPIName is the name of the index_monthly API, it also keys the
+// IndexMonthlyBarAPIName is the name of the index_monthly API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const indexMonthlyBarAPIName = "index_monthly"
+const IndexMonthlyBarAPIName = "index_monthly"
 
 // IndexMonthlyBarParams holds the input parameters of the index_monthly API.
 // Every parameter is optional.
@@ -58,17 +58,17 @@ type IndexMonthlyBarParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *IndexMonthlyBarParams) validate() error {
-	if err := validateDate(indexMonthlyBarAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(IndexMonthlyBarAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(indexMonthlyBarAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(IndexMonthlyBarAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(indexMonthlyBarAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(IndexMonthlyBarAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(indexMonthlyBarFields, field) {
+		if !slices.Contains(IndexMonthlyBarFields, field) {
 			return fmt.Errorf("index_monthly: unknown field %q", field)
 		}
 	}
@@ -113,7 +113,7 @@ func (s *IndexAPI) MonthlyBar(ctx context.Context, params *IndexMonthlyBarParams
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: indexMonthlyBarAPIName,
+		APIName: IndexMonthlyBarAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

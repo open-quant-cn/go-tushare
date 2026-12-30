@@ -24,7 +24,7 @@ const (
 )
 
 // Values accepted by the fx_daily API.
-var fxDailyBarFields = []string{
+var FxDailyBarFields = []string{
 	FXDailyBarFieldTSCode,
 	FXDailyBarFieldTradeDate,
 	FXDailyBarFieldBidOpen,
@@ -39,9 +39,9 @@ var fxDailyBarFields = []string{
 	FXDailyBarFieldExchange,
 }
 
-// fxDailyBarAPIName is the name of the fx_daily API, it also keys the
+// FxDailyBarAPIName is the name of the fx_daily API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const fxDailyBarAPIName = "fx_daily"
+const FxDailyBarAPIName = "fx_daily"
 
 // FXDailyBarParams holds the input parameters of the fx_daily API.
 // Every parameter is optional.
@@ -62,17 +62,17 @@ type FXDailyBarParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *FXDailyBarParams) validate() error {
-	if err := validateDate(fxDailyBarAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(FxDailyBarAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(fxDailyBarAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(FxDailyBarAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(fxDailyBarAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(FxDailyBarAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(fxDailyBarFields, field) {
+		if !slices.Contains(FxDailyBarFields, field) {
 			return fmt.Errorf("fx_daily: unknown field %q", field)
 		}
 	}
@@ -122,7 +122,7 @@ func (s *ForexAPI) FXDailyBar(ctx context.Context, params *FXDailyBarParams, opt
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: fxDailyBarAPIName,
+		APIName: FxDailyBarAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

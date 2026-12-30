@@ -121,7 +121,7 @@ func TestIndexVIXDailyBarAllFields(t *testing.T) {
 
 	items, err := api.VIXDailyBar(context.Background(), &IndexVIXDailyBarParams{
 		TradeDate: "20260916",
-		Fields:    indexVIXDailyBarFields,
+		Fields:    IndexVIXDailyBarFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

@@ -21,7 +21,7 @@ const (
 )
 
 // Values accepted by the fund_nav API.
-var fundDailyNAVFields = []string{
+var FundDailyNAVFields = []string{
 	FundDailyNAVFieldTSCode,
 	FundDailyNAVFieldAnnDate,
 	FundDailyNAVFieldNavDate,
@@ -33,9 +33,9 @@ var fundDailyNAVFields = []string{
 	FundDailyNAVFieldAdjNav,
 }
 
-// fundDailyNAVAPIName is the name of the fund_nav API, it also keys the
+// FundDailyNAVAPIName is the name of the fund_nav API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const fundDailyNAVAPIName = "fund_nav"
+const FundDailyNAVAPIName = "fund_nav"
 
 // FundDailyNAVMarket is the market a fund is traded on.
 type FundDailyNAVMarket string
@@ -46,8 +46,8 @@ const (
 	FundDailyNAVMarketOTC      FundDailyNAVMarket = "O"
 )
 
-// fundDailyNAVMarkets are the markets accepted by the fund_nav API.
-var fundDailyNAVMarkets = []FundDailyNAVMarket{
+// FundDailyNAVMarkets are the markets accepted by the fund_nav API.
+var FundDailyNAVMarkets = []FundDailyNAVMarket{
 	FundDailyNAVMarketExchange,
 	FundDailyNAVMarketOTC,
 }
@@ -74,20 +74,20 @@ func (p *FundDailyNAVParams) validate() error {
 	if p.TSCode == "" && p.NavDate == "" {
 		return fmt.Errorf("fund_nav: ts_code or nav_date is required")
 	}
-	if err := validateDate(fundDailyNAVAPIName, "nav_date", p.NavDate); err != nil {
+	if err := validateDate(FundDailyNAVAPIName, "nav_date", p.NavDate); err != nil {
 		return err
 	}
-	if p.Market != "" && !slices.Contains(fundDailyNAVMarkets, p.Market) {
+	if p.Market != "" && !slices.Contains(FundDailyNAVMarkets, p.Market) {
 		return fmt.Errorf("fund_nav: invalid market %q", p.Market)
 	}
-	if err := validateDate(fundDailyNAVAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(FundDailyNAVAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(fundDailyNAVAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(FundDailyNAVAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(fundDailyNAVFields, field) {
+		if !slices.Contains(FundDailyNAVFields, field) {
 			return fmt.Errorf("fund_nav: unknown field %q", field)
 		}
 	}
@@ -130,7 +130,7 @@ func (s *FundAPI) DailyNAV(ctx context.Context, params *FundDailyNAVParams, opts
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: fundDailyNAVAPIName,
+		APIName: FundDailyNAVAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

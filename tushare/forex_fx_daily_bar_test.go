@@ -175,7 +175,7 @@ func TestFXDailyBarAllFields(t *testing.T) {
 		TSCode:    "USDCNH.FXCM",
 		StartDate: "20190101",
 		EndDate:   "20190524",
-		Fields:    fxDailyBarFields,
+		Fields:    FxDailyBarFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

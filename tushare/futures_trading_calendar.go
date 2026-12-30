@@ -17,12 +17,12 @@ const (
 
 // Values accepted by the fut_trade_cal API.
 var (
-	futuresTradingCalendarExchanges    = []Exchange{ExchangeSHFE, ExchangeDCE, ExchangeCFFEX, ExchangeCZCE, ExchangeINE}
-	futuresTradingCalendarIsOpenValues = []FuturesTradingCalendarIsOpen{
+	FuturesTradingCalendarExchanges    = []Exchange{ExchangeSHFE, ExchangeDCE, ExchangeCFFEX, ExchangeCZCE, ExchangeINE}
+	FuturesTradingCalendarIsOpenValues = []FuturesTradingCalendarIsOpen{
 		FuturesTradingCalendarIsOpenClosed,
 		FuturesTradingCalendarIsOpenTrading,
 	}
-	futuresTradingCalendarFields = []string{
+	FuturesTradingCalendarFields = []string{
 		FuturesTradingCalendarFieldExchange,
 		FuturesTradingCalendarFieldCalDate,
 		FuturesTradingCalendarFieldIsOpen,
@@ -30,9 +30,9 @@ var (
 	}
 )
 
-// futuresTradingCalendarAPIName is the name of the fut_trade_cal API, it also keys the
+// FuturesTradingCalendarAPIName is the name of the fut_trade_cal API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const futuresTradingCalendarAPIName = "fut_trade_cal"
+const FuturesTradingCalendarAPIName = "fut_trade_cal"
 
 // FuturesTradingCalendarIsOpen tells whether a day is a trading day, the API
 // documents it as an integer.
@@ -64,20 +64,20 @@ type FuturesTradingCalendarParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *FuturesTradingCalendarParams) validate() error {
-	if p.Exchange != "" && !slices.Contains(futuresTradingCalendarExchanges, p.Exchange) {
+	if p.Exchange != "" && !slices.Contains(FuturesTradingCalendarExchanges, p.Exchange) {
 		return fmt.Errorf("fut_trade_cal: invalid exchange %q", p.Exchange)
 	}
-	if err := validateDate(futuresTradingCalendarAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(FuturesTradingCalendarAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(futuresTradingCalendarAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(FuturesTradingCalendarAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
-	if p.IsOpen != nil && !slices.Contains(futuresTradingCalendarIsOpenValues, *p.IsOpen) {
+	if p.IsOpen != nil && !slices.Contains(FuturesTradingCalendarIsOpenValues, *p.IsOpen) {
 		return fmt.Errorf("fut_trade_cal: invalid is_open %d", *p.IsOpen)
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(futuresTradingCalendarFields, field) {
+		if !slices.Contains(FuturesTradingCalendarFields, field) {
 			return fmt.Errorf("fut_trade_cal: unknown field %q", field)
 		}
 	}
@@ -115,7 +115,7 @@ func (s *FuturesAPI) FuturesTradingCalendar(ctx context.Context, params *Futures
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: futuresTradingCalendarAPIName,
+		APIName: FuturesTradingCalendarAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

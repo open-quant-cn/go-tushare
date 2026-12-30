@@ -26,7 +26,7 @@ const (
 )
 
 // Values accepted by the pledge_detail API.
-var stockSharePledgeDetailFields = []string{
+var StockSharePledgeDetailFields = []string{
 	StockSharePledgeDetailFieldTSCode,
 	StockSharePledgeDetailFieldAnnDate,
 	StockSharePledgeDetailFieldHolderName,
@@ -43,9 +43,9 @@ var stockSharePledgeDetailFields = []string{
 	StockSharePledgeDetailFieldIsBuyback,
 }
 
-// stockSharePledgeDetailAPIName is the name of the pledge_detail API, it also keys the
+// StockSharePledgeDetailAPIName is the name of the pledge_detail API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockSharePledgeDetailAPIName = "pledge_detail"
+const StockSharePledgeDetailAPIName = "pledge_detail"
 
 // StockSharePledgeDetailParams holds the input parameters of the pledge_detail API.
 // Every parameter is optional.
@@ -67,17 +67,17 @@ func (p *StockSharePledgeDetailParams) validate() error {
 	if p.TSCode != "" && !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("pledge_detail: invalid ts_code %q", p.TSCode)
 	}
-	if err := validateDate(stockSharePledgeDetailAPIName, "ann_date", p.AnnDate); err != nil {
+	if err := validateDate(StockSharePledgeDetailAPIName, "ann_date", p.AnnDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockSharePledgeDetailAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(StockSharePledgeDetailAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockSharePledgeDetailAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(StockSharePledgeDetailAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockSharePledgeDetailFields, field) {
+		if !slices.Contains(StockSharePledgeDetailFields, field) {
 			return fmt.Errorf("pledge_detail: unknown field %q", field)
 		}
 	}
@@ -126,7 +126,7 @@ func (s *StockAPI) SharePledgeDetail(ctx context.Context, params *StockSharePled
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockSharePledgeDetailAPIName,
+		APIName: StockSharePledgeDetailAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

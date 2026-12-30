@@ -114,7 +114,7 @@ func TestCNEconomicReleaseScheduleAllFields(t *testing.T) {
 
 	items, err := api.CNEconomicReleaseSchedule(context.Background(), &CNEconomicReleaseScheduleParams{
 		Month:  "202604",
-		Fields: cnEconomicReleaseScheduleFields,
+		Fields: CnEconomicReleaseScheduleFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

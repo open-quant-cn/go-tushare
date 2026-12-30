@@ -18,7 +18,7 @@ const (
 )
 
 // Values accepted by the top10_cb_holders API.
-var convertibleBondTop10HolderFields = []string{
+var ConvertibleBondTop10HolderFields = []string{
 	ConvertibleBondTop10HolderFieldTSCode,
 	ConvertibleBondTop10HolderFieldEndDate,
 	ConvertibleBondTop10HolderFieldHolderRank,
@@ -27,9 +27,9 @@ var convertibleBondTop10HolderFields = []string{
 	ConvertibleBondTop10HolderFieldHoldRatio,
 }
 
-// convertibleBondTop10HolderAPIName is the name of the top10_cb_holders API, it also keys the
+// ConvertibleBondTop10HolderAPIName is the name of the top10_cb_holders API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const convertibleBondTop10HolderAPIName = "top10_cb_holders"
+const ConvertibleBondTop10HolderAPIName = "top10_cb_holders"
 
 // ConvertibleBondTop10HolderParams holds the input parameters of the top10_cb_holders API.
 // TSCode is required.
@@ -54,17 +54,17 @@ func (p *ConvertibleBondTop10HolderParams) validate() error {
 	if !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("top10_cb_holders: invalid ts_code %q", p.TSCode)
 	}
-	if err := validateDate(convertibleBondTop10HolderAPIName, "period", p.Period); err != nil {
+	if err := validateDate(ConvertibleBondTop10HolderAPIName, "period", p.Period); err != nil {
 		return err
 	}
-	if err := validateDate(convertibleBondTop10HolderAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(ConvertibleBondTop10HolderAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(convertibleBondTop10HolderAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(ConvertibleBondTop10HolderAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(convertibleBondTop10HolderFields, field) {
+		if !slices.Contains(ConvertibleBondTop10HolderFields, field) {
 			return fmt.Errorf("top10_cb_holders: unknown field %q", field)
 		}
 	}
@@ -105,7 +105,7 @@ func (s *BondAPI) ConvertibleBondTop10Holder(ctx context.Context, params *Conver
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: convertibleBondTop10HolderAPIName,
+		APIName: ConvertibleBondTop10HolderAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

@@ -100,7 +100,7 @@ func TestKRStockMarketFundingAllFields(t *testing.T) {
 
 	items, err := api.KRStockMarketFunding(context.Background(), &KRStockMarketFundingParams{
 		TradeDate: "20261103",
-		Fields:    krStockMarketFundingFields,
+		Fields:    KrStockMarketFundingFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

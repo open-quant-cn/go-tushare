@@ -28,7 +28,7 @@ const (
 
 // Values accepted by the rt_etf_k API.
 var (
-	fundETFRealtimeDailyBarFields = []string{
+	FundETFRealtimeDailyBarFields = []string{
 		FundETFRealtimeDailyBarFieldTSCode,
 		FundETFRealtimeDailyBarFieldName,
 		FundETFRealtimeDailyBarFieldPreClose,
@@ -47,9 +47,9 @@ var (
 	}
 )
 
-// fundETFRealtimeDailyBarAPIName is the name of the rt_etf_k API, it also keys the
+// FundETFRealtimeDailyBarAPIName is the name of the rt_etf_k API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const fundETFRealtimeDailyBarAPIName = "rt_etf_k"
+const FundETFRealtimeDailyBarAPIName = "rt_etf_k"
 
 // FundETFRealtimeDailyBarParams holds the input parameters of the rt_etf_k
 // API. TSCode is required.
@@ -67,7 +67,7 @@ func (p *FundETFRealtimeDailyBarParams) validate() error {
 		return fmt.Errorf("rt_etf_k: ts_code is required")
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(fundETFRealtimeDailyBarFields, field) {
+		if !slices.Contains(FundETFRealtimeDailyBarFields, field) {
 			return fmt.Errorf("rt_etf_k: unknown field %q", field)
 		}
 	}
@@ -118,7 +118,7 @@ func (s *FundAPI) ETFRealtimeDailyBar(ctx context.Context, params *FundETFRealti
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: fundETFRealtimeDailyBarAPIName,
+		APIName: FundETFRealtimeDailyBarAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

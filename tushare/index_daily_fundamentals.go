@@ -24,7 +24,7 @@ const (
 )
 
 // Values accepted by the index_dailybasic API.
-var indexDailyFundamentalsFields = []string{
+var IndexDailyFundamentalsFields = []string{
 	IndexDailyFundamentalsFieldTSCode,
 	IndexDailyFundamentalsFieldTradeDate,
 	IndexDailyFundamentalsFieldTotalMV,
@@ -39,9 +39,9 @@ var indexDailyFundamentalsFields = []string{
 	IndexDailyFundamentalsFieldPB,
 }
 
-// indexDailyFundamentalsAPIName is the name of the index_dailybasic API, it also keys the
+// IndexDailyFundamentalsAPIName is the name of the index_dailybasic API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const indexDailyFundamentalsAPIName = "index_dailybasic"
+const IndexDailyFundamentalsAPIName = "index_dailybasic"
 
 // IndexDailyFundamentalsParams holds the input parameters of the index_dailybasic API.
 // Every parameter is optional.
@@ -60,20 +60,20 @@ type IndexDailyFundamentalsParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *IndexDailyFundamentalsParams) validate() error {
-	if err := validateDate(indexDailyFundamentalsAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(IndexDailyFundamentalsAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
 	if p.TSCode != "" && !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("index_dailybasic: invalid ts_code %q", p.TSCode)
 	}
-	if err := validateDate(indexDailyFundamentalsAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(IndexDailyFundamentalsAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(indexDailyFundamentalsAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(IndexDailyFundamentalsAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(indexDailyFundamentalsFields, field) {
+		if !slices.Contains(IndexDailyFundamentalsFields, field) {
 			return fmt.Errorf("index_dailybasic: unknown field %q", field)
 		}
 	}
@@ -119,7 +119,7 @@ func (s *IndexAPI) DailyFundamentals(ctx context.Context, params *IndexDailyFund
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: indexDailyFundamentalsAPIName,
+		APIName: IndexDailyFundamentalsAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

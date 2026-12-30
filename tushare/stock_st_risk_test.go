@@ -101,7 +101,7 @@ func TestStockSTRiskAllFields(t *testing.T) {
 
 	items, err := api.STRisk(context.Background(), &StockSTRiskParams{
 		TSCode: "300125.SZ",
-		Fields: stockSTRiskFields,
+		Fields: StockSTRiskFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

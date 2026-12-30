@@ -47,7 +47,7 @@ const (
 )
 
 // Values accepted by the cb_issue API.
-var convertibleBondIssuanceFields = []string{
+var ConvertibleBondIssuanceFields = []string{
 	ConvertibleBondIssuanceFieldTSCode,
 	ConvertibleBondIssuanceFieldAnnDate,
 	ConvertibleBondIssuanceFieldResAnnDate,
@@ -85,9 +85,9 @@ var convertibleBondIssuanceFields = []string{
 	ConvertibleBondIssuanceFieldLeadUnderwriterVol,
 }
 
-// convertibleBondIssuanceAPIName is the name of the cb_issue API, it also keys the
+// ConvertibleBondIssuanceAPIName is the name of the cb_issue API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const convertibleBondIssuanceAPIName = "cb_issue"
+const ConvertibleBondIssuanceAPIName = "cb_issue"
 
 // ConvertibleBondIssuanceParams holds the input parameters of the cb_issue API.
 // Every parameter is optional.
@@ -109,17 +109,17 @@ func (p *ConvertibleBondIssuanceParams) validate() error {
 	if p.TSCode != "" && !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("cb_issue: invalid ts_code %q", p.TSCode)
 	}
-	if err := validateDate(convertibleBondIssuanceAPIName, "ann_date", p.AnnDate); err != nil {
+	if err := validateDate(ConvertibleBondIssuanceAPIName, "ann_date", p.AnnDate); err != nil {
 		return err
 	}
-	if err := validateDate(convertibleBondIssuanceAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(ConvertibleBondIssuanceAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(convertibleBondIssuanceAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(ConvertibleBondIssuanceAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(convertibleBondIssuanceFields, field) {
+		if !slices.Contains(ConvertibleBondIssuanceFields, field) {
 			return fmt.Errorf("cb_issue: unknown field %q", field)
 		}
 	}
@@ -187,7 +187,7 @@ func (s *BondAPI) ConvertibleBondIssuance(ctx context.Context, params *Convertib
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: convertibleBondIssuanceAPIName,
+		APIName: ConvertibleBondIssuanceAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

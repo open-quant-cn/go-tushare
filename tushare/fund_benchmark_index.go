@@ -20,7 +20,7 @@ const (
 )
 
 // Values accepted by the mkt_idx_bmk API.
-var fundBenchmarkIndexFields = []string{
+var FundBenchmarkIndexFields = []string{
 	FundBenchmarkIndexFieldTSCode,
 	FundBenchmarkIndexFieldSymbol,
 	FundBenchmarkIndexFieldName,
@@ -31,9 +31,9 @@ var fundBenchmarkIndexFields = []string{
 	FundBenchmarkIndexFieldIdxType,
 }
 
-// fundBenchmarkIndexAPIName is the name of the mkt_idx_bmk API, it also keys the
+// FundBenchmarkIndexAPIName is the name of the mkt_idx_bmk API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const fundBenchmarkIndexAPIName = "mkt_idx_bmk"
+const FundBenchmarkIndexAPIName = "mkt_idx_bmk"
 
 // FundBenchmarkIndexBmkLevel is the library a benchmark belongs to.
 type FundBenchmarkIndexBmkLevel string
@@ -44,8 +44,8 @@ const (
 	FundBenchmarkIndexBmkLevelSecond FundBenchmarkIndexBmkLevel = "二类库"
 )
 
-// fundBenchmarkIndexBmkLevels are the libraries accepted by the mkt_idx_bmk API.
-var fundBenchmarkIndexBmkLevels = []FundBenchmarkIndexBmkLevel{
+// FundBenchmarkIndexBmkLevels are the libraries accepted by the mkt_idx_bmk API.
+var FundBenchmarkIndexBmkLevels = []FundBenchmarkIndexBmkLevel{
 	FundBenchmarkIndexBmkLevelFirst,
 	FundBenchmarkIndexBmkLevelSecond,
 }
@@ -66,11 +66,11 @@ type FundBenchmarkIndexParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *FundBenchmarkIndexParams) validate() error {
-	if p.BmkLevel != "" && !slices.Contains(fundBenchmarkIndexBmkLevels, p.BmkLevel) {
+	if p.BmkLevel != "" && !slices.Contains(FundBenchmarkIndexBmkLevels, p.BmkLevel) {
 		return fmt.Errorf("mkt_idx_bmk: invalid bmk_level %q", p.BmkLevel)
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(fundBenchmarkIndexFields, field) {
+		if !slices.Contains(FundBenchmarkIndexFields, field) {
 			return fmt.Errorf("mkt_idx_bmk: unknown field %q", field)
 		}
 	}
@@ -114,7 +114,7 @@ func (s *FundAPI) BenchmarkIndex(ctx context.Context, params *FundBenchmarkIndex
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: fundBenchmarkIndexAPIName,
+		APIName: FundBenchmarkIndexAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

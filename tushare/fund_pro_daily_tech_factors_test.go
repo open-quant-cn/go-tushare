@@ -121,7 +121,7 @@ func TestFundProDailyTechFactorsAllFields(t *testing.T) {
 
 	items, err := api.ProDailyTechFactors(context.Background(), &FundProDailyTechFactorsParams{
 		TSCode: "510330.SH",
-		Fields: fundProDailyTechFactorsFields,
+		Fields: FundProDailyTechFactorsFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

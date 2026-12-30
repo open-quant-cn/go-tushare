@@ -24,7 +24,7 @@ const (
 )
 
 // Values accepted by the hk_basic API.
-var hkStockBasicFields = []string{
+var HkStockBasicFields = []string{
 	HKStockBasicFieldTSCode,
 	HKStockBasicFieldName,
 	HKStockBasicFieldFullname,
@@ -39,9 +39,9 @@ var hkStockBasicFields = []string{
 	HKStockBasicFieldCurrType,
 }
 
-// hkStockBasicAPIName is the name of the hk_basic API, it also keys the
+// HkStockBasicAPIName is the name of the hk_basic API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const hkStockBasicAPIName = "hk_basic"
+const HkStockBasicAPIName = "hk_basic"
 
 // HKStockBasicListStatus is the listing status of a Hong Kong stock.
 type HKStockBasicListStatus string
@@ -53,8 +53,8 @@ const (
 	HKStockBasicListStatusPending  HKStockBasicListStatus = "P"
 )
 
-// hkStockBasicListStatuses are the listing statuses accepted by the hk_basic API.
-var hkStockBasicListStatuses = []HKStockBasicListStatus{
+// HkStockBasicListStatuses are the listing statuses accepted by the hk_basic API.
+var HkStockBasicListStatuses = []HKStockBasicListStatus{
 	HKStockBasicListStatusListed,
 	HKStockBasicListStatusDelisted,
 	HKStockBasicListStatusPending,
@@ -73,11 +73,11 @@ type HKStockBasicParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *HKStockBasicParams) validate() error {
-	if p.ListStatus != "" && !slices.Contains(hkStockBasicListStatuses, p.ListStatus) {
+	if p.ListStatus != "" && !slices.Contains(HkStockBasicListStatuses, p.ListStatus) {
 		return fmt.Errorf("hk_basic: invalid list_status %q", p.ListStatus)
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(hkStockBasicFields, field) {
+		if !slices.Contains(HkStockBasicFields, field) {
 			return fmt.Errorf("hk_basic: unknown field %q", field)
 		}
 	}
@@ -123,7 +123,7 @@ func (s *StockAPI) HKStockBasic(ctx context.Context, params *HKStockBasicParams,
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: hkStockBasicAPIName,
+		APIName: HkStockBasicAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

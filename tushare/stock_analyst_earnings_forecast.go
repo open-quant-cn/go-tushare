@@ -35,7 +35,7 @@ const (
 )
 
 // Values accepted by the report_rc API.
-var stockAnalystEarningsForecastFields = []string{
+var StockAnalystEarningsForecastFields = []string{
 	StockAnalystEarningsForecastFieldTSCode,
 	StockAnalystEarningsForecastFieldName,
 	StockAnalystEarningsForecastFieldReportDate,
@@ -61,9 +61,9 @@ var stockAnalystEarningsForecastFields = []string{
 	StockAnalystEarningsForecastFieldCreateTime,
 }
 
-// stockAnalystEarningsForecastAPIName is the name of the report_rc API, it also keys the
+// StockAnalystEarningsForecastAPIName is the name of the report_rc API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockAnalystEarningsForecastAPIName = "report_rc"
+const StockAnalystEarningsForecastAPIName = "report_rc"
 
 // stockAnalystEarningsForecastPageSize is the number of rows of a page, the API returns at most
 // 3000 rows per call.
@@ -89,17 +89,17 @@ func (p *StockAnalystEarningsForecastParams) validate() error {
 	if p.TSCode != "" && !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("report_rc: invalid ts_code %q", p.TSCode)
 	}
-	if err := validateDate(stockAnalystEarningsForecastAPIName, "report_date", p.ReportDate); err != nil {
+	if err := validateDate(StockAnalystEarningsForecastAPIName, "report_date", p.ReportDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockAnalystEarningsForecastAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(StockAnalystEarningsForecastAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockAnalystEarningsForecastAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(StockAnalystEarningsForecastAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockAnalystEarningsForecastFields, field) {
+		if !slices.Contains(StockAnalystEarningsForecastFields, field) {
 			return fmt.Errorf("report_rc: unknown field %q", field)
 		}
 	}
@@ -167,7 +167,7 @@ func (s *StockAPI) AnalystEarningsForecast(ctx context.Context, params *StockAna
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName:  stockAnalystEarningsForecastAPIName,
+		APIName:  StockAnalystEarningsForecastAPIName,
 		Params:   &stockAnalystEarningsForecastRequestParams{StockAnalystEarningsForecastParams: params},
 		Fields:   strings.Join(params.Fields, ","),
 		Paginate: true,

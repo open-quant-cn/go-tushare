@@ -135,7 +135,7 @@ func TestCNPMIAllFields(t *testing.T) {
 
 	items, err := api.CNPMI(context.Background(), &CNPMIParams{
 		Month:  "202403",
-		Fields: cnpmiFields,
+		Fields: CnpmiFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

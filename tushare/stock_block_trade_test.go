@@ -114,7 +114,7 @@ func TestStockBlockTradeAllFields(t *testing.T) {
 
 	items, err := api.BlockTrade(context.Background(), &StockBlockTradeParams{
 		TSCode: "600000.SH",
-		Fields: stockBlockTradeFields,
+		Fields: StockBlockTradeFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

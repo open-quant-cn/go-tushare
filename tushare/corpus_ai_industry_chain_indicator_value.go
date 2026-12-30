@@ -19,7 +19,7 @@ const (
 
 // Values accepted by the aichain_data API.
 var (
-	aiIndustryChainIndicatorValueFields = []string{
+	AiIndustryChainIndicatorValueFields = []string{
 		AIIndustryChainIndicatorValueFieldTSCode,
 		AIIndustryChainIndicatorValueFieldIndName,
 		AIIndustryChainIndicatorValueFieldObsDate,
@@ -29,9 +29,9 @@ var (
 	}
 )
 
-// aiIndustryChainIndicatorValueAPIName is the name of the aichain_data API, it also keys the
+// AiIndustryChainIndicatorValueAPIName is the name of the aichain_data API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const aiIndustryChainIndicatorValueAPIName = "aichain_data"
+const AiIndustryChainIndicatorValueAPIName = "aichain_data"
 
 // AIIndustryChainIndicatorValueParams holds the input parameters of the
 // aichain_data API. Every parameter is optional.
@@ -48,14 +48,14 @@ type AIIndustryChainIndicatorValueParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *AIIndustryChainIndicatorValueParams) validate() error {
-	if err := validateDate(aiIndustryChainIndicatorValueAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(AiIndustryChainIndicatorValueAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(aiIndustryChainIndicatorValueAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(AiIndustryChainIndicatorValueAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(aiIndustryChainIndicatorValueFields, field) {
+		if !slices.Contains(AiIndustryChainIndicatorValueFields, field) {
 			return fmt.Errorf("aichain_data: unknown field %q", field)
 		}
 	}
@@ -96,7 +96,7 @@ func (s *CorpusAPI) AIIndustryChainIndicatorValue(ctx context.Context, params *A
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: aiIndustryChainIndicatorValueAPIName,
+		APIName: AiIndustryChainIndicatorValueAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

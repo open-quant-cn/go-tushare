@@ -121,7 +121,7 @@ func TestIndexMonthlyBarAllFields(t *testing.T) {
 
 	items, err := api.MonthlyBar(context.Background(), &IndexMonthlyBarParams{
 		TSCode: "000001.SH",
-		Fields: indexMonthlyBarFields,
+		Fields: IndexMonthlyBarFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

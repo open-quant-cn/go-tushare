@@ -44,7 +44,7 @@ const (
 )
 
 // Values accepted by the express API.
-var stockEarningsExpressFields = []string{
+var StockEarningsExpressFields = []string{
 	StockEarningsExpressFieldTSCode,
 	StockEarningsExpressFieldAnnDate,
 	StockEarningsExpressFieldEndDate,
@@ -79,9 +79,9 @@ var stockEarningsExpressFields = []string{
 	StockEarningsExpressFieldRemark,
 }
 
-// stockEarningsExpressAPIName is the name of the express API, it also keys the
+// StockEarningsExpressAPIName is the name of the express API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockEarningsExpressAPIName = "express"
+const StockEarningsExpressAPIName = "express"
 
 // StockEarningsExpressParams holds the input parameters of the express API.
 // TSCode is required.
@@ -108,20 +108,20 @@ func (p *StockEarningsExpressParams) validate() error {
 	if !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("express: invalid ts_code %q", p.TSCode)
 	}
-	if err := validateDate(stockEarningsExpressAPIName, "ann_date", p.AnnDate); err != nil {
+	if err := validateDate(StockEarningsExpressAPIName, "ann_date", p.AnnDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockEarningsExpressAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(StockEarningsExpressAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockEarningsExpressAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(StockEarningsExpressAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockEarningsExpressAPIName, "period", p.Period); err != nil {
+	if err := validateDate(StockEarningsExpressAPIName, "period", p.Period); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockEarningsExpressFields, field) {
+		if !slices.Contains(StockEarningsExpressFields, field) {
 			return fmt.Errorf("express: unknown field %q", field)
 		}
 	}
@@ -189,7 +189,7 @@ func (s *StockAPI) EarningsExpress(ctx context.Context, params *StockEarningsExp
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockEarningsExpressAPIName,
+		APIName: StockEarningsExpressAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

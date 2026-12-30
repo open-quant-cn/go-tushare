@@ -26,7 +26,7 @@ const (
 )
 
 // Values accepted by the fund_flow_kofia API.
-var krFundFlowFields = []string{
+var KrFundFlowFields = []string{
 	KRFundFlowFieldTradeDate,
 	KRFundFlowFieldCisType,
 	KRFundFlowFieldPublicPrivate,
@@ -43,9 +43,9 @@ var krFundFlowFields = []string{
 	KRFundFlowFieldOverseasChange,
 }
 
-// krFundFlowAPIName is the name of the fund_flow_kofia API, it also keys the
+// KrFundFlowAPIName is the name of the fund_flow_kofia API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const krFundFlowAPIName = "fund_flow_kofia"
+const KrFundFlowAPIName = "fund_flow_kofia"
 
 // KRFundFlowParams holds the input parameters of the fund_flow_kofia API.
 // Every parameter is optional.
@@ -62,17 +62,17 @@ type KRFundFlowParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *KRFundFlowParams) validate() error {
-	if err := validateDate(krFundFlowAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(KrFundFlowAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(krFundFlowAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(KrFundFlowAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(krFundFlowAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(KrFundFlowAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(krFundFlowFields, field) {
+		if !slices.Contains(KrFundFlowFields, field) {
 			return fmt.Errorf("fund_flow_kofia: unknown field %q", field)
 		}
 	}
@@ -119,7 +119,7 @@ func (s *MacroAPI) KRFundFlow(ctx context.Context, params *KRFundFlowParams, opt
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: krFundFlowAPIName,
+		APIName: KrFundFlowAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

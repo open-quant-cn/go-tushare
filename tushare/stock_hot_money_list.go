@@ -15,15 +15,15 @@ const (
 )
 
 // Values accepted by the hm_list API.
-var stockHotMoneyListFields = []string{
+var StockHotMoneyListFields = []string{
 	StockHotMoneyListFieldName,
 	StockHotMoneyListFieldDesc,
 	StockHotMoneyListFieldOrgs,
 }
 
-// stockHotMoneyListAPIName is the name of the hm_list API, it also keys the
+// StockHotMoneyListAPIName is the name of the hm_list API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockHotMoneyListAPIName = "hm_list"
+const StockHotMoneyListAPIName = "hm_list"
 
 // StockHotMoneyListParams holds the input parameters of the hm_list API.
 // Every parameter is optional.
@@ -37,7 +37,7 @@ type StockHotMoneyListParams struct {
 // validate checks the parameters against the values accepted by the API.
 func (p *StockHotMoneyListParams) validate() error {
 	for _, field := range p.Fields {
-		if !slices.Contains(stockHotMoneyListFields, field) {
+		if !slices.Contains(StockHotMoneyListFields, field) {
 			return fmt.Errorf("hm_list: unknown field %q", field)
 		}
 	}
@@ -74,7 +74,7 @@ func (s *StockAPI) HotMoneyList(ctx context.Context, params *StockHotMoneyListPa
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockHotMoneyListAPIName,
+		APIName: StockHotMoneyListAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

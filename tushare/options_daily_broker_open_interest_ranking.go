@@ -23,8 +23,8 @@ const (
 
 // Values accepted by the opt_oi_org API.
 var (
-	optionDailyBrokerOpenInterestRankingExchanges = []Exchange{ExchangeSSE, ExchangeSZSE}
-	optionDailyBrokerOpenInterestRankingFields    = []string{
+	OptionDailyBrokerOpenInterestRankingExchanges = []Exchange{ExchangeSSE, ExchangeSZSE}
+	OptionDailyBrokerOpenInterestRankingFields    = []string{
 		OptionDailyBrokerOpenInterestRankingFieldTSCode,
 		OptionDailyBrokerOpenInterestRankingFieldTradeDate,
 		OptionDailyBrokerOpenInterestRankingFieldUnderlyingName,
@@ -38,9 +38,9 @@ var (
 	}
 )
 
-// optionDailyBrokerOpenInterestRankingAPIName is the name of the opt_oi_org API, it also keys the
+// OptionDailyBrokerOpenInterestRankingAPIName is the name of the opt_oi_org API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const optionDailyBrokerOpenInterestRankingAPIName = "opt_oi_org"
+const OptionDailyBrokerOpenInterestRankingAPIName = "opt_oi_org"
 
 // OptionDailyBrokerOpenInterestRankingParams holds the input parameters of
 // the opt_oi_org API. Every parameter is optional.
@@ -61,20 +61,20 @@ type OptionDailyBrokerOpenInterestRankingParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *OptionDailyBrokerOpenInterestRankingParams) validate() error {
-	if p.Exchange != "" && !slices.Contains(optionDailyBrokerOpenInterestRankingExchanges, p.Exchange) {
+	if p.Exchange != "" && !slices.Contains(OptionDailyBrokerOpenInterestRankingExchanges, p.Exchange) {
 		return fmt.Errorf("opt_oi_org: invalid exchange %q", p.Exchange)
 	}
-	if err := validateDate(optionDailyBrokerOpenInterestRankingAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(OptionDailyBrokerOpenInterestRankingAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(optionDailyBrokerOpenInterestRankingAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(OptionDailyBrokerOpenInterestRankingAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(optionDailyBrokerOpenInterestRankingAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(OptionDailyBrokerOpenInterestRankingAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(optionDailyBrokerOpenInterestRankingFields, field) {
+		if !slices.Contains(OptionDailyBrokerOpenInterestRankingFields, field) {
 			return fmt.Errorf("opt_oi_org: unknown field %q", field)
 		}
 	}
@@ -119,7 +119,7 @@ func (s *OptionsAPI) OptionDailyBrokerOpenInterestRanking(ctx context.Context, p
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: optionDailyBrokerOpenInterestRankingAPIName,
+		APIName: OptionDailyBrokerOpenInterestRankingAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

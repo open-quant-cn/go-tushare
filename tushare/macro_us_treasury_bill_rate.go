@@ -25,7 +25,7 @@ const (
 )
 
 // Values accepted by the us_tbr API.
-var usTreasuryBillRateFields = []string{
+var UsTreasuryBillRateFields = []string{
 	USTreasuryBillRateFieldDate,
 	USTreasuryBillRateFieldW4Bd,
 	USTreasuryBillRateFieldW4Ce,
@@ -41,9 +41,9 @@ var usTreasuryBillRateFields = []string{
 	USTreasuryBillRateFieldW52Ce,
 }
 
-// usTreasuryBillRateAPIName is the name of the us_tbr API, it also keys the
+// UsTreasuryBillRateAPIName is the name of the us_tbr API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const usTreasuryBillRateAPIName = "us_tbr"
+const UsTreasuryBillRateAPIName = "us_tbr"
 
 // USTreasuryBillRateParams holds the input parameters of the us_tbr API.
 // Every parameter is optional.
@@ -60,17 +60,17 @@ type USTreasuryBillRateParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *USTreasuryBillRateParams) validate() error {
-	if err := validateDate(usTreasuryBillRateAPIName, "date", p.Date); err != nil {
+	if err := validateDate(UsTreasuryBillRateAPIName, "date", p.Date); err != nil {
 		return err
 	}
-	if err := validateDate(usTreasuryBillRateAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(UsTreasuryBillRateAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(usTreasuryBillRateAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(UsTreasuryBillRateAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(usTreasuryBillRateFields, field) {
+		if !slices.Contains(UsTreasuryBillRateFields, field) {
 			return fmt.Errorf("us_tbr: unknown field %q", field)
 		}
 	}
@@ -117,7 +117,7 @@ func (s *MacroAPI) USTreasuryBillRate(ctx context.Context, params *USTreasuryBil
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: usTreasuryBillRateAPIName,
+		APIName: UsTreasuryBillRateAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

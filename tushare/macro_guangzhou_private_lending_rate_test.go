@@ -128,7 +128,7 @@ func TestGuangzhouPrivateLendingRateAllFields(t *testing.T) {
 
 	items, err := api.GuangzhouPrivateLendingRate(context.Background(), &GuangzhouPrivateLendingRateParams{
 		Date:   "20180327",
-		Fields: guangzhouPrivateLendingRateFields,
+		Fields: GuangzhouPrivateLendingRateFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

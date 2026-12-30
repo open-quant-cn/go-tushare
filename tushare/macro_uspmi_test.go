@@ -107,7 +107,7 @@ func TestUSPMIAllFields(t *testing.T) {
 
 	items, err := api.USPMI(context.Background(), &USPMIParams{
 		TradeDate: "20261001",
-		Fields:    uspmiFields,
+		Fields:    UspmiFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

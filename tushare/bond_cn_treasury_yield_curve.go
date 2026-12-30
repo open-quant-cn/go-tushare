@@ -19,8 +19,8 @@ const (
 
 // Values accepted by the yc_cb API.
 var (
-	cnTreasuryYieldCurveTypes  = []CNTreasuryYieldCurveType{CNTreasuryYieldCurveTypeMaturity, CNTreasuryYieldCurveTypeSpot}
-	cnTreasuryYieldCurveFields = []string{
+	CnTreasuryYieldCurveTypes  = []CNTreasuryYieldCurveType{CNTreasuryYieldCurveTypeMaturity, CNTreasuryYieldCurveTypeSpot}
+	CnTreasuryYieldCurveFields = []string{
 		CNTreasuryYieldCurveFieldTradeDate,
 		CNTreasuryYieldCurveFieldTSCode,
 		CNTreasuryYieldCurveFieldCurveName,
@@ -30,9 +30,9 @@ var (
 	}
 )
 
-// cnTreasuryYieldCurveAPIName is the name of the yc_cb API, it also keys the
+// CnTreasuryYieldCurveAPIName is the name of the yc_cb API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const cnTreasuryYieldCurveAPIName = "yc_cb"
+const CnTreasuryYieldCurveAPIName = "yc_cb"
 
 // CNTreasuryYieldCurveType is the type of a ChinaBond yield curve.
 type CNTreasuryYieldCurveType string
@@ -66,20 +66,20 @@ type CNTreasuryYieldCurveParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *CNTreasuryYieldCurveParams) validate() error {
-	if p.CurveType != "" && !slices.Contains(cnTreasuryYieldCurveTypes, p.CurveType) {
+	if p.CurveType != "" && !slices.Contains(CnTreasuryYieldCurveTypes, p.CurveType) {
 		return fmt.Errorf("yc_cb: invalid curve_type %q", p.CurveType)
 	}
-	if err := validateDate(cnTreasuryYieldCurveAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(CnTreasuryYieldCurveAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(cnTreasuryYieldCurveAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(CnTreasuryYieldCurveAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(cnTreasuryYieldCurveAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(CnTreasuryYieldCurveAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(cnTreasuryYieldCurveFields, field) {
+		if !slices.Contains(CnTreasuryYieldCurveFields, field) {
 			return fmt.Errorf("yc_cb: unknown field %q", field)
 		}
 	}
@@ -120,7 +120,7 @@ func (s *BondAPI) CNTreasuryYieldCurve(ctx context.Context, params *CNTreasuryYi
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: cnTreasuryYieldCurveAPIName,
+		APIName: CnTreasuryYieldCurveAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

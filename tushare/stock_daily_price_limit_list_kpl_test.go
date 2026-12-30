@@ -114,7 +114,7 @@ func TestStockDailyPriceLimitListKPLAllFields(t *testing.T) {
 
 	items, err := api.DailyPriceLimitListKPL(context.Background(), &StockDailyPriceLimitListKPLParams{
 		TradeDate: "20240927",
-		Fields:    stockDailyPriceLimitListKPLFields,
+		Fields:    StockDailyPriceLimitListKPLFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

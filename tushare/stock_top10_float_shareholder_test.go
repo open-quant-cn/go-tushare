@@ -114,7 +114,7 @@ func TestStockTop10FloatShareholderAllFields(t *testing.T) {
 
 	items, err := api.Top10FloatShareholder(context.Background(), &StockTop10FloatShareholderParams{
 		TSCode: "600000.SH",
-		Fields: stockTop10FloatShareholderFields,
+		Fields: StockTop10FloatShareholderFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

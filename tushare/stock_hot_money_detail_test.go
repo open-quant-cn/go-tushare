@@ -121,7 +121,7 @@ func TestStockHotMoneyDetailAllFields(t *testing.T) {
 
 	items, err := api.HotMoneyDetail(context.Background(), &StockHotMoneyDetailParams{
 		TradeDate: "20230815",
-		Fields:    stockHotMoneyDetailFields,
+		Fields:    StockHotMoneyDetailFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

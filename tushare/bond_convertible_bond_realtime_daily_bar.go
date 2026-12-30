@@ -28,7 +28,7 @@ const (
 
 // Values accepted by the rt_cb_k API.
 var (
-	convertibleBondRealtimeDailyBarFields = []string{
+	ConvertibleBondRealtimeDailyBarFields = []string{
 		ConvertibleBondRealtimeDailyBarFieldTSCode,
 		ConvertibleBondRealtimeDailyBarFieldName,
 		ConvertibleBondRealtimeDailyBarFieldPreClose,
@@ -47,9 +47,9 @@ var (
 	}
 )
 
-// convertibleBondRealtimeDailyBarAPIName is the name of the rt_cb_k API, it also keys the
+// ConvertibleBondRealtimeDailyBarAPIName is the name of the rt_cb_k API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const convertibleBondRealtimeDailyBarAPIName = "rt_cb_k"
+const ConvertibleBondRealtimeDailyBarAPIName = "rt_cb_k"
 
 // ConvertibleBondRealtimeDailyBarParams holds the input parameters of the
 // rt_cb_k API. TSCode is required.
@@ -67,7 +67,7 @@ func (p *ConvertibleBondRealtimeDailyBarParams) validate() error {
 		return fmt.Errorf("rt_cb_k: ts_code is required")
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(convertibleBondRealtimeDailyBarFields, field) {
+		if !slices.Contains(ConvertibleBondRealtimeDailyBarFields, field) {
 			return fmt.Errorf("rt_cb_k: unknown field %q", field)
 		}
 	}
@@ -118,7 +118,7 @@ func (s *BondAPI) ConvertibleBondRealtimeDailyBar(ctx context.Context, params *C
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: convertibleBondRealtimeDailyBarAPIName,
+		APIName: ConvertibleBondRealtimeDailyBarAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

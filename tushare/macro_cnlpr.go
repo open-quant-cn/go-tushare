@@ -15,15 +15,15 @@ const (
 )
 
 // Values accepted by the shibor_lpr API.
-var cnlprFields = []string{
+var CnlprFields = []string{
 	CNLPRFieldDate,
 	CNLPRFieldOneYear,
 	CNLPRFieldFiveYear,
 }
 
-// cnlprAPIName is the name of the shibor_lpr API, it also keys the
+// CnlprAPIName is the name of the shibor_lpr API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const cnlprAPIName = "shibor_lpr"
+const CnlprAPIName = "shibor_lpr"
 
 // CNLPRParams holds the input parameters of the shibor_lpr API.
 // Every parameter is optional.
@@ -40,17 +40,17 @@ type CNLPRParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *CNLPRParams) validate() error {
-	if err := validateDate(cnlprAPIName, "date", p.Date); err != nil {
+	if err := validateDate(CnlprAPIName, "date", p.Date); err != nil {
 		return err
 	}
-	if err := validateDate(cnlprAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(CnlprAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(cnlprAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(CnlprAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(cnlprFields, field) {
+		if !slices.Contains(CnlprFields, field) {
 			return fmt.Errorf("shibor_lpr: unknown field %q", field)
 		}
 	}
@@ -89,7 +89,7 @@ func (s *MacroAPI) CNLPR(ctx context.Context, params *CNLPRParams, opts ...*Requ
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: cnlprAPIName,
+		APIName: CnlprAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

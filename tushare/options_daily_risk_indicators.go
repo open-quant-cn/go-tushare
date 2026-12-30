@@ -24,7 +24,7 @@ const (
 
 // Values accepted by the opt_factor API.
 var (
-	optionDailyRiskIndicatorsFields = []string{
+	OptionDailyRiskIndicatorsFields = []string{
 		OptionDailyRiskIndicatorsFieldTSCode,
 		OptionDailyRiskIndicatorsFieldTradeDate,
 		OptionDailyRiskIndicatorsFieldContractName,
@@ -39,9 +39,9 @@ var (
 	}
 )
 
-// optionDailyRiskIndicatorsAPIName is the name of the opt_factor API, it also keys the
+// OptionDailyRiskIndicatorsAPIName is the name of the opt_factor API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const optionDailyRiskIndicatorsAPIName = "opt_factor"
+const OptionDailyRiskIndicatorsAPIName = "opt_factor"
 
 // OptionDailyRiskIndicatorsParams holds the input parameters of the
 // opt_factor API. Every parameter is optional.
@@ -63,17 +63,17 @@ type OptionDailyRiskIndicatorsParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *OptionDailyRiskIndicatorsParams) validate() error {
-	if err := validateDate(optionDailyRiskIndicatorsAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(OptionDailyRiskIndicatorsAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(optionDailyRiskIndicatorsAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(OptionDailyRiskIndicatorsAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(optionDailyRiskIndicatorsAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(OptionDailyRiskIndicatorsAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(optionDailyRiskIndicatorsFields, field) {
+		if !slices.Contains(OptionDailyRiskIndicatorsFields, field) {
 			return fmt.Errorf("opt_factor: unknown field %q", field)
 		}
 	}
@@ -119,7 +119,7 @@ func (s *OptionsAPI) OptionDailyRiskIndicators(ctx context.Context, params *Opti
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: optionDailyRiskIndicatorsAPIName,
+		APIName: OptionDailyRiskIndicatorsAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

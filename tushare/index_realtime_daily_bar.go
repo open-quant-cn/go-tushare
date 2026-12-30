@@ -23,7 +23,7 @@ const (
 
 // Values accepted by the rt_idx_k API.
 var (
-	indexRealtimeDailyBarFields = []string{
+	IndexRealtimeDailyBarFields = []string{
 		IndexRealtimeDailyBarFieldTSCode,
 		IndexRealtimeDailyBarFieldName,
 		IndexRealtimeDailyBarFieldTradeTime,
@@ -37,9 +37,9 @@ var (
 	}
 )
 
-// indexRealtimeDailyBarAPIName is the name of the rt_idx_k API, it also keys the
+// IndexRealtimeDailyBarAPIName is the name of the rt_idx_k API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const indexRealtimeDailyBarAPIName = "rt_idx_k"
+const IndexRealtimeDailyBarAPIName = "rt_idx_k"
 
 // IndexRealtimeDailyBarParams holds the input parameters of the rt_idx_k API.
 // TSCode is required.
@@ -57,7 +57,7 @@ func (p *IndexRealtimeDailyBarParams) validate() error {
 		return fmt.Errorf("rt_idx_k: ts_code is required")
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(indexRealtimeDailyBarFields, field) {
+		if !slices.Contains(IndexRealtimeDailyBarFields, field) {
 			return fmt.Errorf("rt_idx_k: unknown field %q", field)
 		}
 	}
@@ -102,7 +102,7 @@ func (s *IndexAPI) RealtimeDailyBar(ctx context.Context, params *IndexRealtimeDa
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: indexRealtimeDailyBarAPIName,
+		APIName: IndexRealtimeDailyBarAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

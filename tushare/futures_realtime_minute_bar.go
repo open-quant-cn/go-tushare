@@ -23,7 +23,7 @@ const (
 
 // Values accepted by the rt_fut_min API.
 var (
-	futuresRealtimeMinuteBarFields = []string{
+	FuturesRealtimeMinuteBarFields = []string{
 		FuturesRealtimeMinuteBarFieldCode,
 		FuturesRealtimeMinuteBarFieldFreq,
 		FuturesRealtimeMinuteBarFieldTime,
@@ -37,9 +37,9 @@ var (
 	}
 )
 
-// futuresRealtimeMinuteBarAPIName is the name of the rt_fut_min API, it also keys the
+// FuturesRealtimeMinuteBarAPIName is the name of the rt_fut_min API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const futuresRealtimeMinuteBarAPIName = "rt_fut_min"
+const FuturesRealtimeMinuteBarAPIName = "rt_fut_min"
 
 // FuturesRealtimeMinuteBarParams holds the input parameters of the rt_fut_min
 // API. TSCode and Freq are required.
@@ -60,11 +60,11 @@ func (p *FuturesRealtimeMinuteBarParams) validate() error {
 	if p.Freq == "" {
 		return fmt.Errorf("rt_fut_min: freq is required")
 	}
-	if !slices.Contains(realtimeMinuteBarFreqs, p.Freq) {
+	if !slices.Contains(RealtimeMinuteBarFreqs, p.Freq) {
 		return fmt.Errorf("rt_fut_min: invalid freq %q", p.Freq)
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(futuresRealtimeMinuteBarFields, field) {
+		if !slices.Contains(FuturesRealtimeMinuteBarFields, field) {
 			return fmt.Errorf("rt_fut_min: unknown field %q", field)
 		}
 	}
@@ -108,7 +108,7 @@ func (s *FuturesAPI) FuturesRealtimeMinuteBar(ctx context.Context, params *Futur
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: futuresRealtimeMinuteBarAPIName,
+		APIName: FuturesRealtimeMinuteBarAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

@@ -20,7 +20,7 @@ const (
 )
 
 // Values accepted by the us_basic API.
-var usStockBasicFields = []string{
+var UsStockBasicFields = []string{
 	USStockBasicFieldTSCode,
 	USStockBasicFieldName,
 	USStockBasicFieldEnname,
@@ -31,9 +31,9 @@ var usStockBasicFields = []string{
 	USStockBasicFieldExchange,
 }
 
-// usStockBasicAPIName is the name of the us_basic API, it also keys the
+// UsStockBasicAPIName is the name of the us_basic API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const usStockBasicAPIName = "us_basic"
+const UsStockBasicAPIName = "us_basic"
 
 // usStockBasicPageSize is the number of rows of a page, the API returns at most
 // 6000 rows per call.
@@ -50,8 +50,8 @@ const (
 	USStockBasicClassifyPF  USStockBasicClassify = "PF"
 )
 
-// usStockBasicClassifies are the classes accepted by the us_basic API.
-var usStockBasicClassifies = []USStockBasicClassify{
+// UsStockBasicClassifies are the classes accepted by the us_basic API.
+var UsStockBasicClassifies = []USStockBasicClassify{
 	USStockBasicClassifyADR,
 	USStockBasicClassifyGDR,
 	USStockBasicClassifyEQ,
@@ -70,8 +70,8 @@ const (
 	USStockBasicListStatusUnlisted USStockBasicListStatus = "UN"
 )
 
-// usStockBasicListStatuses are the listing statuses accepted by the us_basic API.
-var usStockBasicListStatuses = []USStockBasicListStatus{
+// UsStockBasicListStatuses are the listing statuses accepted by the us_basic API.
+var UsStockBasicListStatuses = []USStockBasicListStatus{
 	USStockBasicListStatusListed,
 	USStockBasicListStatusDelisted,
 	USStockBasicListStatusApproved,
@@ -98,14 +98,14 @@ type USStockBasicParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *USStockBasicParams) validate() error {
-	if p.Classify != "" && !slices.Contains(usStockBasicClassifies, p.Classify) {
+	if p.Classify != "" && !slices.Contains(UsStockBasicClassifies, p.Classify) {
 		return fmt.Errorf("us_basic: invalid classify %q", p.Classify)
 	}
-	if p.ListStatus != "" && !slices.Contains(usStockBasicListStatuses, p.ListStatus) {
+	if p.ListStatus != "" && !slices.Contains(UsStockBasicListStatuses, p.ListStatus) {
 		return fmt.Errorf("us_basic: invalid list_stauts %q", p.ListStatus)
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(usStockBasicFields, field) {
+		if !slices.Contains(UsStockBasicFields, field) {
 			return fmt.Errorf("us_basic: unknown field %q", field)
 		}
 	}
@@ -155,7 +155,7 @@ func (s *StockAPI) USStockBasic(ctx context.Context, params *USStockBasicParams,
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName:  usStockBasicAPIName,
+		APIName:  UsStockBasicAPIName,
 		Params:   &usStockBasicRequestParams{USStockBasicParams: params},
 		Fields:   strings.Join(params.Fields, ","),
 		Paginate: true,

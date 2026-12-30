@@ -149,7 +149,7 @@ func TestSHIBORQuoteAllFields(t *testing.T) {
 
 	items, err := api.SHIBORQuote(context.Background(), &SHIBORQuoteParams{
 		Date:   "20181101",
-		Fields: shiborQuoteFields,
+		Fields: ShiborQuoteFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

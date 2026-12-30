@@ -16,16 +16,16 @@ const (
 )
 
 // Values accepted by the index_weight API.
-var indexMonthlyWeightFields = []string{
+var IndexMonthlyWeightFields = []string{
 	IndexMonthlyWeightFieldIndexCode,
 	IndexMonthlyWeightFieldConCode,
 	IndexMonthlyWeightFieldTradeDate,
 	IndexMonthlyWeightFieldWeight,
 }
 
-// indexMonthlyWeightAPIName is the name of the index_weight API, it also keys the
+// IndexMonthlyWeightAPIName is the name of the index_weight API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const indexMonthlyWeightAPIName = "index_weight"
+const IndexMonthlyWeightAPIName = "index_weight"
 
 // IndexMonthlyWeightParams holds the input parameters of the index_weight API.
 // IndexCode is required.
@@ -47,17 +47,17 @@ func (p *IndexMonthlyWeightParams) validate() error {
 	if p.IndexCode == "" {
 		return fmt.Errorf("index_weight: index_code is required")
 	}
-	if err := validateDate(indexMonthlyWeightAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(IndexMonthlyWeightAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(indexMonthlyWeightAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(IndexMonthlyWeightAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(indexMonthlyWeightAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(IndexMonthlyWeightAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(indexMonthlyWeightFields, field) {
+		if !slices.Contains(IndexMonthlyWeightFields, field) {
 			return fmt.Errorf("index_weight: unknown field %q", field)
 		}
 	}
@@ -96,7 +96,7 @@ func (s *IndexAPI) MonthlyWeight(ctx context.Context, params *IndexMonthlyWeight
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: indexMonthlyWeightAPIName,
+		APIName: IndexMonthlyWeightAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

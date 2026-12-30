@@ -107,7 +107,7 @@ func TestCNPPIAllFields(t *testing.T) {
 
 	items, err := api.CNPPI(context.Background(), &CNPPIParams{
 		Month:  "202005",
-		Fields: cnppiFields,
+		Fields: CnppiFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

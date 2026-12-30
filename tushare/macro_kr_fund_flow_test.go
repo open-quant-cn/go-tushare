@@ -114,7 +114,7 @@ func TestKRFundFlowAllFields(t *testing.T) {
 
 	items, err := api.KRFundFlow(context.Background(), &KRFundFlowParams{
 		TradeDate: "20261103",
-		Fields:    krFundFlowFields,
+		Fields:    KrFundFlowFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

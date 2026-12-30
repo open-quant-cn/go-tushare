@@ -28,7 +28,7 @@ const (
 )
 
 // Values accepted by the fund_div API.
-var fundDividendFields = []string{
+var FundDividendFields = []string{
 	FundDividendFieldTSCode,
 	FundDividendFieldAnnDate,
 	FundDividendFieldImpAnndate,
@@ -47,9 +47,9 @@ var fundDividendFields = []string{
 	FundDividendFieldBaseYear,
 }
 
-// fundDividendAPIName is the name of the fund_div API, it also keys the
+// FundDividendAPIName is the name of the fund_div API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const fundDividendAPIName = "fund_div"
+const FundDividendAPIName = "fund_div"
 
 // FundDividendParams holds the input parameters of the fund_div API.
 // One of AnnDate, ExDate, PayDate and TSCode is required.
@@ -71,17 +71,17 @@ func (p *FundDividendParams) validate() error {
 	if p.AnnDate == "" && p.ExDate == "" && p.PayDate == "" && p.TSCode == "" {
 		return fmt.Errorf("fund_div: ann_date, ex_date, pay_date or ts_code is required")
 	}
-	if err := validateDate(fundDividendAPIName, "ann_date", p.AnnDate); err != nil {
+	if err := validateDate(FundDividendAPIName, "ann_date", p.AnnDate); err != nil {
 		return err
 	}
-	if err := validateDate(fundDividendAPIName, "ex_date", p.ExDate); err != nil {
+	if err := validateDate(FundDividendAPIName, "ex_date", p.ExDate); err != nil {
 		return err
 	}
-	if err := validateDate(fundDividendAPIName, "pay_date", p.PayDate); err != nil {
+	if err := validateDate(FundDividendAPIName, "pay_date", p.PayDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(fundDividendFields, field) {
+		if !slices.Contains(FundDividendFields, field) {
 			return fmt.Errorf("fund_div: unknown field %q", field)
 		}
 	}
@@ -131,7 +131,7 @@ func (s *FundAPI) Dividend(ctx context.Context, params *FundDividendParams, opts
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: fundDividendAPIName,
+		APIName: FundDividendAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

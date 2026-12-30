@@ -179,7 +179,7 @@ const (
 )
 
 // Values accepted by the fina_indicator API.
-var stockFinancialIndicatorsFields = []string{
+var StockFinancialIndicatorsFields = []string{
 	StockFinancialIndicatorsFieldTSCode,
 	StockFinancialIndicatorsFieldAnnDate,
 	StockFinancialIndicatorsFieldEndDate,
@@ -349,9 +349,9 @@ var stockFinancialIndicatorsFields = []string{
 	StockFinancialIndicatorsFieldUpdateFlag,
 }
 
-// stockFinancialIndicatorsAPIName is the name of the fina_indicator API, it also keys the
+// StockFinancialIndicatorsAPIName is the name of the fina_indicator API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockFinancialIndicatorsAPIName = "fina_indicator"
+const StockFinancialIndicatorsAPIName = "fina_indicator"
 
 // StockFinancialIndicatorsParams holds the input parameters of the fina_indicator API.
 // TSCode is required.
@@ -378,20 +378,20 @@ func (p *StockFinancialIndicatorsParams) validate() error {
 	if !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("fina_indicator: invalid ts_code %q", p.TSCode)
 	}
-	if err := validateDate(stockFinancialIndicatorsAPIName, "ann_date", p.AnnDate); err != nil {
+	if err := validateDate(StockFinancialIndicatorsAPIName, "ann_date", p.AnnDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockFinancialIndicatorsAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(StockFinancialIndicatorsAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockFinancialIndicatorsAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(StockFinancialIndicatorsAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockFinancialIndicatorsAPIName, "period", p.Period); err != nil {
+	if err := validateDate(StockFinancialIndicatorsAPIName, "period", p.Period); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockFinancialIndicatorsFields, field) {
+		if !slices.Contains(StockFinancialIndicatorsFields, field) {
 			return fmt.Errorf("fina_indicator: unknown field %q", field)
 		}
 	}
@@ -596,7 +596,7 @@ func (s *StockAPI) FinancialIndicators(ctx context.Context, params *StockFinanci
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockFinancialIndicatorsAPIName,
+		APIName: StockFinancialIndicatorsAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

@@ -30,7 +30,7 @@ const (
 
 // Values accepted by the fut_inv_weekly API.
 var (
-	futuresWeeklyInventoryFields = []string{
+	FuturesWeeklyInventoryFields = []string{
 		FuturesWeeklyInventoryFieldTSCode,
 		FuturesWeeklyInventoryFieldTradeDate,
 		FuturesWeeklyInventoryFieldFutName,
@@ -51,9 +51,9 @@ var (
 	}
 )
 
-// futuresWeeklyInventoryAPIName is the name of the fut_inv_weekly API, it also keys the
+// FuturesWeeklyInventoryAPIName is the name of the fut_inv_weekly API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const futuresWeeklyInventoryAPIName = "fut_inv_weekly"
+const FuturesWeeklyInventoryAPIName = "fut_inv_weekly"
 
 // FuturesWeeklyInventoryParams holds the input parameters of the
 // fut_inv_weekly API. Every parameter is optional.
@@ -72,17 +72,17 @@ type FuturesWeeklyInventoryParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *FuturesWeeklyInventoryParams) validate() error {
-	if err := validateDate(futuresWeeklyInventoryAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(FuturesWeeklyInventoryAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(futuresWeeklyInventoryAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(FuturesWeeklyInventoryAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(futuresWeeklyInventoryAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(FuturesWeeklyInventoryAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(futuresWeeklyInventoryFields, field) {
+		if !slices.Contains(FuturesWeeklyInventoryFields, field) {
 			return fmt.Errorf("fut_inv_weekly: unknown field %q", field)
 		}
 	}
@@ -133,7 +133,7 @@ func (s *FuturesAPI) FuturesWeeklyInventory(ctx context.Context, params *Futures
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: futuresWeeklyInventoryAPIName,
+		APIName: FuturesWeeklyInventoryAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

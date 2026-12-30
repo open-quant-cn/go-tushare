@@ -20,7 +20,7 @@ const (
 )
 
 // Values accepted by the dc_hot API.
-var stockHotListDCFields = []string{
+var StockHotListDCFields = []string{
 	StockHotListDCFieldTradeDate,
 	StockHotListDCFieldDataType,
 	StockHotListDCFieldTSCode,
@@ -31,9 +31,9 @@ var stockHotListDCFields = []string{
 	StockHotListDCFieldRankTime,
 }
 
-// stockHotListDCAPIName is the name of the dc_hot API, it also keys the
+// StockHotListDCAPIName is the name of the dc_hot API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockHotListDCAPIName = "dc_hot"
+const StockHotListDCAPIName = "dc_hot"
 
 // StockHotListDCMarket is the market of the hot list of the dc_hot API.
 type StockHotListDCMarket string
@@ -46,8 +46,8 @@ const (
 	StockHotListDCMarketUS     StockHotListDCMarket = "美股市场"
 )
 
-// stockHotListDCMarkets are the markets accepted by the dc_hot API.
-var stockHotListDCMarkets = []StockHotListDCMarket{
+// StockHotListDCMarkets are the markets accepted by the dc_hot API.
+var StockHotListDCMarkets = []StockHotListDCMarket{
 	StockHotListDCMarketAShare,
 	StockHotListDCMarketETF,
 	StockHotListDCMarketHK,
@@ -63,8 +63,8 @@ const (
 	StockHotListDCHotTypeSurge      StockHotListDCHotType = "飙升榜"
 )
 
-// stockHotListDCHotTypes are the hot list types accepted by the dc_hot API.
-var stockHotListDCHotTypes = []StockHotListDCHotType{
+// StockHotListDCHotTypes are the hot list types accepted by the dc_hot API.
+var StockHotListDCHotTypes = []StockHotListDCHotType{
 	StockHotListDCHotTypePopularity,
 	StockHotListDCHotTypeSurge,
 }
@@ -78,8 +78,8 @@ const (
 	StockHotListDCIsNewNo  StockHotListDCIsNew = "N"
 )
 
-// stockHotListDCIsNews are the values accepted by the is_new parameter of the dc_hot API.
-var stockHotListDCIsNews = []StockHotListDCIsNew{
+// StockHotListDCIsNews are the values accepted by the is_new parameter of the dc_hot API.
+var StockHotListDCIsNews = []StockHotListDCIsNew{
 	StockHotListDCIsNewYes,
 	StockHotListDCIsNewNo,
 }
@@ -103,20 +103,20 @@ type StockHotListDCParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *StockHotListDCParams) validate() error {
-	if err := validateDate(stockHotListDCAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(StockHotListDCAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if p.Market != "" && !slices.Contains(stockHotListDCMarkets, p.Market) {
+	if p.Market != "" && !slices.Contains(StockHotListDCMarkets, p.Market) {
 		return fmt.Errorf("dc_hot: invalid market %q", p.Market)
 	}
-	if p.HotType != "" && !slices.Contains(stockHotListDCHotTypes, p.HotType) {
+	if p.HotType != "" && !slices.Contains(StockHotListDCHotTypes, p.HotType) {
 		return fmt.Errorf("dc_hot: invalid hot_type %q", p.HotType)
 	}
-	if p.IsNew != "" && !slices.Contains(stockHotListDCIsNews, p.IsNew) {
+	if p.IsNew != "" && !slices.Contains(StockHotListDCIsNews, p.IsNew) {
 		return fmt.Errorf("dc_hot: invalid is_new %q", p.IsNew)
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockHotListDCFields, field) {
+		if !slices.Contains(StockHotListDCFields, field) {
 			return fmt.Errorf("dc_hot: unknown field %q", field)
 		}
 	}
@@ -159,7 +159,7 @@ func (s *StockAPI) HotListDC(ctx context.Context, params *StockHotListDCParams, 
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockHotListDCAPIName,
+		APIName: StockHotListDCAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

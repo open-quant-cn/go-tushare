@@ -156,7 +156,7 @@ func TestFundETFDailyPCFConstituentSZAllFields(t *testing.T) {
 
 	items, err := api.ETFDailyPCFConstituentSZ(context.Background(), &FundETFDailyPCFConstituentSZParams{
 		TSCode: "159051.SZ",
-		Fields: fundETFDailyPCFConstituentSZFields,
+		Fields: FundETFDailyPCFConstituentSZFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

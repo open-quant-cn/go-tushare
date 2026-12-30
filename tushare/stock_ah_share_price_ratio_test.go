@@ -120,7 +120,7 @@ func TestStockAHSharePriceRatioAllFields(t *testing.T) {
 	items, err := api.AHSharePriceRatio(context.Background(), &StockAHSharePriceRatioParams{
 		HKCode: "02068.HK",
 		TSCode: "600000.SH",
-		Fields: stockAHSharePriceRatioFields,
+		Fields: StockAHSharePriceRatioFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

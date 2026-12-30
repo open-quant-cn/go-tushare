@@ -17,8 +17,8 @@ const (
 
 // Values accepted by the major_news API.
 var (
-	newsArticleSrcs   = []NewsArticleSrc{NewsArticleSrcXinhua, NewsArticleSrcFenghuang, NewsArticleSrcTonghuashun, NewsArticleSrcSina, NewsArticleSrcWallstreetcn, NewsArticleSrcZhongzheng, NewsArticleSrcCaixin, NewsArticleSrcYicai, NewsArticleSrcCailian}
-	newsArticleFields = []string{
+	NewsArticleSrcs   = []NewsArticleSrc{NewsArticleSrcXinhua, NewsArticleSrcFenghuang, NewsArticleSrcTonghuashun, NewsArticleSrcSina, NewsArticleSrcWallstreetcn, NewsArticleSrcZhongzheng, NewsArticleSrcCaixin, NewsArticleSrcYicai, NewsArticleSrcCailian}
+	NewsArticleFields = []string{
 		NewsArticleFieldTitle,
 		NewsArticleFieldContent,
 		NewsArticleFieldPubTime,
@@ -26,9 +26,9 @@ var (
 	}
 )
 
-// newsArticleAPIName is the name of the major_news API, it also keys the
+// NewsArticleAPIName is the name of the major_news API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const newsArticleAPIName = "major_news"
+const NewsArticleAPIName = "major_news"
 
 // NewsArticleSrc is the source of a news article.
 type NewsArticleSrc string
@@ -72,11 +72,11 @@ type NewsArticleParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *NewsArticleParams) validate() error {
-	if p.Src != "" && !slices.Contains(newsArticleSrcs, p.Src) {
+	if p.Src != "" && !slices.Contains(NewsArticleSrcs, p.Src) {
 		return fmt.Errorf("major_news: invalid src %q", p.Src)
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(newsArticleFields, field) {
+		if !slices.Contains(NewsArticleFields, field) {
 			return fmt.Errorf("major_news: unknown field %q", field)
 		}
 	}
@@ -116,7 +116,7 @@ func (s *CorpusAPI) NewsArticle(ctx context.Context, params *NewsArticleParams, 
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: newsArticleAPIName,
+		APIName: NewsArticleAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

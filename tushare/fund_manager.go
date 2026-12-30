@@ -22,7 +22,7 @@ const (
 )
 
 // Values accepted by the fund_manager API.
-var fundManagerFields = []string{
+var FundManagerFields = []string{
 	FundManagerFieldTSCode,
 	FundManagerFieldAnnDate,
 	FundManagerFieldName,
@@ -35,9 +35,9 @@ var fundManagerFields = []string{
 	FundManagerFieldResume,
 }
 
-// fundManagerAPIName is the name of the fund_manager API, it also keys the
+// FundManagerAPIName is the name of the fund_manager API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const fundManagerAPIName = "fund_manager"
+const FundManagerAPIName = "fund_manager"
 
 // fundManagerPageSize is the number of rows of a page, the API returns at most
 // 5000 rows per call.
@@ -58,11 +58,11 @@ type FundManagerParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *FundManagerParams) validate() error {
-	if err := validateDate(fundManagerAPIName, "ann_date", p.AnnDate); err != nil {
+	if err := validateDate(FundManagerAPIName, "ann_date", p.AnnDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(fundManagerFields, field) {
+		if !slices.Contains(FundManagerFields, field) {
 			return fmt.Errorf("fund_manager: unknown field %q", field)
 		}
 	}
@@ -113,7 +113,7 @@ func (s *FundAPI) Manager(ctx context.Context, params *FundManagerParams, opts .
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName:  fundManagerAPIName,
+		APIName:  FundManagerAPIName,
 		Params:   &fundManagerRequestParams{FundManagerParams: params},
 		Fields:   strings.Join(params.Fields, ","),
 		Paginate: true,

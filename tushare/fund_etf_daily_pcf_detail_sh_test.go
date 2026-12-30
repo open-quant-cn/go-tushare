@@ -121,7 +121,7 @@ func TestFundETFDailyPCFDetailSHAllFields(t *testing.T) {
 
 	items, err := api.ETFDailyPCFDetailSH(context.Background(), &FundETFDailyPCFDetailSHParams{
 		TSCode: "510130.SH",
-		Fields: fundETFDailyPCFDetailSHFields,
+		Fields: FundETFDailyPCFDetailSHFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

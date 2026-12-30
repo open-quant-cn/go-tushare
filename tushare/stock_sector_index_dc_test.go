@@ -120,7 +120,7 @@ func TestStockSectorIndexDCAllFields(t *testing.T) {
 	items, err := api.SectorIndexDC(context.Background(), &StockSectorIndexDCParams{
 		TradeDate: "20250103",
 		IdxType:   StockSectorIndexDCIdxTypeConcept,
-		Fields:    stockSectorIndexDCFields,
+		Fields:    StockSectorIndexDCFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

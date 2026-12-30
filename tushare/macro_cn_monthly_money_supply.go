@@ -22,7 +22,7 @@ const (
 )
 
 // Values accepted by the cn_m API.
-var cnMonthlyMoneySupplyFields = []string{
+var CnMonthlyMoneySupplyFields = []string{
 	CNMonthlyMoneySupplyFieldMonth,
 	CNMonthlyMoneySupplyFieldM0,
 	CNMonthlyMoneySupplyFieldM0Yoy,
@@ -35,9 +35,9 @@ var cnMonthlyMoneySupplyFields = []string{
 	CNMonthlyMoneySupplyFieldM2Mom,
 }
 
-// cnMonthlyMoneySupplyAPIName is the name of the cn_m API, it also keys the
+// CnMonthlyMoneySupplyAPIName is the name of the cn_m API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const cnMonthlyMoneySupplyAPIName = "cn_m"
+const CnMonthlyMoneySupplyAPIName = "cn_m"
 
 // CNMonthlyMoneySupplyParams holds the input parameters of the cn_m API.
 // Every parameter is optional.
@@ -55,7 +55,7 @@ type CNMonthlyMoneySupplyParams struct {
 // validate checks the parameters against the values accepted by the API.
 func (p *CNMonthlyMoneySupplyParams) validate() error {
 	for _, field := range p.Fields {
-		if !slices.Contains(cnMonthlyMoneySupplyFields, field) {
+		if !slices.Contains(CnMonthlyMoneySupplyFields, field) {
 			return fmt.Errorf("cn_m: unknown field %q", field)
 		}
 	}
@@ -98,7 +98,7 @@ func (s *MacroAPI) CNMonthlyMoneySupply(ctx context.Context, params *CNMonthlyMo
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: cnMonthlyMoneySupplyAPIName,
+		APIName: CnMonthlyMoneySupplyAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

@@ -114,7 +114,7 @@ func TestStockDailySectorMoneyFlowDCAllFields(t *testing.T) {
 
 	items, err := api.DailySectorMoneyFlowDC(context.Background(), &StockDailySectorMoneyFlowDCParams{
 		TradeDate: "20240927",
-		Fields:    stockDailySectorMoneyFlowDCFields,
+		Fields:    StockDailySectorMoneyFlowDCFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

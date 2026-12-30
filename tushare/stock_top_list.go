@@ -27,7 +27,7 @@ const (
 )
 
 // Values accepted by the top_list API.
-var stockTopListFields = []string{
+var StockTopListFields = []string{
 	StockTopListFieldTradeDate,
 	StockTopListFieldTSCode,
 	StockTopListFieldName,
@@ -45,9 +45,9 @@ var stockTopListFields = []string{
 	StockTopListFieldReason,
 }
 
-// stockTopListAPIName is the name of the top_list API, it also keys the
+// StockTopListAPIName is the name of the top_list API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockTopListAPIName = "top_list"
+const StockTopListAPIName = "top_list"
 
 // StockTopListParams holds the input parameters of the top_list API.
 // TradeDate is required.
@@ -65,14 +65,14 @@ func (p *StockTopListParams) validate() error {
 	if p.TradeDate == "" {
 		return fmt.Errorf("top_list: trade_date is required")
 	}
-	if err := validateDate(stockTopListAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(StockTopListAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
 	if p.TSCode != "" && !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("top_list: invalid ts_code %q", p.TSCode)
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockTopListFields, field) {
+		if !slices.Contains(StockTopListFields, field) {
 			return fmt.Errorf("top_list: unknown field %q", field)
 		}
 	}
@@ -121,7 +121,7 @@ func (s *StockAPI) TopList(ctx context.Context, params *StockTopListParams, opts
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockTopListAPIName,
+		APIName: StockTopListAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

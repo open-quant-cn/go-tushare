@@ -121,7 +121,7 @@ func TestConvertibleBondTop10HolderAllFields(t *testing.T) {
 
 	items, err := api.ConvertibleBondTop10Holder(context.Background(), &ConvertibleBondTop10HolderParams{
 		TSCode: "110059.SH",
-		Fields: convertibleBondTop10HolderFields,
+		Fields: ConvertibleBondTop10HolderFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

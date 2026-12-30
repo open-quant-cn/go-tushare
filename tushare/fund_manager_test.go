@@ -142,7 +142,7 @@ func TestFundManagerAllFields(t *testing.T) {
 
 	items, err := api.Manager(context.Background(), &FundManagerParams{
 		TSCode: "150018.SZ",
-		Fields: fundManagerFields,
+		Fields: FundManagerFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

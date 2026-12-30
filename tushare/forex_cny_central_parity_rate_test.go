@@ -100,7 +100,7 @@ func TestCNYCentralParityRateAllFields(t *testing.T) {
 
 	items, err := api.CNYCentralParityRate(context.Background(), &CNYCentralParityRateParams{
 		TSCode: "CNYUSD",
-		Fields: cnyCentralParityRateFields,
+		Fields: CnyCentralParityRateFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

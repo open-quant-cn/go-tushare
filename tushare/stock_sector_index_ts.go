@@ -22,7 +22,7 @@ const (
 )
 
 // Values accepted by the ts_index API.
-var stockSectorIndexTSFields = []string{
+var StockSectorIndexTSFields = []string{
 	StockSectorIndexTSFieldTSCode,
 	StockSectorIndexTSFieldTradeDate,
 	StockSectorIndexTSFieldName,
@@ -35,9 +35,9 @@ var stockSectorIndexTSFields = []string{
 	StockSectorIndexTSFieldCount,
 }
 
-// stockSectorIndexTSAPIName is the name of the ts_index API, it also keys the
+// StockSectorIndexTSAPIName is the name of the ts_index API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockSectorIndexTSAPIName = "ts_index"
+const StockSectorIndexTSAPIName = "ts_index"
 
 // StockSectorIndexTSParams holds the input parameters of the ts_index API.
 // Every parameter is optional.
@@ -56,17 +56,17 @@ type StockSectorIndexTSParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *StockSectorIndexTSParams) validate() error {
-	if err := validateDate(stockSectorIndexTSAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(StockSectorIndexTSAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockSectorIndexTSAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(StockSectorIndexTSAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockSectorIndexTSAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(StockSectorIndexTSAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockSectorIndexTSFields, field) {
+		if !slices.Contains(StockSectorIndexTSFields, field) {
 			return fmt.Errorf("ts_index: unknown field %q", field)
 		}
 	}
@@ -111,7 +111,7 @@ func (s *StockAPI) SectorIndexTS(ctx context.Context, params *StockSectorIndexTS
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockSectorIndexTSAPIName,
+		APIName: StockSectorIndexTSAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

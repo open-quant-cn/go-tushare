@@ -23,7 +23,7 @@ const (
 )
 
 // Values accepted by the etf_sz_cons API.
-var fundETFDailyPCFConstituentSZFields = []string{
+var FundETFDailyPCFConstituentSZFields = []string{
 	FundETFDailyPCFConstituentSZFieldTradeDate,
 	FundETFDailyPCFConstituentSZFieldTSCode,
 	FundETFDailyPCFConstituentSZFieldConCode,
@@ -37,9 +37,9 @@ var fundETFDailyPCFConstituentSZFields = []string{
 	FundETFDailyPCFConstituentSZFieldExchange,
 }
 
-// fundETFDailyPCFConstituentSZAPIName is the name of the etf_sz_cons API, it also keys the
+// FundETFDailyPCFConstituentSZAPIName is the name of the etf_sz_cons API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const fundETFDailyPCFConstituentSZAPIName = "etf_sz_cons"
+const FundETFDailyPCFConstituentSZAPIName = "etf_sz_cons"
 
 // FundETFDailyPCFConstituentSZParams holds the input parameters of the etf_sz_cons API.
 // Every parameter is optional.
@@ -63,17 +63,17 @@ func (p *FundETFDailyPCFConstituentSZParams) validate() error {
 	if p.TSCode != "" && !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("etf_sz_cons: invalid ts_code %q", p.TSCode)
 	}
-	if err := validateDate(fundETFDailyPCFConstituentSZAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(FundETFDailyPCFConstituentSZAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(fundETFDailyPCFConstituentSZAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(FundETFDailyPCFConstituentSZAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(fundETFDailyPCFConstituentSZAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(FundETFDailyPCFConstituentSZAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(fundETFDailyPCFConstituentSZFields, field) {
+		if !slices.Contains(FundETFDailyPCFConstituentSZFields, field) {
 			return fmt.Errorf("etf_sz_cons: unknown field %q", field)
 		}
 	}
@@ -119,7 +119,7 @@ func (s *FundAPI) ETFDailyPCFConstituentSZ(ctx context.Context, params *FundETFD
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: fundETFDailyPCFConstituentSZAPIName,
+		APIName: FundETFDailyPCFConstituentSZAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

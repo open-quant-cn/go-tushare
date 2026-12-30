@@ -170,7 +170,7 @@ func TestCNCPIAllFields(t *testing.T) {
 
 	items, err := api.CNCPI(context.Background(), &CNCPIParams{
 		Month:  "201903",
-		Fields: cncpiFields,
+		Fields: CncpiFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

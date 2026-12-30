@@ -30,7 +30,7 @@ const (
 )
 
 // Values accepted by the moneyflow_ind_dc API.
-var stockDailySectorMoneyFlowDCFields = []string{
+var StockDailySectorMoneyFlowDCFields = []string{
 	StockDailySectorMoneyFlowDCFieldTradeDate,
 	StockDailySectorMoneyFlowDCFieldContentType,
 	StockDailySectorMoneyFlowDCFieldTSCode,
@@ -51,9 +51,9 @@ var stockDailySectorMoneyFlowDCFields = []string{
 	StockDailySectorMoneyFlowDCFieldRank,
 }
 
-// stockDailySectorMoneyFlowDCAPIName is the name of the moneyflow_ind_dc API, it also keys the
+// StockDailySectorMoneyFlowDCAPIName is the name of the moneyflow_ind_dc API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockDailySectorMoneyFlowDCAPIName = "moneyflow_ind_dc"
+const StockDailySectorMoneyFlowDCAPIName = "moneyflow_ind_dc"
 
 // StockDailySectorMoneyFlowDCParams holds the input parameters of the moneyflow_ind_dc API.
 // Every parameter is optional.
@@ -74,17 +74,17 @@ type StockDailySectorMoneyFlowDCParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *StockDailySectorMoneyFlowDCParams) validate() error {
-	if err := validateDate(stockDailySectorMoneyFlowDCAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(StockDailySectorMoneyFlowDCAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockDailySectorMoneyFlowDCAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(StockDailySectorMoneyFlowDCAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockDailySectorMoneyFlowDCAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(StockDailySectorMoneyFlowDCAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockDailySectorMoneyFlowDCFields, field) {
+		if !slices.Contains(StockDailySectorMoneyFlowDCFields, field) {
 			return fmt.Errorf("moneyflow_ind_dc: unknown field %q", field)
 		}
 	}
@@ -136,7 +136,7 @@ func (s *StockAPI) DailySectorMoneyFlowDC(ctx context.Context, params *StockDail
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockDailySectorMoneyFlowDCAPIName,
+		APIName: StockDailySectorMoneyFlowDCAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

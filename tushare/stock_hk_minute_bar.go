@@ -21,7 +21,7 @@ const (
 
 // Values accepted by the hk_mins API.
 var (
-	hkMinuteBarFields = []string{
+	HkMinuteBarFields = []string{
 		HKMinuteBarFieldTSCode,
 		HKMinuteBarFieldTradeTime,
 		HKMinuteBarFieldOpen,
@@ -33,9 +33,9 @@ var (
 	}
 )
 
-// hkMinuteBarAPIName is the name of the hk_mins API, it also keys the
+// HkMinuteBarAPIName is the name of the hk_mins API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const hkMinuteBarAPIName = "hk_mins"
+const HkMinuteBarAPIName = "hk_mins"
 
 // HKMinuteBarParams holds the input parameters of the hk_mins API. TSCode and
 // Freq are required.
@@ -61,17 +61,17 @@ func (p *HKMinuteBarParams) validate() error {
 	if p.Freq == "" {
 		return fmt.Errorf("hk_mins: freq is required")
 	}
-	if !slices.Contains(minuteBarFreqs, p.Freq) {
+	if !slices.Contains(MinuteBarFreqs, p.Freq) {
 		return fmt.Errorf("hk_mins: invalid freq %q", p.Freq)
 	}
-	if err := validateDateTime(hkMinuteBarAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDateTime(HkMinuteBarAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDateTime(hkMinuteBarAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDateTime(HkMinuteBarAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(hkMinuteBarFields, field) {
+		if !slices.Contains(HkMinuteBarFields, field) {
 			return fmt.Errorf("hk_mins: unknown field %q", field)
 		}
 	}
@@ -113,7 +113,7 @@ func (s *StockAPI) HKMinuteBar(ctx context.Context, params *HKMinuteBarParams, o
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: hkMinuteBarAPIName,
+		APIName: HkMinuteBarAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

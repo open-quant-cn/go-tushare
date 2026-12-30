@@ -23,7 +23,7 @@ const (
 
 // Values accepted by the rt_sw_k API.
 var (
-	indexRealtimeDailyBarSWFields = []string{
+	IndexRealtimeDailyBarSWFields = []string{
 		IndexRealtimeDailyBarSWFieldTSCode,
 		IndexRealtimeDailyBarSWFieldName,
 		IndexRealtimeDailyBarSWFieldTradeTime,
@@ -37,9 +37,9 @@ var (
 	}
 )
 
-// indexRealtimeDailyBarSWAPIName is the name of the rt_sw_k API, it also keys the
+// IndexRealtimeDailyBarSWAPIName is the name of the rt_sw_k API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const indexRealtimeDailyBarSWAPIName = "rt_sw_k"
+const IndexRealtimeDailyBarSWAPIName = "rt_sw_k"
 
 // IndexRealtimeDailyBarSWParams holds the input parameters of the rt_sw_k
 // API. Every parameter is optional.
@@ -54,7 +54,7 @@ type IndexRealtimeDailyBarSWParams struct {
 // validate checks the parameters against the values accepted by the API.
 func (p *IndexRealtimeDailyBarSWParams) validate() error {
 	for _, field := range p.Fields {
-		if !slices.Contains(indexRealtimeDailyBarSWFields, field) {
+		if !slices.Contains(IndexRealtimeDailyBarSWFields, field) {
 			return fmt.Errorf("rt_sw_k: unknown field %q", field)
 		}
 	}
@@ -99,7 +99,7 @@ func (s *IndexAPI) RealtimeDailyBarSW(ctx context.Context, params *IndexRealtime
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: indexRealtimeDailyBarSWAPIName,
+		APIName: IndexRealtimeDailyBarSWAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

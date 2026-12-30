@@ -21,8 +21,8 @@ const (
 
 // Values accepted by the ft_limit API.
 var (
-	futuresDailyPriceLimitExchanges = []Exchange{ExchangeCFFEX, ExchangeDCE, ExchangeCZCE, ExchangeSHFE, ExchangeINE, ExchangeGFEX}
-	futuresDailyPriceLimitFields    = []string{
+	FuturesDailyPriceLimitExchanges = []Exchange{ExchangeCFFEX, ExchangeDCE, ExchangeCZCE, ExchangeSHFE, ExchangeINE, ExchangeGFEX}
+	FuturesDailyPriceLimitFields    = []string{
 		FuturesDailyPriceLimitFieldTradeDate,
 		FuturesDailyPriceLimitFieldTSCode,
 		FuturesDailyPriceLimitFieldName,
@@ -34,9 +34,9 @@ var (
 	}
 )
 
-// futuresDailyPriceLimitAPIName is the name of the ft_limit API, it also keys the
+// FuturesDailyPriceLimitAPIName is the name of the ft_limit API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const futuresDailyPriceLimitAPIName = "ft_limit"
+const FuturesDailyPriceLimitAPIName = "ft_limit"
 
 // FuturesDailyPriceLimitParams holds the input parameters of the ft_limit
 // API. Every parameter is optional.
@@ -59,20 +59,20 @@ type FuturesDailyPriceLimitParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *FuturesDailyPriceLimitParams) validate() error {
-	if err := validateDate(futuresDailyPriceLimitAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(FuturesDailyPriceLimitAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(futuresDailyPriceLimitAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(FuturesDailyPriceLimitAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(futuresDailyPriceLimitAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(FuturesDailyPriceLimitAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
-	if p.Exchange != "" && !slices.Contains(futuresDailyPriceLimitExchanges, p.Exchange) {
+	if p.Exchange != "" && !slices.Contains(FuturesDailyPriceLimitExchanges, p.Exchange) {
 		return fmt.Errorf("ft_limit: invalid exchange %q", p.Exchange)
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(futuresDailyPriceLimitFields, field) {
+		if !slices.Contains(FuturesDailyPriceLimitFields, field) {
 			return fmt.Errorf("ft_limit: unknown field %q", field)
 		}
 	}
@@ -114,7 +114,7 @@ func (s *FuturesAPI) FuturesDailyPriceLimit(ctx context.Context, params *Futures
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: futuresDailyPriceLimitAPIName,
+		APIName: FuturesDailyPriceLimitAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

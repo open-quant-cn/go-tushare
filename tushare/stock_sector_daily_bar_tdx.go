@@ -50,7 +50,7 @@ const (
 )
 
 // Values accepted by the tdx_daily API.
-var stockSectorDailyBarTDXFields = []string{
+var StockSectorDailyBarTDXFields = []string{
 	StockSectorDailyBarTDXFieldTSCode,
 	StockSectorDailyBarTDXFieldTradeDate,
 	StockSectorDailyBarTDXFieldClose,
@@ -91,9 +91,9 @@ var stockSectorDailyBarTDXFields = []string{
 	StockSectorDailyBarTDXFieldBmRatio,
 }
 
-// stockSectorDailyBarTDXAPIName is the name of the tdx_daily API, it also keys the
+// StockSectorDailyBarTDXAPIName is the name of the tdx_daily API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockSectorDailyBarTDXAPIName = "tdx_daily"
+const StockSectorDailyBarTDXAPIName = "tdx_daily"
 
 // StockSectorDailyBarTDXParams holds the input parameters of the tdx_daily API.
 // Every parameter is optional.
@@ -112,17 +112,17 @@ type StockSectorDailyBarTDXParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *StockSectorDailyBarTDXParams) validate() error {
-	if err := validateDate(stockSectorDailyBarTDXAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(StockSectorDailyBarTDXAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockSectorDailyBarTDXAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(StockSectorDailyBarTDXAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockSectorDailyBarTDXAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(StockSectorDailyBarTDXAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockSectorDailyBarTDXFields, field) {
+		if !slices.Contains(StockSectorDailyBarTDXFields, field) {
 			return fmt.Errorf("tdx_daily: unknown field %q", field)
 		}
 	}
@@ -194,7 +194,7 @@ func (s *StockAPI) SectorDailyBarTDX(ctx context.Context, params *StockSectorDai
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockSectorDailyBarTDXAPIName,
+		APIName: StockSectorDailyBarTDXAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

@@ -114,7 +114,7 @@ func TestStockTDSequentialAllFields(t *testing.T) {
 
 	items, err := api.TDSequential(context.Background(), &StockTDSequentialParams{
 		TSCode: "600000.SH",
-		Fields: stockTDSequentialFields,
+		Fields: StockTDSequentialFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

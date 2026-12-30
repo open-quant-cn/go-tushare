@@ -18,7 +18,7 @@ const (
 
 // Values accepted by the monetary_policy API.
 var (
-	monetaryPolicyReportFields = []string{
+	MonetaryPolicyReportFields = []string{
 		MonetaryPolicyReportFieldPubDate,
 		MonetaryPolicyReportFieldTitle,
 		MonetaryPolicyReportFieldUrl,
@@ -27,9 +27,9 @@ var (
 	}
 )
 
-// monetaryPolicyReportAPIName is the name of the monetary_policy API, it also keys the
+// MonetaryPolicyReportAPIName is the name of the monetary_policy API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const monetaryPolicyReportAPIName = "monetary_policy"
+const MonetaryPolicyReportAPIName = "monetary_policy"
 
 // MonetaryPolicyReportParams holds the input parameters of the
 // monetary_policy API. Every parameter is optional.
@@ -44,14 +44,14 @@ type MonetaryPolicyReportParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *MonetaryPolicyReportParams) validate() error {
-	if err := validateDate(monetaryPolicyReportAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(MonetaryPolicyReportAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(monetaryPolicyReportAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(MonetaryPolicyReportAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(monetaryPolicyReportFields, field) {
+		if !slices.Contains(MonetaryPolicyReportFields, field) {
 			return fmt.Errorf("monetary_policy: unknown field %q", field)
 		}
 	}
@@ -91,7 +91,7 @@ func (s *CorpusAPI) MonetaryPolicyReport(ctx context.Context, params *MonetaryPo
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: monetaryPolicyReportAPIName,
+		APIName: MonetaryPolicyReportAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

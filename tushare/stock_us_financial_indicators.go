@@ -82,8 +82,8 @@ const (
 
 // Values accepted by the us_fina_indicator API.
 var (
-	usFinancialIndicatorsReportTypes = []USFinancialIndicatorsReportType{USFinancialIndicatorsReportTypeQ1, USFinancialIndicatorsReportTypeQ2, USFinancialIndicatorsReportTypeQ3, USFinancialIndicatorsReportTypeQ4}
-	usFinancialIndicatorsFields      = []string{
+	UsFinancialIndicatorsReportTypes = []USFinancialIndicatorsReportType{USFinancialIndicatorsReportTypeQ1, USFinancialIndicatorsReportTypeQ2, USFinancialIndicatorsReportTypeQ3, USFinancialIndicatorsReportTypeQ4}
+	UsFinancialIndicatorsFields      = []string{
 		USFinancialIndicatorsFieldTSCode,
 		USFinancialIndicatorsFieldEndDate,
 		USFinancialIndicatorsFieldIndType,
@@ -156,9 +156,9 @@ var (
 	}
 )
 
-// usFinancialIndicatorsAPIName is the name of the us_fina_indicator API, it also keys the
+// UsFinancialIndicatorsAPIName is the name of the us_fina_indicator API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const usFinancialIndicatorsAPIName = "us_fina_indicator"
+const UsFinancialIndicatorsAPIName = "us_fina_indicator"
 
 // USFinancialIndicatorsReportType is the type of the report period.
 type USFinancialIndicatorsReportType string
@@ -197,20 +197,20 @@ func (p *USFinancialIndicatorsParams) validate() error {
 	if p.TSCode == "" {
 		return fmt.Errorf("us_fina_indicator: ts_code is required")
 	}
-	if err := validateDate(usFinancialIndicatorsAPIName, "period", p.Period); err != nil {
+	if err := validateDate(UsFinancialIndicatorsAPIName, "period", p.Period); err != nil {
 		return err
 	}
-	if p.ReportType != "" && !slices.Contains(usFinancialIndicatorsReportTypes, p.ReportType) {
+	if p.ReportType != "" && !slices.Contains(UsFinancialIndicatorsReportTypes, p.ReportType) {
 		return fmt.Errorf("us_fina_indicator: invalid report_type %q", p.ReportType)
 	}
-	if err := validateDate(usFinancialIndicatorsAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(UsFinancialIndicatorsAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(usFinancialIndicatorsAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(UsFinancialIndicatorsAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(usFinancialIndicatorsFields, field) {
+		if !slices.Contains(UsFinancialIndicatorsFields, field) {
 			return fmt.Errorf("us_fina_indicator: unknown field %q", field)
 		}
 	}
@@ -313,7 +313,7 @@ func (s *StockAPI) USFinancialIndicators(ctx context.Context, params *USFinancia
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: usFinancialIndicatorsAPIName,
+		APIName: UsFinancialIndicatorsAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

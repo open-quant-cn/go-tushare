@@ -19,7 +19,7 @@ const (
 )
 
 // Values accepted by the stk_rewards API.
-var stockRewardsFields = []string{
+var StockRewardsFields = []string{
 	StockRewardsFieldTSCode,
 	StockRewardsFieldAnnDate,
 	StockRewardsFieldEndDate,
@@ -29,9 +29,9 @@ var stockRewardsFields = []string{
 	StockRewardsFieldHoldVol,
 }
 
-// stockRewardsAPIName is the name of the stk_rewards API, it also keys the
+// StockRewardsAPIName is the name of the stk_rewards API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockRewardsAPIName = "stk_rewards"
+const StockRewardsAPIName = "stk_rewards"
 
 // StockRewardsParams holds the input parameters of the stk_rewards API.
 type StockRewardsParams struct {
@@ -52,11 +52,11 @@ func (p *StockRewardsParams) validate() error {
 	if !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("stk_rewards: invalid ts_code %q", p.TSCode)
 	}
-	if err := validateDate(stockRewardsAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(StockRewardsAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockRewardsFields, field) {
+		if !slices.Contains(StockRewardsFields, field) {
 			return fmt.Errorf("stk_rewards: unknown field %q", field)
 		}
 	}
@@ -97,7 +97,7 @@ func (s *StockAPI) Rewards(ctx context.Context, params *StockRewardsParams, opts
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockRewardsAPIName,
+		APIName: StockRewardsAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

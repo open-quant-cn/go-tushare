@@ -103,7 +103,7 @@ func TestStockMonthlyBrokerRecommendationAllFields(t *testing.T) {
 
 	items, err := api.MonthlyBrokerRecommendation(context.Background(), &StockMonthlyBrokerRecommendationParams{
 		Month:  "202106",
-		Fields: stockMonthlyBrokerRecommendationFields,
+		Fields: StockMonthlyBrokerRecommendationFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

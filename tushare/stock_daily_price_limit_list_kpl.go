@@ -37,7 +37,7 @@ const (
 )
 
 // Values accepted by the kpl_list API.
-var stockDailyPriceLimitListKPLFields = []string{
+var StockDailyPriceLimitListKPLFields = []string{
 	StockDailyPriceLimitListKPLFieldTSCode,
 	StockDailyPriceLimitListKPLFieldName,
 	StockDailyPriceLimitListKPLFieldTradeDate,
@@ -65,9 +65,9 @@ var stockDailyPriceLimitListKPLFields = []string{
 	StockDailyPriceLimitListKPLFieldInsertTime,
 }
 
-// stockDailyPriceLimitListKPLAPIName is the name of the kpl_list API, it also keys the
+// StockDailyPriceLimitListKPLAPIName is the name of the kpl_list API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockDailyPriceLimitListKPLAPIName = "kpl_list"
+const StockDailyPriceLimitListKPLAPIName = "kpl_list"
 
 // StockDailyPriceLimitListKPLTag is the type of the list of the kpl_list API.
 type StockDailyPriceLimitListKPLTag string
@@ -81,8 +81,8 @@ const (
 	StockDailyPriceLimitListKPLTagBidding        StockDailyPriceLimitListKPLTag = "竞价"
 )
 
-// stockDailyPriceLimitListKPLTags are the list types accepted by the kpl_list API.
-var stockDailyPriceLimitListKPLTags = []StockDailyPriceLimitListKPLTag{
+// StockDailyPriceLimitListKPLTags are the list types accepted by the kpl_list API.
+var StockDailyPriceLimitListKPLTags = []StockDailyPriceLimitListKPLTag{
 	StockDailyPriceLimitListKPLTagLimitUp,
 	StockDailyPriceLimitListKPLTagBroken,
 	StockDailyPriceLimitListKPLTagLimitDown,
@@ -112,20 +112,20 @@ func (p *StockDailyPriceLimitListKPLParams) validate() error {
 	if p.TSCode != "" && !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("kpl_list: invalid ts_code %q", p.TSCode)
 	}
-	if err := validateDate(stockDailyPriceLimitListKPLAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(StockDailyPriceLimitListKPLAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if p.Tag != "" && !slices.Contains(stockDailyPriceLimitListKPLTags, p.Tag) {
+	if p.Tag != "" && !slices.Contains(StockDailyPriceLimitListKPLTags, p.Tag) {
 		return fmt.Errorf("kpl_list: invalid tag %q", p.Tag)
 	}
-	if err := validateDate(stockDailyPriceLimitListKPLAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(StockDailyPriceLimitListKPLAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockDailyPriceLimitListKPLAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(StockDailyPriceLimitListKPLAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockDailyPriceLimitListKPLFields, field) {
+		if !slices.Contains(StockDailyPriceLimitListKPLFields, field) {
 			return fmt.Errorf("kpl_list: unknown field %q", field)
 		}
 	}
@@ -187,7 +187,7 @@ func (s *StockAPI) DailyPriceLimitListKPL(ctx context.Context, params *StockDail
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockDailyPriceLimitListKPLAPIName,
+		APIName: StockDailyPriceLimitListKPLAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

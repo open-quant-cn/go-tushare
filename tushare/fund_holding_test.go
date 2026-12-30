@@ -135,7 +135,7 @@ func TestFundHoldingAllFields(t *testing.T) {
 
 	items, err := api.Holding(context.Background(), &FundHoldingParams{
 		TSCode: "001753.OF",
-		Fields: fundHoldingFields,
+		Fields: FundHoldingFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

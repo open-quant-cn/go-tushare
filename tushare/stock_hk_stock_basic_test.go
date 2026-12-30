@@ -135,7 +135,7 @@ func TestHKStockBasicAllFields(t *testing.T) {
 
 	items, err := api.HKStockBasic(context.Background(), &HKStockBasicParams{
 		TSCode: "00001.HK",
-		Fields: hkStockBasicFields,
+		Fields: HkStockBasicFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

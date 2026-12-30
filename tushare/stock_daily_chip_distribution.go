@@ -16,16 +16,16 @@ const (
 )
 
 // Values accepted by the cyq_chips API.
-var stockDailyChipDistributionFields = []string{
+var StockDailyChipDistributionFields = []string{
 	StockDailyChipDistributionFieldTSCode,
 	StockDailyChipDistributionFieldTradeDate,
 	StockDailyChipDistributionFieldPrice,
 	StockDailyChipDistributionFieldPercent,
 }
 
-// stockDailyChipDistributionAPIName is the name of the cyq_chips API, it also keys the
+// StockDailyChipDistributionAPIName is the name of the cyq_chips API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockDailyChipDistributionAPIName = "cyq_chips"
+const StockDailyChipDistributionAPIName = "cyq_chips"
 
 // StockDailyChipDistributionParams holds the input parameters of the cyq_chips API.
 // TSCode is required.
@@ -50,17 +50,17 @@ func (p *StockDailyChipDistributionParams) validate() error {
 	if !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("cyq_chips: invalid ts_code %q", p.TSCode)
 	}
-	if err := validateDate(stockDailyChipDistributionAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(StockDailyChipDistributionAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockDailyChipDistributionAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(StockDailyChipDistributionAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockDailyChipDistributionAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(StockDailyChipDistributionAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockDailyChipDistributionFields, field) {
+		if !slices.Contains(StockDailyChipDistributionFields, field) {
 			return fmt.Errorf("cyq_chips: unknown field %q", field)
 		}
 	}
@@ -101,7 +101,7 @@ func (s *StockAPI) DailyChipDistribution(ctx context.Context, params *StockDaily
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockDailyChipDistributionAPIName,
+		APIName: StockDailyChipDistributionAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

@@ -121,7 +121,7 @@ func TestStockSectorIndexTSAllFields(t *testing.T) {
 
 	items, err := api.SectorIndexTS(context.Background(), &StockSectorIndexTSParams{
 		TradeDate: "20261217",
-		Fields:    stockSectorIndexTSFields,
+		Fields:    StockSectorIndexTSFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

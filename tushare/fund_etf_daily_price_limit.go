@@ -19,7 +19,7 @@ const (
 )
 
 // Values accepted by the etf_limit API.
-var fundETFDailyPriceLimitFields = []string{
+var FundETFDailyPriceLimitFields = []string{
 	FundETFDailyPriceLimitFieldTradeDate,
 	FundETFDailyPriceLimitFieldTSCode,
 	FundETFDailyPriceLimitFieldPreClose,
@@ -29,9 +29,9 @@ var fundETFDailyPriceLimitFields = []string{
 	FundETFDailyPriceLimitFieldExchange,
 }
 
-// fundETFDailyPriceLimitAPIName is the name of the etf_limit API, it also keys the
+// FundETFDailyPriceLimitAPIName is the name of the etf_limit API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const fundETFDailyPriceLimitAPIName = "etf_limit"
+const FundETFDailyPriceLimitAPIName = "etf_limit"
 
 // FundETFDailyPriceLimitParams holds the input parameters of the etf_limit API.
 // Every parameter is optional.
@@ -53,17 +53,17 @@ func (p *FundETFDailyPriceLimitParams) validate() error {
 	if p.TSCode != "" && !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("etf_limit: invalid ts_code %q", p.TSCode)
 	}
-	if err := validateDate(fundETFDailyPriceLimitAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(FundETFDailyPriceLimitAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(fundETFDailyPriceLimitAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(FundETFDailyPriceLimitAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(fundETFDailyPriceLimitAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(FundETFDailyPriceLimitAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(fundETFDailyPriceLimitFields, field) {
+		if !slices.Contains(FundETFDailyPriceLimitFields, field) {
 			return fmt.Errorf("etf_limit: unknown field %q", field)
 		}
 	}
@@ -104,7 +104,7 @@ func (s *FundAPI) ETFDailyPriceLimit(ctx context.Context, params *FundETFDailyPr
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: fundETFDailyPriceLimitAPIName,
+		APIName: FundETFDailyPriceLimitAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

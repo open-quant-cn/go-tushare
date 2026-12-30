@@ -27,8 +27,8 @@ const (
 
 // Values accepted by the fut_settle API.
 var (
-	futuresDailySettlementExchanges = []Exchange{ExchangeCFFEX, ExchangeDCE, ExchangeCZCE, ExchangeSHFE, ExchangeINE, ExchangeGFEX}
-	futuresDailySettlementFields    = []string{
+	FuturesDailySettlementExchanges = []Exchange{ExchangeCFFEX, ExchangeDCE, ExchangeCZCE, ExchangeSHFE, ExchangeINE, ExchangeGFEX}
+	FuturesDailySettlementFields    = []string{
 		FuturesDailySettlementFieldTSCode,
 		FuturesDailySettlementFieldTradeDate,
 		FuturesDailySettlementFieldSettle,
@@ -46,9 +46,9 @@ var (
 	}
 )
 
-// futuresDailySettlementAPIName is the name of the fut_settle API, it also keys the
+// FuturesDailySettlementAPIName is the name of the fut_settle API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const futuresDailySettlementAPIName = "fut_settle"
+const FuturesDailySettlementAPIName = "fut_settle"
 
 // FuturesDailySettlementParams holds the input parameters of the fut_settle
 // API. One of TradeDate and TSCode is required.
@@ -72,20 +72,20 @@ func (p *FuturesDailySettlementParams) validate() error {
 	if p.TradeDate == "" && p.TSCode == "" {
 		return fmt.Errorf("fut_settle: trade_date or ts_code is required")
 	}
-	if err := validateDate(futuresDailySettlementAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(FuturesDailySettlementAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(futuresDailySettlementAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(FuturesDailySettlementAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(futuresDailySettlementAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(FuturesDailySettlementAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
-	if p.Exchange != "" && !slices.Contains(futuresDailySettlementExchanges, p.Exchange) {
+	if p.Exchange != "" && !slices.Contains(FuturesDailySettlementExchanges, p.Exchange) {
 		return fmt.Errorf("fut_settle: invalid exchange %q", p.Exchange)
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(futuresDailySettlementFields, field) {
+		if !slices.Contains(FuturesDailySettlementFields, field) {
 			return fmt.Errorf("fut_settle: unknown field %q", field)
 		}
 	}
@@ -137,7 +137,7 @@ func (s *FuturesAPI) FuturesDailySettlementParams(ctx context.Context, params *F
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: futuresDailySettlementAPIName,
+		APIName: FuturesDailySettlementAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

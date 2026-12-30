@@ -107,7 +107,7 @@ func TestStockPeriodicBarSnapshotAllFields(t *testing.T) {
 	items, err := api.PeriodicBarSnapshot(context.Background(), &StockPeriodicBarSnapshotParams{
 		TSCode: "600137.SH",
 		Freq:   StockPeriodicBarFreqWeek,
-		Fields: stockPeriodicBarSnapshotFields,
+		Fields: StockPeriodicBarSnapshotFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

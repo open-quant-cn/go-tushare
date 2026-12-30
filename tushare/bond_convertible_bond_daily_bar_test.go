@@ -128,7 +128,7 @@ func TestConvertibleBondDailyBarAllFields(t *testing.T) {
 
 	items, err := api.ConvertibleBondDailyBar(context.Background(), &ConvertibleBondDailyBarParams{
 		TradeDate: "20190719",
-		Fields:    convertibleBondDailyBarFields,
+		Fields:    ConvertibleBondDailyBarFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

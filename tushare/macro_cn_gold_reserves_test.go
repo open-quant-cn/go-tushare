@@ -121,7 +121,7 @@ func TestCNGoldReservesAllFields(t *testing.T) {
 
 	items, err := api.CNGoldReserves(context.Background(), &CNGoldReservesParams{
 		Month:  "202610",
-		Fields: cnGoldReservesFields,
+		Fields: CnGoldReservesFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

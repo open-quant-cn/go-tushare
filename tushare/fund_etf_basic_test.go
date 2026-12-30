@@ -127,7 +127,7 @@ func TestFundETFBasicAllFields(t *testing.T) {
 	items, err := api.ETFBasic(context.Background(), &FundETFBasicParams{
 		ListStatus: FundETFBasicListStatusListed,
 		Exchange:   FundETFBasicExchangeSZ,
-		Fields:     fundETFBasicFields,
+		Fields:     FundETFBasicFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

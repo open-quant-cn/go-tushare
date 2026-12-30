@@ -19,7 +19,7 @@ const (
 
 // Values accepted by the anns_d API.
 var (
-	companyAnnouncementFields = []string{
+	CompanyAnnouncementFields = []string{
 		CompanyAnnouncementFieldAnnDate,
 		CompanyAnnouncementFieldTSCode,
 		CompanyAnnouncementFieldName,
@@ -29,9 +29,9 @@ var (
 	}
 )
 
-// companyAnnouncementAPIName is the name of the anns_d API, it also keys the
+// CompanyAnnouncementAPIName is the name of the anns_d API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const companyAnnouncementAPIName = "anns_d"
+const CompanyAnnouncementAPIName = "anns_d"
 
 // CompanyAnnouncementParams holds the input parameters of the anns_d API.
 // Every parameter is optional.
@@ -50,17 +50,17 @@ type CompanyAnnouncementParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *CompanyAnnouncementParams) validate() error {
-	if err := validateDate(companyAnnouncementAPIName, "ann_date", p.AnnDate); err != nil {
+	if err := validateDate(CompanyAnnouncementAPIName, "ann_date", p.AnnDate); err != nil {
 		return err
 	}
-	if err := validateDate(companyAnnouncementAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(CompanyAnnouncementAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(companyAnnouncementAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(CompanyAnnouncementAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(companyAnnouncementFields, field) {
+		if !slices.Contains(CompanyAnnouncementFields, field) {
 			return fmt.Errorf("anns_d: unknown field %q", field)
 		}
 	}
@@ -101,7 +101,7 @@ func (s *CorpusAPI) CompanyAnnouncement(ctx context.Context, params *CompanyAnno
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: companyAnnouncementAPIName,
+		APIName: CompanyAnnouncementAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

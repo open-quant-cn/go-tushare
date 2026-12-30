@@ -17,9 +17,9 @@ const (
 
 // Values accepted by the factor_list API.
 var (
-	stockFactorListAssetTypes  = []StockFactorListAssetType{StockFactorListAssetTypeStock, StockFactorListAssetTypeIndex, StockFactorListAssetTypeETF, StockFactorListAssetTypeConvertibleBond}
-	stockFactorListFactorTypes = []StockFactorListFactorType{StockFactorListFactorTypeAlpha101, StockFactorListFactorTypeGrowth, StockFactorListFactorTypeLiquidity, StockFactorListFactorTypeMomentum, StockFactorListFactorTypeQuality, StockFactorListFactorTypeReversal, StockFactorListFactorTypeRisk, StockFactorListFactorTypeSize, StockFactorListFactorTypeValue}
-	stockFactorListFields      = []string{
+	StockFactorListAssetTypes  = []StockFactorListAssetType{StockFactorListAssetTypeStock, StockFactorListAssetTypeIndex, StockFactorListAssetTypeETF, StockFactorListAssetTypeConvertibleBond}
+	StockFactorListFactorTypes = []StockFactorListFactorType{StockFactorListFactorTypeAlpha101, StockFactorListFactorTypeGrowth, StockFactorListFactorTypeLiquidity, StockFactorListFactorTypeMomentum, StockFactorListFactorTypeQuality, StockFactorListFactorTypeReversal, StockFactorListFactorTypeRisk, StockFactorListFactorTypeSize, StockFactorListFactorTypeValue}
+	StockFactorListFields      = []string{
 		StockFactorListFieldFactorName,
 		StockFactorListFieldAssetType,
 		StockFactorListFieldFactorType,
@@ -27,9 +27,9 @@ var (
 	}
 )
 
-// stockFactorListAPIName is the name of the factor_list API, it also keys the
+// StockFactorListAPIName is the name of the factor_list API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockFactorListAPIName = "factor_list"
+const StockFactorListAPIName = "factor_list"
 
 // StockFactorListAssetType is the type of the securities a factor applies to.
 type StockFactorListAssetType string
@@ -86,14 +86,14 @@ type StockFactorListParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *StockFactorListParams) validate() error {
-	if p.AssetType != "" && !slices.Contains(stockFactorListAssetTypes, p.AssetType) {
+	if p.AssetType != "" && !slices.Contains(StockFactorListAssetTypes, p.AssetType) {
 		return fmt.Errorf("factor_list: invalid asset_type %q", p.AssetType)
 	}
-	if p.FactorType != "" && !slices.Contains(stockFactorListFactorTypes, p.FactorType) {
+	if p.FactorType != "" && !slices.Contains(StockFactorListFactorTypes, p.FactorType) {
 		return fmt.Errorf("factor_list: invalid factor_type %q", p.FactorType)
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockFactorListFields, field) {
+		if !slices.Contains(StockFactorListFields, field) {
 			return fmt.Errorf("factor_list: unknown field %q", field)
 		}
 	}
@@ -134,7 +134,7 @@ func (s *StockAPI) FactorList(ctx context.Context, params *StockFactorListParams
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockFactorListAPIName,
+		APIName: StockFactorListAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

@@ -114,7 +114,7 @@ func TestStockTopListAllFields(t *testing.T) {
 
 	items, err := api.TopList(context.Background(), &StockTopListParams{
 		TradeDate: "20180928",
-		Fields:    stockTopListFields,
+		Fields:    StockTopListFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

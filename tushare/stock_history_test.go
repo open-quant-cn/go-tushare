@@ -105,7 +105,7 @@ func TestStockHistoryAllFields(t *testing.T) {
 
 	items, err := api.History(context.Background(), &StockHistoryParams{
 		TradeDate: "20211012",
-		Fields:    stockHistoryFields,
+		Fields:    StockHistoryFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

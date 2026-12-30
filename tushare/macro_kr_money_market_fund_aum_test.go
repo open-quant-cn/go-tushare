@@ -114,7 +114,7 @@ func TestKRMoneyMarketFundAUMAllFields(t *testing.T) {
 
 	items, err := api.KRMoneyMarketFundAUM(context.Background(), &KRMoneyMarketFundAUMParams{
 		TradeDate: "20261103",
-		Fields:    krMoneyMarketFundAUMFields,
+		Fields:    KrMoneyMarketFundAUMFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

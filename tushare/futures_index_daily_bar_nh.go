@@ -24,7 +24,7 @@ const (
 
 // Values accepted by the fut_index_daily API.
 var (
-	futuresIndexDailyBarNHFields = []string{
+	FuturesIndexDailyBarNHFields = []string{
 		FuturesIndexDailyBarNHFieldTSCode,
 		FuturesIndexDailyBarNHFieldTradeDate,
 		FuturesIndexDailyBarNHFieldClose,
@@ -39,9 +39,9 @@ var (
 	}
 )
 
-// futuresIndexDailyBarNHAPIName is the name of the fut_index_daily API, it also keys the
+// FuturesIndexDailyBarNHAPIName is the name of the fut_index_daily API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const futuresIndexDailyBarNHAPIName = "fut_index_daily"
+const FuturesIndexDailyBarNHAPIName = "fut_index_daily"
 
 // FuturesIndexDailyBarNHParams holds the input parameters of the
 // fut_index_daily API. Every parameter is optional.
@@ -60,17 +60,17 @@ type FuturesIndexDailyBarNHParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *FuturesIndexDailyBarNHParams) validate() error {
-	if err := validateDate(futuresIndexDailyBarNHAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(FuturesIndexDailyBarNHAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(futuresIndexDailyBarNHAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(FuturesIndexDailyBarNHAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(futuresIndexDailyBarNHAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(FuturesIndexDailyBarNHAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(futuresIndexDailyBarNHFields, field) {
+		if !slices.Contains(FuturesIndexDailyBarNHFields, field) {
 			return fmt.Errorf("fut_index_daily: unknown field %q", field)
 		}
 	}
@@ -115,7 +115,7 @@ func (s *FuturesAPI) FuturesIndexDailyBarNH(ctx context.Context, params *Futures
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: futuresIndexDailyBarNHAPIName,
+		APIName: FuturesIndexDailyBarNHAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

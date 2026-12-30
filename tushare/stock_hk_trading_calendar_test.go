@@ -106,7 +106,7 @@ func TestHKTradingCalendarAllFields(t *testing.T) {
 	items, err := api.HKTradingCalendar(context.Background(), &HKTradingCalendarParams{
 		StartDate: "20200101",
 		EndDate:   "20200708",
-		Fields:    hkTradingCalendarFields,
+		Fields:    HkTradingCalendarFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

@@ -121,7 +121,7 @@ func TestConvertibleBondRedemptionAllFields(t *testing.T) {
 
 	items, err := api.ConvertibleBondRedemption(context.Background(), &ConvertibleBondRedemptionParams{
 		TSCode: "113012.SH",
-		Fields: convertibleBondRedemptionFields,
+		Fields: ConvertibleBondRedemptionFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

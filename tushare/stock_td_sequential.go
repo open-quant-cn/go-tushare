@@ -26,7 +26,7 @@ const (
 )
 
 // Values accepted by the stk_nineturn API.
-var stockTDSequentialFields = []string{
+var StockTDSequentialFields = []string{
 	StockTDSequentialFieldTSCode,
 	StockTDSequentialFieldTradeDate,
 	StockTDSequentialFieldFreq,
@@ -42,9 +42,9 @@ var stockTDSequentialFields = []string{
 	StockTDSequentialFieldNineDownTurn,
 }
 
-// stockTDSequentialAPIName is the name of the stk_nineturn API, it also keys the
+// StockTDSequentialAPIName is the name of the stk_nineturn API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockTDSequentialAPIName = "stk_nineturn"
+const StockTDSequentialAPIName = "stk_nineturn"
 
 // stockTDSequentialDateTimeLayout is the layout of the date and time
 // parameters of the stk_nineturn API.
@@ -58,7 +58,7 @@ func validateTDSequentialDateTime(name, value string) error {
 		return nil
 	}
 	if _, err := time.Parse(stockTDSequentialDateTimeLayout, value); err != nil {
-		return fmt.Errorf("%s: invalid %s %q, expected YYYY-MM-DD HH:MM:SS", stockTDSequentialAPIName, name, value)
+		return fmt.Errorf("%s: invalid %s %q, expected YYYY-MM-DD HH:MM:SS", StockTDSequentialAPIName, name, value)
 	}
 
 	return nil
@@ -72,8 +72,8 @@ const (
 	StockTDSequentialFreqDaily StockTDSequentialFreq = "daily"
 )
 
-// stockTDSequentialFreqs are the frequencies accepted by the stk_nineturn API.
-var stockTDSequentialFreqs = []StockTDSequentialFreq{
+// StockTDSequentialFreqs are the frequencies accepted by the stk_nineturn API.
+var StockTDSequentialFreqs = []StockTDSequentialFreq{
 	StockTDSequentialFreqDaily,
 }
 
@@ -102,7 +102,7 @@ func (p *StockTDSequentialParams) validate() error {
 	if err := validateTDSequentialDateTime("trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if p.Freq != "" && !slices.Contains(stockTDSequentialFreqs, p.Freq) {
+	if p.Freq != "" && !slices.Contains(StockTDSequentialFreqs, p.Freq) {
 		return fmt.Errorf("stk_nineturn: invalid freq %q", p.Freq)
 	}
 	if err := validateTDSequentialDateTime("start_date", p.StartDate); err != nil {
@@ -112,7 +112,7 @@ func (p *StockTDSequentialParams) validate() error {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockTDSequentialFields, field) {
+		if !slices.Contains(StockTDSequentialFields, field) {
 			return fmt.Errorf("stk_nineturn: unknown field %q", field)
 		}
 	}
@@ -160,7 +160,7 @@ func (s *StockAPI) TDSequential(ctx context.Context, params *StockTDSequentialPa
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockTDSequentialAPIName,
+		APIName: StockTDSequentialAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

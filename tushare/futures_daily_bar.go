@@ -29,8 +29,8 @@ const (
 
 // Values accepted by the fut_daily API.
 var (
-	futuresDailyBarExchanges = []Exchange{ExchangeCFFEX, ExchangeDCE, ExchangeCZCE, ExchangeSHFE, ExchangeINE, ExchangeGFEX}
-	futuresDailyBarFields    = []string{
+	FuturesDailyBarExchanges = []Exchange{ExchangeCFFEX, ExchangeDCE, ExchangeCZCE, ExchangeSHFE, ExchangeINE, ExchangeGFEX}
+	FuturesDailyBarFields    = []string{
 		FuturesDailyBarFieldTSCode,
 		FuturesDailyBarFieldTradeDate,
 		FuturesDailyBarFieldPreClose,
@@ -50,9 +50,9 @@ var (
 	}
 )
 
-// futuresDailyBarAPIName is the name of the fut_daily API, it also keys the
+// FuturesDailyBarAPIName is the name of the fut_daily API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const futuresDailyBarAPIName = "fut_daily"
+const FuturesDailyBarAPIName = "fut_daily"
 
 // FuturesDailyBarParams holds the input parameters of the fut_daily API.
 // Every parameter is optional.
@@ -73,20 +73,20 @@ type FuturesDailyBarParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *FuturesDailyBarParams) validate() error {
-	if err := validateDate(futuresDailyBarAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(FuturesDailyBarAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if p.Exchange != "" && !slices.Contains(futuresDailyBarExchanges, p.Exchange) {
+	if p.Exchange != "" && !slices.Contains(FuturesDailyBarExchanges, p.Exchange) {
 		return fmt.Errorf("fut_daily: invalid exchange %q", p.Exchange)
 	}
-	if err := validateDate(futuresDailyBarAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(FuturesDailyBarAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(futuresDailyBarAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(FuturesDailyBarAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(futuresDailyBarFields, field) {
+		if !slices.Contains(FuturesDailyBarFields, field) {
 			return fmt.Errorf("fut_daily: unknown field %q", field)
 		}
 	}
@@ -136,7 +136,7 @@ func (s *FuturesAPI) FuturesDailyBar(ctx context.Context, params *FuturesDailyBa
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: futuresDailyBarAPIName,
+		APIName: FuturesDailyBarAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

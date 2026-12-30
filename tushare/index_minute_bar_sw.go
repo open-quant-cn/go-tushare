@@ -21,7 +21,7 @@ const (
 
 // Values accepted by the sw_mins API.
 var (
-	indexMinuteBarSWFields = []string{
+	IndexMinuteBarSWFields = []string{
 		IndexMinuteBarSWFieldTSCode,
 		IndexMinuteBarSWFieldTradeTime,
 		IndexMinuteBarSWFieldOpen,
@@ -33,9 +33,9 @@ var (
 	}
 )
 
-// indexMinuteBarSWAPIName is the name of the sw_mins API, it also keys the
+// IndexMinuteBarSWAPIName is the name of the sw_mins API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const indexMinuteBarSWAPIName = "sw_mins"
+const IndexMinuteBarSWAPIName = "sw_mins"
 
 // IndexMinuteBarSWParams holds the input parameters of the sw_mins API.
 // TSCode and Freq are required.
@@ -61,17 +61,17 @@ func (p *IndexMinuteBarSWParams) validate() error {
 	if p.Freq == "" {
 		return fmt.Errorf("sw_mins: freq is required")
 	}
-	if !slices.Contains(minuteBarFreqs, p.Freq) {
+	if !slices.Contains(MinuteBarFreqs, p.Freq) {
 		return fmt.Errorf("sw_mins: invalid freq %q", p.Freq)
 	}
-	if err := validateDateTime(indexMinuteBarSWAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDateTime(IndexMinuteBarSWAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDateTime(indexMinuteBarSWAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDateTime(IndexMinuteBarSWAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(indexMinuteBarSWFields, field) {
+		if !slices.Contains(IndexMinuteBarSWFields, field) {
 			return fmt.Errorf("sw_mins: unknown field %q", field)
 		}
 	}
@@ -113,7 +113,7 @@ func (s *IndexAPI) MinuteBarSW(ctx context.Context, params *IndexMinuteBarSWPara
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: indexMinuteBarSWAPIName,
+		APIName: IndexMinuteBarSWAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

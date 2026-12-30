@@ -20,7 +20,7 @@ const (
 )
 
 // Values accepted by the etf_share_size API.
-var fundETFDailyShareSizeFields = []string{
+var FundETFDailyShareSizeFields = []string{
 	FundETFDailyShareSizeFieldTradeDate,
 	FundETFDailyShareSizeFieldTSCode,
 	FundETFDailyShareSizeFieldEtfName,
@@ -31,12 +31,12 @@ var fundETFDailyShareSizeFields = []string{
 	FundETFDailyShareSizeFieldExchange,
 }
 
-// fundETFDailyShareSizeAPIName is the name of the etf_share_size API, it also keys the
+// FundETFDailyShareSizeAPIName is the name of the etf_share_size API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const fundETFDailyShareSizeAPIName = "etf_share_size"
+const FundETFDailyShareSizeAPIName = "etf_share_size"
 
-// fundETFDailyShareSizeExchanges are the exchanges accepted by the etf_share_size API.
-var fundETFDailyShareSizeExchanges = []Exchange{
+// FundETFDailyShareSizeExchanges are the exchanges accepted by the etf_share_size API.
+var FundETFDailyShareSizeExchanges = []Exchange{
 	ExchangeSSE,
 	ExchangeSZSE,
 	ExchangeBSE,
@@ -64,20 +64,20 @@ func (p *FundETFDailyShareSizeParams) validate() error {
 	if p.TSCode != "" && !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("etf_share_size: invalid ts_code %q", p.TSCode)
 	}
-	if err := validateDate(fundETFDailyShareSizeAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(FundETFDailyShareSizeAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(fundETFDailyShareSizeAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(FundETFDailyShareSizeAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(fundETFDailyShareSizeAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(FundETFDailyShareSizeAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
-	if p.Exchange != "" && !slices.Contains(fundETFDailyShareSizeExchanges, p.Exchange) {
+	if p.Exchange != "" && !slices.Contains(FundETFDailyShareSizeExchanges, p.Exchange) {
 		return fmt.Errorf("etf_share_size: invalid exchange %q", p.Exchange)
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(fundETFDailyShareSizeFields, field) {
+		if !slices.Contains(FundETFDailyShareSizeFields, field) {
 			return fmt.Errorf("etf_share_size: unknown field %q", field)
 		}
 	}
@@ -120,7 +120,7 @@ func (s *FundAPI) ETFDailyShareSize(ctx context.Context, params *FundETFDailySha
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: fundETFDailyShareSizeAPIName,
+		APIName: FundETFDailyShareSizeAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

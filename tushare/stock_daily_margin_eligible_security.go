@@ -16,19 +16,19 @@ const (
 )
 
 // Values accepted by the margin_secs API.
-var stockDailyMarginEligibleSecurityFields = []string{
+var StockDailyMarginEligibleSecurityFields = []string{
 	StockDailyMarginEligibleSecurityFieldTradeDate,
 	StockDailyMarginEligibleSecurityFieldTSCode,
 	StockDailyMarginEligibleSecurityFieldName,
 	StockDailyMarginEligibleSecurityFieldExchange,
 }
 
-// stockDailyMarginEligibleSecurityAPIName is the name of the margin_secs API, it also keys the
+// StockDailyMarginEligibleSecurityAPIName is the name of the margin_secs API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockDailyMarginEligibleSecurityAPIName = "margin_secs"
+const StockDailyMarginEligibleSecurityAPIName = "margin_secs"
 
-// stockDailyMarginEligibleSecurityExchanges are the exchanges accepted by the margin_secs API.
-var stockDailyMarginEligibleSecurityExchanges = []Exchange{
+// StockDailyMarginEligibleSecurityExchanges are the exchanges accepted by the margin_secs API.
+var StockDailyMarginEligibleSecurityExchanges = []Exchange{
 	ExchangeSSE,
 	ExchangeSZSE,
 	ExchangeBSE,
@@ -56,20 +56,20 @@ func (p *StockDailyMarginEligibleSecurityParams) validate() error {
 	if p.TSCode != "" && !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("margin_secs: invalid ts_code %q", p.TSCode)
 	}
-	if err := validateDate(stockDailyMarginEligibleSecurityAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(StockDailyMarginEligibleSecurityAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if p.Exchange != "" && !slices.Contains(stockDailyMarginEligibleSecurityExchanges, p.Exchange) {
+	if p.Exchange != "" && !slices.Contains(StockDailyMarginEligibleSecurityExchanges, p.Exchange) {
 		return fmt.Errorf("margin_secs: invalid exchange %q", p.Exchange)
 	}
-	if err := validateDate(stockDailyMarginEligibleSecurityAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(StockDailyMarginEligibleSecurityAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockDailyMarginEligibleSecurityAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(StockDailyMarginEligibleSecurityAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockDailyMarginEligibleSecurityFields, field) {
+		if !slices.Contains(StockDailyMarginEligibleSecurityFields, field) {
 			return fmt.Errorf("margin_secs: unknown field %q", field)
 		}
 	}
@@ -109,7 +109,7 @@ func (s *StockAPI) DailyMarginEligibleSecurity(ctx context.Context, params *Stoc
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockDailyMarginEligibleSecurityAPIName,
+		APIName: StockDailyMarginEligibleSecurityAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

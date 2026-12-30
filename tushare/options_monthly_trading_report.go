@@ -28,8 +28,8 @@ const (
 
 // Values accepted by the opt_mkt_m API.
 var (
-	optionMonthlyTradingReportExchanges = []Exchange{ExchangeSSE, ExchangeSZSE}
-	optionMonthlyTradingReportFields    = []string{
+	OptionMonthlyTradingReportExchanges = []Exchange{ExchangeSSE, ExchangeSZSE}
+	OptionMonthlyTradingReportFields    = []string{
 		OptionMonthlyTradingReportFieldTSCode,
 		OptionMonthlyTradingReportFieldMonth,
 		OptionMonthlyTradingReportFieldUnderlyingName,
@@ -47,9 +47,9 @@ var (
 	}
 )
 
-// optionMonthlyTradingReportAPIName is the name of the opt_mkt_m API, it also keys the
+// OptionMonthlyTradingReportAPIName is the name of the opt_mkt_m API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const optionMonthlyTradingReportAPIName = "opt_mkt_m"
+const OptionMonthlyTradingReportAPIName = "opt_mkt_m"
 
 // optionMonthlyTradingReportMonthLayout is the layout of the month parameters
 // of the opt_mkt_m API, months are formatted as YYYYMM.
@@ -90,7 +90,7 @@ func (p *OptionMonthlyTradingReportParams) validate() error {
 	if err := validateOptionMonthlyTradingReportMonth("month", p.Month); err != nil {
 		return err
 	}
-	if p.Exchange != "" && !slices.Contains(optionMonthlyTradingReportExchanges, p.Exchange) {
+	if p.Exchange != "" && !slices.Contains(OptionMonthlyTradingReportExchanges, p.Exchange) {
 		return fmt.Errorf("opt_mkt_m: invalid exchange %q", p.Exchange)
 	}
 	if err := validateOptionMonthlyTradingReportMonth("start_month", p.StartMonth); err != nil {
@@ -100,7 +100,7 @@ func (p *OptionMonthlyTradingReportParams) validate() error {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(optionMonthlyTradingReportFields, field) {
+		if !slices.Contains(OptionMonthlyTradingReportFields, field) {
 			return fmt.Errorf("opt_mkt_m: unknown field %q", field)
 		}
 	}
@@ -149,7 +149,7 @@ func (s *OptionsAPI) OptionMonthlyTradingReport(ctx context.Context, params *Opt
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: optionMonthlyTradingReportAPIName,
+		APIName: OptionMonthlyTradingReportAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

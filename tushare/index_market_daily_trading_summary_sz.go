@@ -21,7 +21,7 @@ const (
 )
 
 // Values accepted by the sz_daily_info API.
-var indexMarketDailyTradingSummarySZFields = []string{
+var IndexMarketDailyTradingSummarySZFields = []string{
 	IndexMarketDailyTradingSummarySZFieldTradeDate,
 	IndexMarketDailyTradingSummarySZFieldTSCode,
 	IndexMarketDailyTradingSummarySZFieldCount,
@@ -33,9 +33,9 @@ var indexMarketDailyTradingSummarySZFields = []string{
 	IndexMarketDailyTradingSummarySZFieldFloatMV,
 }
 
-// indexMarketDailyTradingSummarySZAPIName is the name of the sz_daily_info API, it also keys the
+// IndexMarketDailyTradingSummarySZAPIName is the name of the sz_daily_info API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const indexMarketDailyTradingSummarySZAPIName = "sz_daily_info"
+const IndexMarketDailyTradingSummarySZAPIName = "sz_daily_info"
 
 // IndexMarketDailyTradingSummarySZParams holds the input parameters of the sz_daily_info API.
 // Every parameter is optional.
@@ -54,17 +54,17 @@ type IndexMarketDailyTradingSummarySZParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *IndexMarketDailyTradingSummarySZParams) validate() error {
-	if err := validateDate(indexMarketDailyTradingSummarySZAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(IndexMarketDailyTradingSummarySZAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(indexMarketDailyTradingSummarySZAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(IndexMarketDailyTradingSummarySZAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(indexMarketDailyTradingSummarySZAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(IndexMarketDailyTradingSummarySZAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(indexMarketDailyTradingSummarySZFields, field) {
+		if !slices.Contains(IndexMarketDailyTradingSummarySZFields, field) {
 			return fmt.Errorf("sz_daily_info: unknown field %q", field)
 		}
 	}
@@ -108,7 +108,7 @@ func (s *IndexAPI) MarketDailyTradingSummarySZ(ctx context.Context, params *Inde
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: indexMarketDailyTradingSummarySZAPIName,
+		APIName: IndexMarketDailyTradingSummarySZAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

@@ -20,7 +20,7 @@ const (
 
 // Values accepted by the etf_auction API.
 var (
-	fundETFDailyAuctionFields = []string{
+	FundETFDailyAuctionFields = []string{
 		FundETFDailyAuctionFieldTSCode,
 		FundETFDailyAuctionFieldTradeDate,
 		FundETFDailyAuctionFieldVol,
@@ -31,9 +31,9 @@ var (
 	}
 )
 
-// fundETFDailyAuctionAPIName is the name of the etf_auction API, it also keys the
+// FundETFDailyAuctionAPIName is the name of the etf_auction API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const fundETFDailyAuctionAPIName = "etf_auction"
+const FundETFDailyAuctionAPIName = "etf_auction"
 
 // FundETFDailyAuctionParams holds the input parameters of the etf_auction
 // API. Every parameter is optional.
@@ -52,17 +52,17 @@ type FundETFDailyAuctionParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *FundETFDailyAuctionParams) validate() error {
-	if err := validateDate(fundETFDailyAuctionAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(FundETFDailyAuctionAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(fundETFDailyAuctionAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(FundETFDailyAuctionAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(fundETFDailyAuctionAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(FundETFDailyAuctionAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(fundETFDailyAuctionFields, field) {
+		if !slices.Contains(FundETFDailyAuctionFields, field) {
 			return fmt.Errorf("etf_auction: unknown field %q", field)
 		}
 	}
@@ -103,7 +103,7 @@ func (s *FundAPI) ETFDailyAuction(ctx context.Context, params *FundETFDailyAucti
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: fundETFDailyAuctionAPIName,
+		APIName: FundETFDailyAuctionAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

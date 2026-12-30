@@ -18,8 +18,8 @@ const (
 	MinuteBarFreq60Min MinuteBarFreq = "60min"
 )
 
-// minuteBarFreqs are the frequencies accepted by the historical minute bar APIs.
-var minuteBarFreqs = []MinuteBarFreq{
+// MinuteBarFreqs are the frequencies accepted by the historical minute bar APIs.
+var MinuteBarFreqs = []MinuteBarFreq{
 	MinuteBarFreq1Min,
 	MinuteBarFreq5Min,
 	MinuteBarFreq15Min,
@@ -45,8 +45,8 @@ const (
 	RealtimeMinuteBarFreq60Min RealtimeMinuteBarFreq = "60MIN"
 )
 
-// realtimeMinuteBarFreqs are the frequencies accepted by the realtime minute bar APIs.
-var realtimeMinuteBarFreqs = []RealtimeMinuteBarFreq{
+// RealtimeMinuteBarFreqs are the frequencies accepted by the realtime minute bar APIs.
+var RealtimeMinuteBarFreqs = []RealtimeMinuteBarFreq{
 	RealtimeMinuteBarFreq1Min,
 	RealtimeMinuteBarFreq5Min,
 	RealtimeMinuteBarFreq15Min,

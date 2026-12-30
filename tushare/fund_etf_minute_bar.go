@@ -21,7 +21,7 @@ const (
 
 // Values accepted by the etf_mins API.
 var (
-	fundETFMinuteBarFields = []string{
+	FundETFMinuteBarFields = []string{
 		FundETFMinuteBarFieldTSCode,
 		FundETFMinuteBarFieldTradeTime,
 		FundETFMinuteBarFieldOpen,
@@ -33,9 +33,9 @@ var (
 	}
 )
 
-// fundETFMinuteBarAPIName is the name of the etf_mins API, it also keys the
+// FundETFMinuteBarAPIName is the name of the etf_mins API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const fundETFMinuteBarAPIName = "etf_mins"
+const FundETFMinuteBarAPIName = "etf_mins"
 
 // FundETFMinuteBarParams holds the input parameters of the etf_mins API.
 // TSCode and Freq are required.
@@ -61,17 +61,17 @@ func (p *FundETFMinuteBarParams) validate() error {
 	if p.Freq == "" {
 		return fmt.Errorf("etf_mins: freq is required")
 	}
-	if !slices.Contains(minuteBarFreqs, p.Freq) {
+	if !slices.Contains(MinuteBarFreqs, p.Freq) {
 		return fmt.Errorf("etf_mins: invalid freq %q", p.Freq)
 	}
-	if err := validateDateTime(fundETFMinuteBarAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDateTime(FundETFMinuteBarAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDateTime(fundETFMinuteBarAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDateTime(FundETFMinuteBarAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(fundETFMinuteBarFields, field) {
+		if !slices.Contains(FundETFMinuteBarFields, field) {
 			return fmt.Errorf("etf_mins: unknown field %q", field)
 		}
 	}
@@ -113,7 +113,7 @@ func (s *FundAPI) ETFMinuteBar(ctx context.Context, params *FundETFMinuteBarPara
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: fundETFMinuteBarAPIName,
+		APIName: FundETFMinuteBarAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

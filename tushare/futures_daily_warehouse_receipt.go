@@ -31,8 +31,8 @@ const (
 
 // Values accepted by the fut_wsr API.
 var (
-	futuresDailyWarehouseReceiptExchanges = []Exchange{ExchangeCFFEX, ExchangeDCE, ExchangeCZCE, ExchangeSHFE, ExchangeINE, ExchangeGFEX}
-	futuresDailyWarehouseReceiptFields    = []string{
+	FuturesDailyWarehouseReceiptExchanges = []Exchange{ExchangeCFFEX, ExchangeDCE, ExchangeCZCE, ExchangeSHFE, ExchangeINE, ExchangeGFEX}
+	FuturesDailyWarehouseReceiptFields    = []string{
 		FuturesDailyWarehouseReceiptFieldTradeDate,
 		FuturesDailyWarehouseReceiptFieldSymbol,
 		FuturesDailyWarehouseReceiptFieldFutName,
@@ -54,9 +54,9 @@ var (
 	}
 )
 
-// futuresDailyWarehouseReceiptAPIName is the name of the fut_wsr API, it also keys the
+// FuturesDailyWarehouseReceiptAPIName is the name of the fut_wsr API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const futuresDailyWarehouseReceiptAPIName = "fut_wsr"
+const FuturesDailyWarehouseReceiptAPIName = "fut_wsr"
 
 // FuturesDailyWarehouseReceiptParams holds the input parameters of the
 // fut_wsr API. Every parameter is optional.
@@ -77,20 +77,20 @@ type FuturesDailyWarehouseReceiptParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *FuturesDailyWarehouseReceiptParams) validate() error {
-	if err := validateDate(futuresDailyWarehouseReceiptAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(FuturesDailyWarehouseReceiptAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(futuresDailyWarehouseReceiptAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(FuturesDailyWarehouseReceiptAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(futuresDailyWarehouseReceiptAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(FuturesDailyWarehouseReceiptAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
-	if p.Exchange != "" && !slices.Contains(futuresDailyWarehouseReceiptExchanges, p.Exchange) {
+	if p.Exchange != "" && !slices.Contains(FuturesDailyWarehouseReceiptExchanges, p.Exchange) {
 		return fmt.Errorf("fut_wsr: invalid exchange %q", p.Exchange)
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(futuresDailyWarehouseReceiptFields, field) {
+		if !slices.Contains(FuturesDailyWarehouseReceiptFields, field) {
 			return fmt.Errorf("fut_wsr: unknown field %q", field)
 		}
 	}
@@ -143,7 +143,7 @@ func (s *FuturesAPI) FuturesDailyWarehouseReceipt(ctx context.Context, params *F
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: futuresDailyWarehouseReceiptAPIName,
+		APIName: FuturesDailyWarehouseReceiptAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

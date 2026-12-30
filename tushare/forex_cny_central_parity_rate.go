@@ -15,15 +15,15 @@ const (
 )
 
 // Values accepted by the fx_midrate API.
-var cnyCentralParityRateFields = []string{
+var CnyCentralParityRateFields = []string{
 	CNYCentralParityRateFieldTradeDate,
 	CNYCentralParityRateFieldTSCode,
 	CNYCentralParityRateFieldMidRate,
 }
 
-// cnyCentralParityRateAPIName is the name of the fx_midrate API, it also keys the
+// CnyCentralParityRateAPIName is the name of the fx_midrate API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const cnyCentralParityRateAPIName = "fx_midrate"
+const CnyCentralParityRateAPIName = "fx_midrate"
 
 // CNYCentralParityRateParams holds the input parameters of the fx_midrate API.
 // Every parameter is optional.
@@ -42,17 +42,17 @@ type CNYCentralParityRateParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *CNYCentralParityRateParams) validate() error {
-	if err := validateDate(cnyCentralParityRateAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(CnyCentralParityRateAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(cnyCentralParityRateAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(CnyCentralParityRateAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(cnyCentralParityRateAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(CnyCentralParityRateAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(cnyCentralParityRateFields, field) {
+		if !slices.Contains(CnyCentralParityRateFields, field) {
 			return fmt.Errorf("fx_midrate: unknown field %q", field)
 		}
 	}
@@ -94,7 +94,7 @@ func (s *ForexAPI) CNYCentralParityRate(ctx context.Context, params *CNYCentralP
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: cnyCentralParityRateAPIName,
+		APIName: CnyCentralParityRateAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

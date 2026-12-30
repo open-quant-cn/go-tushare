@@ -15,15 +15,15 @@ const (
 )
 
 // Values accepted by the adj_factor API.
-var stockAdjFactorFields = []string{
+var StockAdjFactorFields = []string{
 	StockAdjFactorFieldTSCode,
 	StockAdjFactorFieldTradeDate,
 	StockAdjFactorFieldAdjFactor,
 }
 
-// stockAdjFactorAPIName is the name of the adj_factor API, it also keys the
+// StockAdjFactorAPIName is the name of the adj_factor API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockAdjFactorAPIName = "adj_factor"
+const StockAdjFactorAPIName = "adj_factor"
 
 // StockAdjFactorParams holds the input parameters of the adj_factor API.
 type StockAdjFactorParams struct {
@@ -44,17 +44,17 @@ func (p *StockAdjFactorParams) validate() error {
 	if p.TSCode != "" && !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("adj_factor: invalid ts_code %q", p.TSCode)
 	}
-	if err := validateDate(stockAdjFactorAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(StockAdjFactorAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockAdjFactorAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(StockAdjFactorAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockAdjFactorAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(StockAdjFactorAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockAdjFactorFields, field) {
+		if !slices.Contains(StockAdjFactorFields, field) {
 			return fmt.Errorf("adj_factor: unknown field %q", field)
 		}
 	}
@@ -92,7 +92,7 @@ func (s *StockAPI) AdjustmentFactor(ctx context.Context, params *StockAdjFactorP
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockAdjFactorAPIName,
+		APIName: StockAdjFactorAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

@@ -56,8 +56,8 @@ const (
 	StockPeriodicBarFreqMonth StockPeriodicBarFreq = "month"
 )
 
-// stockPeriodicBarFreqs are the frequencies accepted by the periodic bar APIs.
-var stockPeriodicBarFreqs = []StockPeriodicBarFreq{
+// StockPeriodicBarFreqs are the frequencies accepted by the periodic bar APIs.
+var StockPeriodicBarFreqs = []StockPeriodicBarFreq{
 	StockPeriodicBarFreqWeek,
 	StockPeriodicBarFreqMonth,
 }
@@ -92,8 +92,8 @@ const (
 	StockFinancialReportTypeParentPreAdjustedStatement StockFinancialReportType = "12"
 )
 
-// stockFinancialReportTypes are the report types accepted by the financial statement APIs.
-var stockFinancialReportTypes = []StockFinancialReportType{
+// StockFinancialReportTypes are the report types accepted by the financial statement APIs.
+var StockFinancialReportTypes = []StockFinancialReportType{
 	StockFinancialReportTypeMerged,
 	StockFinancialReportTypeSingleQuarter,
 	StockFinancialReportTypeAdjustedSingleQuarter,
@@ -125,8 +125,8 @@ const (
 	StockFinancialCompanyTypeDiversifiedFinance StockFinancialCompanyType = "7"
 )
 
-// stockFinancialCompanyTypes are the company types accepted by the financial statement APIs.
-var stockFinancialCompanyTypes = []StockFinancialCompanyType{
+// StockFinancialCompanyTypes are the company types accepted by the financial statement APIs.
+var StockFinancialCompanyTypes = []StockFinancialCompanyType{
 	StockFinancialCompanyTypeGeneral,
 	StockFinancialCompanyTypeBank,
 	StockFinancialCompanyTypeInsurance,

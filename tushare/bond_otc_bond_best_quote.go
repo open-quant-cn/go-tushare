@@ -23,7 +23,7 @@ const (
 )
 
 // Values accepted by the bc_bestotcqt API.
-var otcBondBestQuoteFields = []string{
+var OtcBondBestQuoteFields = []string{
 	OTCBondBestQuoteFieldTradeDate,
 	OTCBondBestQuoteFieldTSCode,
 	OTCBondBestQuoteFieldName,
@@ -37,9 +37,9 @@ var otcBondBestQuoteFields = []string{
 	OTCBondBestQuoteFieldBestSellPrice,
 }
 
-// otcBondBestQuoteAPIName is the name of the bc_bestotcqt API, it also keys the
+// OtcBondBestQuoteAPIName is the name of the bc_bestotcqt API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const otcBondBestQuoteAPIName = "bc_bestotcqt"
+const OtcBondBestQuoteAPIName = "bc_bestotcqt"
 
 // OTCBondBestQuoteParams holds the input parameters of the bc_bestotcqt API.
 // Every parameter is optional.
@@ -58,17 +58,17 @@ type OTCBondBestQuoteParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *OTCBondBestQuoteParams) validate() error {
-	if err := validateDate(otcBondBestQuoteAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(OtcBondBestQuoteAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(otcBondBestQuoteAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(OtcBondBestQuoteAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(otcBondBestQuoteAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(OtcBondBestQuoteAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(otcBondBestQuoteFields, field) {
+		if !slices.Contains(OtcBondBestQuoteFields, field) {
 			return fmt.Errorf("bc_bestotcqt: unknown field %q", field)
 		}
 	}
@@ -114,7 +114,7 @@ func (s *BondAPI) OTCBondBestQuote(ctx context.Context, params *OTCBondBestQuote
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: otcBondBestQuoteAPIName,
+		APIName: OtcBondBestQuoteAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

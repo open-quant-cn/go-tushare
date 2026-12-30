@@ -27,7 +27,7 @@ const (
 )
 
 // Values accepted by the sw_daily API.
-var indexDailyBarSWFields = []string{
+var IndexDailyBarSWFields = []string{
 	IndexDailyBarSWFieldTSCode,
 	IndexDailyBarSWFieldTradeDate,
 	IndexDailyBarSWFieldName,
@@ -45,9 +45,9 @@ var indexDailyBarSWFields = []string{
 	IndexDailyBarSWFieldTotalMV,
 }
 
-// indexDailyBarSWAPIName is the name of the sw_daily API, it also keys the
+// IndexDailyBarSWAPIName is the name of the sw_daily API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const indexDailyBarSWAPIName = "sw_daily"
+const IndexDailyBarSWAPIName = "sw_daily"
 
 // IndexDailyBarSWParams holds the input parameters of the sw_daily API.
 // Every parameter is optional.
@@ -66,17 +66,17 @@ type IndexDailyBarSWParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *IndexDailyBarSWParams) validate() error {
-	if err := validateDate(indexDailyBarSWAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(IndexDailyBarSWAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(indexDailyBarSWAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(IndexDailyBarSWAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(indexDailyBarSWAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(IndexDailyBarSWAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(indexDailyBarSWFields, field) {
+		if !slices.Contains(IndexDailyBarSWFields, field) {
 			return fmt.Errorf("sw_daily: unknown field %q", field)
 		}
 	}
@@ -126,7 +126,7 @@ func (s *IndexAPI) DailyBarSW(ctx context.Context, params *IndexDailyBarSWParams
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: indexDailyBarSWAPIName,
+		APIName: IndexDailyBarSWAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

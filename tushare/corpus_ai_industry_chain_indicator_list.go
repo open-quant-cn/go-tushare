@@ -21,7 +21,7 @@ const (
 
 // Values accepted by the aichain_ind API.
 var (
-	aiIndustryChainIndicatorListFields = []string{
+	AiIndustryChainIndicatorListFields = []string{
 		AIIndustryChainIndicatorListFieldTSCode,
 		AIIndustryChainIndicatorListFieldIndName,
 		AIIndustryChainIndicatorListFieldCatName,
@@ -33,9 +33,9 @@ var (
 	}
 )
 
-// aiIndustryChainIndicatorListAPIName is the name of the aichain_ind API, it also keys the
+// AiIndustryChainIndicatorListAPIName is the name of the aichain_ind API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const aiIndustryChainIndicatorListAPIName = "aichain_ind"
+const AiIndustryChainIndicatorListAPIName = "aichain_ind"
 
 // AIIndustryChainIndicatorListParams holds the input parameters of the
 // aichain_ind API. Every parameter is optional.
@@ -53,7 +53,7 @@ type AIIndustryChainIndicatorListParams struct {
 // validate checks the parameters against the values accepted by the API.
 func (p *AIIndustryChainIndicatorListParams) validate() error {
 	for _, field := range p.Fields {
-		if !slices.Contains(aiIndustryChainIndicatorListFields, field) {
+		if !slices.Contains(AiIndustryChainIndicatorListFields, field) {
 			return fmt.Errorf("aichain_ind: unknown field %q", field)
 		}
 	}
@@ -97,7 +97,7 @@ func (s *CorpusAPI) AIIndustryChainIndicatorList(ctx context.Context, params *AI
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: aiIndustryChainIndicatorListAPIName,
+		APIName: AiIndustryChainIndicatorListAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

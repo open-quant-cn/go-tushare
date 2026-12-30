@@ -107,7 +107,7 @@ func TestFundETFBenchmarkIndexAllFields(t *testing.T) {
 
 	items, err := api.ETFBenchmarkIndex(context.Background(), &FundETFBenchmarkIndexParams{
 		TSCode: "000068.SH",
-		Fields: fundETFBenchmarkIndexFields,
+		Fields: FundETFBenchmarkIndexFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

@@ -25,7 +25,7 @@ const (
 )
 
 // Values accepted by the wz_index API.
-var wenzhouPrivateLendingRateFields = []string{
+var WenzhouPrivateLendingRateFields = []string{
 	WenzhouPrivateLendingRateFieldDate,
 	WenzhouPrivateLendingRateFieldCompRate,
 	WenzhouPrivateLendingRateFieldCenterRate,
@@ -41,9 +41,9 @@ var wenzhouPrivateLendingRateFields = []string{
 	WenzhouPrivateLendingRateFieldLongRate,
 }
 
-// wenzhouPrivateLendingRateAPIName is the name of the wz_index API, it also keys the
+// WenzhouPrivateLendingRateAPIName is the name of the wz_index API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const wenzhouPrivateLendingRateAPIName = "wz_index"
+const WenzhouPrivateLendingRateAPIName = "wz_index"
 
 // WenzhouPrivateLendingRateParams holds the input parameters of the wz_index API.
 // Every parameter is optional.
@@ -60,17 +60,17 @@ type WenzhouPrivateLendingRateParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *WenzhouPrivateLendingRateParams) validate() error {
-	if err := validateDate(wenzhouPrivateLendingRateAPIName, "date", p.Date); err != nil {
+	if err := validateDate(WenzhouPrivateLendingRateAPIName, "date", p.Date); err != nil {
 		return err
 	}
-	if err := validateDate(wenzhouPrivateLendingRateAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(WenzhouPrivateLendingRateAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(wenzhouPrivateLendingRateAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(WenzhouPrivateLendingRateAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(wenzhouPrivateLendingRateFields, field) {
+		if !slices.Contains(WenzhouPrivateLendingRateFields, field) {
 			return fmt.Errorf("wz_index: unknown field %q", field)
 		}
 	}
@@ -117,7 +117,7 @@ func (s *MacroAPI) WenzhouPrivateLendingRate(ctx context.Context, params *Wenzho
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: wenzhouPrivateLendingRateAPIName,
+		APIName: WenzhouPrivateLendingRateAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

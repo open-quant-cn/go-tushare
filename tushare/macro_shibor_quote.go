@@ -30,7 +30,7 @@ const (
 )
 
 // Values accepted by the shibor_quote API.
-var shiborQuoteFields = []string{
+var ShiborQuoteFields = []string{
 	SHIBORQuoteFieldDate,
 	SHIBORQuoteFieldBank,
 	SHIBORQuoteFieldOvernightBid,
@@ -51,9 +51,9 @@ var shiborQuoteFields = []string{
 	SHIBORQuoteFieldOneYearAsk,
 }
 
-// shiborQuoteAPIName is the name of the shibor_quote API, it also keys the
+// ShiborQuoteAPIName is the name of the shibor_quote API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const shiborQuoteAPIName = "shibor_quote"
+const ShiborQuoteAPIName = "shibor_quote"
 
 // SHIBORQuoteParams holds the input parameters of the shibor_quote API.
 // Every parameter is optional.
@@ -72,17 +72,17 @@ type SHIBORQuoteParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *SHIBORQuoteParams) validate() error {
-	if err := validateDate(shiborQuoteAPIName, "date", p.Date); err != nil {
+	if err := validateDate(ShiborQuoteAPIName, "date", p.Date); err != nil {
 		return err
 	}
-	if err := validateDate(shiborQuoteAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(ShiborQuoteAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(shiborQuoteAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(ShiborQuoteAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(shiborQuoteFields, field) {
+		if !slices.Contains(ShiborQuoteFields, field) {
 			return fmt.Errorf("shibor_quote: unknown field %q", field)
 		}
 	}
@@ -134,7 +134,7 @@ func (s *MacroAPI) SHIBORQuote(ctx context.Context, params *SHIBORQuoteParams, o
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: shiborQuoteAPIName,
+		APIName: ShiborQuoteAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

@@ -17,7 +17,7 @@ const (
 )
 
 // Values accepted by the fgn_hold API.
-var stockForeignInvestorHoldingFields = []string{
+var StockForeignInvestorHoldingFields = []string{
 	StockForeignInvestorHoldingFieldTSCode,
 	StockForeignInvestorHoldingFieldTradeDate,
 	StockForeignInvestorHoldingFieldExchange,
@@ -25,12 +25,12 @@ var stockForeignInvestorHoldingFields = []string{
 	StockForeignInvestorHoldingFieldHoldRatio,
 }
 
-// stockForeignInvestorHoldingAPIName is the name of the fgn_hold API, it also keys the
+// StockForeignInvestorHoldingAPIName is the name of the fgn_hold API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockForeignInvestorHoldingAPIName = "fgn_hold"
+const StockForeignInvestorHoldingAPIName = "fgn_hold"
 
-// stockForeignInvestorHoldingExchanges are the exchanges accepted by the fgn_hold API.
-var stockForeignInvestorHoldingExchanges = []Exchange{
+// StockForeignInvestorHoldingExchanges are the exchanges accepted by the fgn_hold API.
+var StockForeignInvestorHoldingExchanges = []Exchange{
 	ExchangeSSE,
 	ExchangeSZSE,
 	ExchangeBSE,
@@ -58,20 +58,20 @@ func (p *StockForeignInvestorHoldingParams) validate() error {
 	if p.TSCode != "" && !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("fgn_hold: invalid ts_code %q", p.TSCode)
 	}
-	if err := validateDate(stockForeignInvestorHoldingAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(StockForeignInvestorHoldingAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockForeignInvestorHoldingAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(StockForeignInvestorHoldingAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockForeignInvestorHoldingAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(StockForeignInvestorHoldingAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
-	if p.Exchange != "" && !slices.Contains(stockForeignInvestorHoldingExchanges, p.Exchange) {
+	if p.Exchange != "" && !slices.Contains(StockForeignInvestorHoldingExchanges, p.Exchange) {
 		return fmt.Errorf("fgn_hold: invalid exchange %q", p.Exchange)
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockForeignInvestorHoldingFields, field) {
+		if !slices.Contains(StockForeignInvestorHoldingFields, field) {
 			return fmt.Errorf("fgn_hold: unknown field %q", field)
 		}
 	}
@@ -112,7 +112,7 @@ func (s *StockAPI) ForeignInvestorHolding(ctx context.Context, params *StockFore
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockForeignInvestorHoldingAPIName,
+		APIName: StockForeignInvestorHoldingAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

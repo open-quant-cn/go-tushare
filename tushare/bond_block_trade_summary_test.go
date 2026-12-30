@@ -127,7 +127,7 @@ func TestBondBlockTradeSummaryAllFields(t *testing.T) {
 	items, err := api.BondBlockTradeSummary(context.Background(), &BondBlockTradeSummaryParams{
 		StartDate: "20210701",
 		EndDate:   "20210930",
-		Fields:    bondBlockTradeSummaryFields,
+		Fields:    BondBlockTradeSummaryFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

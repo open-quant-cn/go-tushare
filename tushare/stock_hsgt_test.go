@@ -104,7 +104,7 @@ func TestStockHSGTAllFields(t *testing.T) {
 	items, err := api.HSGT(context.Background(), &StockHSGTParams{
 		TradeDate: "20250813",
 		Type:      StockHSGTTypeHKSZ,
-		Fields:    stockHSGTFields,
+		Fields:    StockHSGTFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

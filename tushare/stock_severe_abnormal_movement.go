@@ -18,7 +18,7 @@ const (
 )
 
 // Values accepted by the stk_high_shock API.
-var stockSevereAbnormalMovementFields = []string{
+var StockSevereAbnormalMovementFields = []string{
 	StockSevereAbnormalMovementFieldTSCode,
 	StockSevereAbnormalMovementFieldTradeDate,
 	StockSevereAbnormalMovementFieldName,
@@ -27,9 +27,9 @@ var stockSevereAbnormalMovementFields = []string{
 	StockSevereAbnormalMovementFieldPeriod,
 }
 
-// stockSevereAbnormalMovementAPIName is the name of the stk_high_shock API, it also keys the
+// StockSevereAbnormalMovementAPIName is the name of the stk_high_shock API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockSevereAbnormalMovementAPIName = "stk_high_shock"
+const StockSevereAbnormalMovementAPIName = "stk_high_shock"
 
 // StockSevereAbnormalMovementParams holds the input parameters of the stk_high_shock API.
 // Every parameter is optional.
@@ -51,17 +51,17 @@ func (p *StockSevereAbnormalMovementParams) validate() error {
 	if p.TSCode != "" && !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("stk_high_shock: invalid ts_code %q", p.TSCode)
 	}
-	if err := validateDate(stockSevereAbnormalMovementAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(StockSevereAbnormalMovementAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockSevereAbnormalMovementAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(StockSevereAbnormalMovementAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockSevereAbnormalMovementAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(StockSevereAbnormalMovementAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockSevereAbnormalMovementFields, field) {
+		if !slices.Contains(StockSevereAbnormalMovementFields, field) {
 			return fmt.Errorf("stk_high_shock: unknown field %q", field)
 		}
 	}
@@ -102,7 +102,7 @@ func (s *StockAPI) StockSevereAbnormalMovement(ctx context.Context, params *Stoc
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockSevereAbnormalMovementAPIName,
+		APIName: StockSevereAbnormalMovementAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

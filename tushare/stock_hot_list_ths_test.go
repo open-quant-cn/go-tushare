@@ -114,7 +114,7 @@ func TestStockHotListTHSAllFields(t *testing.T) {
 
 	items, err := api.HotListTHS(context.Background(), &StockHotListTHSParams{
 		TradeDate: "20240315",
-		Fields:    stockHotListTHSFields,
+		Fields:    StockHotListTHSFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

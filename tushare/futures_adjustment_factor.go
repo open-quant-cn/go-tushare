@@ -17,8 +17,8 @@ const (
 
 // Values accepted by the fut_adjfactor API.
 var (
-	futuresAdjustmentFactorExchanges = []Exchange{ExchangeCFFEX, ExchangeDCE, ExchangeCZCE, ExchangeSHFE, ExchangeINE, ExchangeGFEX}
-	futuresAdjustmentFactorFields    = []string{
+	FuturesAdjustmentFactorExchanges = []Exchange{ExchangeCFFEX, ExchangeDCE, ExchangeCZCE, ExchangeSHFE, ExchangeINE, ExchangeGFEX}
+	FuturesAdjustmentFactorFields    = []string{
 		FuturesAdjustmentFactorFieldTSCode,
 		FuturesAdjustmentFactorFieldExchange,
 		FuturesAdjustmentFactorFieldTradeDate,
@@ -26,9 +26,9 @@ var (
 	}
 )
 
-// futuresAdjustmentFactorAPIName is the name of the fut_adjfactor API, it also keys the
+// FuturesAdjustmentFactorAPIName is the name of the fut_adjfactor API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const futuresAdjustmentFactorAPIName = "fut_adjfactor"
+const FuturesAdjustmentFactorAPIName = "fut_adjfactor"
 
 // FuturesAdjustmentFactorParams holds the input parameters of the
 // fut_adjfactor API. Every parameter is optional.
@@ -49,20 +49,20 @@ type FuturesAdjustmentFactorParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *FuturesAdjustmentFactorParams) validate() error {
-	if err := validateDate(futuresAdjustmentFactorAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(FuturesAdjustmentFactorAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if p.Exchange != "" && !slices.Contains(futuresAdjustmentFactorExchanges, p.Exchange) {
+	if p.Exchange != "" && !slices.Contains(FuturesAdjustmentFactorExchanges, p.Exchange) {
 		return fmt.Errorf("fut_adjfactor: invalid exchange %q", p.Exchange)
 	}
-	if err := validateDate(futuresAdjustmentFactorAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(FuturesAdjustmentFactorAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(futuresAdjustmentFactorAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(FuturesAdjustmentFactorAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(futuresAdjustmentFactorFields, field) {
+		if !slices.Contains(FuturesAdjustmentFactorFields, field) {
 			return fmt.Errorf("fut_adjfactor: unknown field %q", field)
 		}
 	}
@@ -103,7 +103,7 @@ func (s *FuturesAPI) FuturesAdjustmentFactor(ctx context.Context, params *Future
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: futuresAdjustmentFactorAPIName,
+		APIName: FuturesAdjustmentFactorAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

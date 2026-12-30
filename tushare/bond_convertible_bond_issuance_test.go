@@ -100,7 +100,7 @@ func TestConvertibleBondIssuanceAllFields(t *testing.T) {
 
 	items, err := api.ConvertibleBondIssuance(context.Background(), &ConvertibleBondIssuanceParams{
 		AnnDate: "20200814",
-		Fields:  convertibleBondIssuanceFields,
+		Fields:  ConvertibleBondIssuanceFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

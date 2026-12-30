@@ -16,16 +16,16 @@ const (
 )
 
 // Values accepted by the dc_member API.
-var stockSectorMemberDCFields = []string{
+var StockSectorMemberDCFields = []string{
 	StockSectorMemberDCFieldTradeDate,
 	StockSectorMemberDCFieldTSCode,
 	StockSectorMemberDCFieldConCode,
 	StockSectorMemberDCFieldName,
 }
 
-// stockSectorMemberDCAPIName is the name of the dc_member API, it also keys the
+// StockSectorMemberDCAPIName is the name of the dc_member API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockSectorMemberDCAPIName = "dc_member"
+const StockSectorMemberDCAPIName = "dc_member"
 
 // StockSectorMemberDCParams holds the input parameters of the dc_member API.
 // Every parameter is optional.
@@ -49,17 +49,17 @@ func (p *StockSectorMemberDCParams) validate() error {
 	if p.ConCode != "" && !tsCodePattern.MatchString(p.ConCode) {
 		return fmt.Errorf("dc_member: invalid con_code %q", p.ConCode)
 	}
-	if err := validateDate(stockSectorMemberDCAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(StockSectorMemberDCAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockSectorMemberDCAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(StockSectorMemberDCAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockSectorMemberDCAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(StockSectorMemberDCAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockSectorMemberDCFields, field) {
+		if !slices.Contains(StockSectorMemberDCFields, field) {
 			return fmt.Errorf("dc_member: unknown field %q", field)
 		}
 	}
@@ -97,7 +97,7 @@ func (s *StockAPI) SectorMemberDC(ctx context.Context, params *StockSectorMember
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockSectorMemberDCAPIName,
+		APIName: StockSectorMemberDCAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

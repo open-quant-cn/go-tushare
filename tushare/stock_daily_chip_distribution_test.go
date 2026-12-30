@@ -107,7 +107,7 @@ func TestStockDailyChipDistributionAllFields(t *testing.T) {
 
 	items, err := api.DailyChipDistribution(context.Background(), &StockDailyChipDistributionParams{
 		TSCode: "600000.SH",
-		Fields: stockDailyChipDistributionFields,
+		Fields: StockDailyChipDistributionFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

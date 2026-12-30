@@ -16,16 +16,16 @@ const (
 )
 
 // Values accepted by the tdx_member API.
-var stockSectorMemberTDXFields = []string{
+var StockSectorMemberTDXFields = []string{
 	StockSectorMemberTDXFieldTSCode,
 	StockSectorMemberTDXFieldTradeDate,
 	StockSectorMemberTDXFieldConCode,
 	StockSectorMemberTDXFieldConName,
 }
 
-// stockSectorMemberTDXAPIName is the name of the tdx_member API, it also keys the
+// StockSectorMemberTDXAPIName is the name of the tdx_member API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockSectorMemberTDXAPIName = "tdx_member"
+const StockSectorMemberTDXAPIName = "tdx_member"
 
 // StockSectorMemberTDXParams holds the input parameters of the tdx_member API.
 // Every parameter is optional.
@@ -49,17 +49,17 @@ func (p *StockSectorMemberTDXParams) validate() error {
 	if p.ConCode != "" && !tsCodePattern.MatchString(p.ConCode) {
 		return fmt.Errorf("tdx_member: invalid con_code %q", p.ConCode)
 	}
-	if err := validateDate(stockSectorMemberTDXAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(StockSectorMemberTDXAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockSectorMemberTDXAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(StockSectorMemberTDXAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockSectorMemberTDXAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(StockSectorMemberTDXAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockSectorMemberTDXFields, field) {
+		if !slices.Contains(StockSectorMemberTDXFields, field) {
 			return fmt.Errorf("tdx_member: unknown field %q", field)
 		}
 	}
@@ -97,7 +97,7 @@ func (s *StockAPI) SectorMemberTDX(ctx context.Context, params *StockSectorMembe
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockSectorMemberTDXAPIName,
+		APIName: StockSectorMemberTDXAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

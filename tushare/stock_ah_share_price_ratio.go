@@ -24,7 +24,7 @@ const (
 )
 
 // Values accepted by the stk_ah_comparison API.
-var stockAHSharePriceRatioFields = []string{
+var StockAHSharePriceRatioFields = []string{
 	StockAHSharePriceRatioFieldHKCode,
 	StockAHSharePriceRatioFieldTSCode,
 	StockAHSharePriceRatioFieldTradeDate,
@@ -38,9 +38,9 @@ var stockAHSharePriceRatioFields = []string{
 	StockAHSharePriceRatioFieldAHPremium,
 }
 
-// stockAHSharePriceRatioAPIName is the name of the stk_ah_comparison API, it also keys the
+// StockAHSharePriceRatioAPIName is the name of the stk_ah_comparison API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockAHSharePriceRatioAPIName = "stk_ah_comparison"
+const StockAHSharePriceRatioAPIName = "stk_ah_comparison"
 
 // stockAHSharePriceRatioHKCodePattern matches one Hong Kong stock code,
 // five digits followed by the .HK suffix, or several codes separated by
@@ -72,17 +72,17 @@ func (p *StockAHSharePriceRatioParams) validate() error {
 	if p.TSCode != "" && !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("stk_ah_comparison: invalid ts_code %q", p.TSCode)
 	}
-	if err := validateDate(stockAHSharePriceRatioAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(StockAHSharePriceRatioAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockAHSharePriceRatioAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(StockAHSharePriceRatioAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockAHSharePriceRatioAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(StockAHSharePriceRatioAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockAHSharePriceRatioFields, field) {
+		if !slices.Contains(StockAHSharePriceRatioFields, field) {
 			return fmt.Errorf("stk_ah_comparison: unknown field %q", field)
 		}
 	}
@@ -128,7 +128,7 @@ func (s *StockAPI) AHSharePriceRatio(ctx context.Context, params *StockAHSharePr
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockAHSharePriceRatioAPIName,
+		APIName: StockAHSharePriceRatioAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

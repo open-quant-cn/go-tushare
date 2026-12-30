@@ -135,7 +135,7 @@ func TestOTCBondBestQuoteAllFields(t *testing.T) {
 
 	items, err := api.OTCBondBestQuote(context.Background(), &OTCBondBestQuoteParams{
 		TSCode: "200013.BC",
-		Fields: otcBondBestQuoteFields,
+		Fields: OtcBondBestQuoteFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

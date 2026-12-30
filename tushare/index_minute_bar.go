@@ -21,7 +21,7 @@ const (
 
 // Values accepted by the idx_mins API.
 var (
-	indexMinuteBarFields = []string{
+	IndexMinuteBarFields = []string{
 		IndexMinuteBarFieldTSCode,
 		IndexMinuteBarFieldTradeTime,
 		IndexMinuteBarFieldOpen,
@@ -33,9 +33,9 @@ var (
 	}
 )
 
-// indexMinuteBarAPIName is the name of the idx_mins API, it also keys the
+// IndexMinuteBarAPIName is the name of the idx_mins API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const indexMinuteBarAPIName = "idx_mins"
+const IndexMinuteBarAPIName = "idx_mins"
 
 // IndexMinuteBarParams holds the input parameters of the idx_mins API. TSCode
 // and Freq are required.
@@ -61,17 +61,17 @@ func (p *IndexMinuteBarParams) validate() error {
 	if p.Freq == "" {
 		return fmt.Errorf("idx_mins: freq is required")
 	}
-	if !slices.Contains(minuteBarFreqs, p.Freq) {
+	if !slices.Contains(MinuteBarFreqs, p.Freq) {
 		return fmt.Errorf("idx_mins: invalid freq %q", p.Freq)
 	}
-	if err := validateDateTime(indexMinuteBarAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDateTime(IndexMinuteBarAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDateTime(indexMinuteBarAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDateTime(IndexMinuteBarAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(indexMinuteBarFields, field) {
+		if !slices.Contains(IndexMinuteBarFields, field) {
 			return fmt.Errorf("idx_mins: unknown field %q", field)
 		}
 	}
@@ -113,7 +113,7 @@ func (s *IndexAPI) MinuteBar(ctx context.Context, params *IndexMinuteBarParams, 
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: indexMinuteBarAPIName,
+		APIName: IndexMinuteBarAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

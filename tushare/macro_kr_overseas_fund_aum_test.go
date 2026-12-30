@@ -114,7 +114,7 @@ func TestKROverseasFundAUMAllFields(t *testing.T) {
 
 	items, err := api.KROverseasFundAUM(context.Background(), &KROverseasFundAUMParams{
 		TradeDate: "20261104",
-		Fields:    krOverseasFundAUMFields,
+		Fields:    KrOverseasFundAUMFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

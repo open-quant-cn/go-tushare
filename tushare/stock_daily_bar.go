@@ -25,7 +25,7 @@ const (
 )
 
 // Values accepted by the daily API.
-var stockDailyBarFields = []string{
+var StockDailyBarFields = []string{
 	StockDailyBarFieldTSCode,
 	StockDailyBarFieldTradeDate,
 	StockDailyBarFieldOpen,
@@ -41,9 +41,9 @@ var stockDailyBarFields = []string{
 	StockDailyBarFieldAHAmount,
 }
 
-// stockDailyBarAPIName is the name of the daily API, it also keys the rate
+// StockDailyBarAPIName is the name of the daily API, it also keys the rate
 // limit declared by the API in apiRateLimits.
-const stockDailyBarAPIName = "daily"
+const StockDailyBarAPIName = "daily"
 
 // StockDailyBarParams holds the input parameters of the daily API.
 type StockDailyBarParams struct {
@@ -64,17 +64,17 @@ func (p *StockDailyBarParams) validate() error {
 	if p.TSCode != "" && !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("daily: invalid ts_code %q", p.TSCode)
 	}
-	if err := validateDate(stockDailyBarAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(StockDailyBarAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockDailyBarAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(StockDailyBarAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockDailyBarAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(StockDailyBarAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockDailyBarFields, field) {
+		if !slices.Contains(StockDailyBarFields, field) {
 			return fmt.Errorf("daily: unknown field %q", field)
 		}
 	}
@@ -126,7 +126,7 @@ func (s *StockAPI) DailyBar(ctx context.Context, params *StockDailyBarParams, op
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockDailyBarAPIName,
+		APIName: StockDailyBarAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

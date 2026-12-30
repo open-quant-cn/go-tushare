@@ -114,7 +114,7 @@ func TestFundUSETFBasicAllFields(t *testing.T) {
 
 	items, err := api.USETFBasic(context.Background(), &FundUSETFBasicParams{
 		TSCode: "VOX",
-		Fields: fundUSETFBasicFields,
+		Fields: FundUSETFBasicFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

@@ -21,7 +21,7 @@ const (
 
 // Values accepted by the fut_rcpt_mat API.
 var (
-	futuresWarehouseReceiptMaturityFields = []string{
+	FuturesWarehouseReceiptMaturityFields = []string{
 		FuturesWarehouseReceiptMaturityFieldTradeDate,
 		FuturesWarehouseReceiptMaturityFieldExchange,
 		FuturesWarehouseReceiptMaturityFieldFutCode,
@@ -33,9 +33,9 @@ var (
 	}
 )
 
-// futuresWarehouseReceiptMaturityAPIName is the name of the fut_rcpt_mat API, it also keys the
+// FuturesWarehouseReceiptMaturityAPIName is the name of the fut_rcpt_mat API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const futuresWarehouseReceiptMaturityAPIName = "fut_rcpt_mat"
+const FuturesWarehouseReceiptMaturityAPIName = "fut_rcpt_mat"
 
 // FuturesWarehouseReceiptMaturityParams holds the input parameters of the
 // fut_rcpt_mat API. Every parameter is optional.
@@ -54,17 +54,17 @@ type FuturesWarehouseReceiptMaturityParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *FuturesWarehouseReceiptMaturityParams) validate() error {
-	if err := validateDate(futuresWarehouseReceiptMaturityAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(FuturesWarehouseReceiptMaturityAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(futuresWarehouseReceiptMaturityAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(FuturesWarehouseReceiptMaturityAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(futuresWarehouseReceiptMaturityAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(FuturesWarehouseReceiptMaturityAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(futuresWarehouseReceiptMaturityFields, field) {
+		if !slices.Contains(FuturesWarehouseReceiptMaturityFields, field) {
 			return fmt.Errorf("fut_rcpt_mat: unknown field %q", field)
 		}
 	}
@@ -107,7 +107,7 @@ func (s *FuturesAPI) FuturesWarehouseReceiptMaturity(ctx context.Context, params
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: futuresWarehouseReceiptMaturityAPIName,
+		APIName: FuturesWarehouseReceiptMaturityAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

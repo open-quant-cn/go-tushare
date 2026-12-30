@@ -108,7 +108,7 @@ func TestStockTenderOfferAllFields(t *testing.T) {
 	})
 
 	items, err := api.TenderOffer(context.Background(), &StockTenderOfferParams{
-		Fields: stockTenderOfferFields,
+		Fields: StockTenderOfferFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

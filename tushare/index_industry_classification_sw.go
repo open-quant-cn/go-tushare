@@ -19,7 +19,7 @@ const (
 )
 
 // Values accepted by the index_classify API.
-var indexIndustryClassificationSWFields = []string{
+var IndexIndustryClassificationSWFields = []string{
 	IndexIndustryClassificationSWFieldIndexCode,
 	IndexIndustryClassificationSWFieldIndustryName,
 	IndexIndustryClassificationSWFieldParentCode,
@@ -29,9 +29,9 @@ var indexIndustryClassificationSWFields = []string{
 	IndexIndustryClassificationSWFieldSrc,
 }
 
-// indexIndustryClassificationSWAPIName is the name of the index_classify API, it also keys the
+// IndexIndustryClassificationSWAPIName is the name of the index_classify API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const indexIndustryClassificationSWAPIName = "index_classify"
+const IndexIndustryClassificationSWAPIName = "index_classify"
 
 // IndexIndustryClassificationSWLevel is the level of an industry of the Shenwan classification.
 type IndexIndustryClassificationSWLevel string
@@ -43,8 +43,8 @@ const (
 	IndexIndustryClassificationSWLevelL3 IndexIndustryClassificationSWLevel = "L3"
 )
 
-// indexIndustryClassificationSWLevels are the levels accepted by the index_classify API.
-var indexIndustryClassificationSWLevels = []IndexIndustryClassificationSWLevel{
+// IndexIndustryClassificationSWLevels are the levels accepted by the index_classify API.
+var IndexIndustryClassificationSWLevels = []IndexIndustryClassificationSWLevel{
 	IndexIndustryClassificationSWLevelL1,
 	IndexIndustryClassificationSWLevelL2,
 	IndexIndustryClassificationSWLevelL3,
@@ -59,8 +59,8 @@ const (
 	IndexIndustryClassificationSWSrcSW2021 IndexIndustryClassificationSWSrc = "SW2021"
 )
 
-// indexIndustryClassificationSWSrcs are the versions accepted by the index_classify API.
-var indexIndustryClassificationSWSrcs = []IndexIndustryClassificationSWSrc{
+// IndexIndustryClassificationSWSrcs are the versions accepted by the index_classify API.
+var IndexIndustryClassificationSWSrcs = []IndexIndustryClassificationSWSrc{
 	IndexIndustryClassificationSWSrcSW2014,
 	IndexIndustryClassificationSWSrcSW2021,
 }
@@ -82,14 +82,14 @@ type IndexIndustryClassificationSWParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *IndexIndustryClassificationSWParams) validate() error {
-	if p.Level != "" && !slices.Contains(indexIndustryClassificationSWLevels, p.Level) {
+	if p.Level != "" && !slices.Contains(IndexIndustryClassificationSWLevels, p.Level) {
 		return fmt.Errorf("index_classify: invalid level %q", p.Level)
 	}
-	if p.Src != "" && !slices.Contains(indexIndustryClassificationSWSrcs, p.Src) {
+	if p.Src != "" && !slices.Contains(IndexIndustryClassificationSWSrcs, p.Src) {
 		return fmt.Errorf("index_classify: invalid src %q", p.Src)
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(indexIndustryClassificationSWFields, field) {
+		if !slices.Contains(IndexIndustryClassificationSWFields, field) {
 			return fmt.Errorf("index_classify: unknown field %q", field)
 		}
 	}
@@ -131,7 +131,7 @@ func (s *IndexAPI) IndustryClassificationSW(ctx context.Context, params *IndexIn
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: indexIndustryClassificationSWAPIName,
+		APIName: IndexIndustryClassificationSWAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

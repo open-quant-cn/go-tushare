@@ -23,7 +23,7 @@ const (
 )
 
 // Values accepted by the cb_call API.
-var convertibleBondRedemptionFields = []string{
+var ConvertibleBondRedemptionFields = []string{
 	ConvertibleBondRedemptionFieldTSCode,
 	ConvertibleBondRedemptionFieldCallType,
 	ConvertibleBondRedemptionFieldIsCall,
@@ -37,9 +37,9 @@ var convertibleBondRedemptionFields = []string{
 	ConvertibleBondRedemptionFieldCallRegDate,
 }
 
-// convertibleBondRedemptionAPIName is the name of the cb_call API, it also keys the
+// ConvertibleBondRedemptionAPIName is the name of the cb_call API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const convertibleBondRedemptionAPIName = "cb_call"
+const ConvertibleBondRedemptionAPIName = "cb_call"
 
 // ConvertibleBondRedemptionParams holds the input parameters of the cb_call API.
 // Every parameter is optional.
@@ -61,17 +61,17 @@ func (p *ConvertibleBondRedemptionParams) validate() error {
 	if p.TSCode != "" && !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("cb_call: invalid ts_code %q", p.TSCode)
 	}
-	if err := validateDate(convertibleBondRedemptionAPIName, "ann_date", p.AnnDate); err != nil {
+	if err := validateDate(ConvertibleBondRedemptionAPIName, "ann_date", p.AnnDate); err != nil {
 		return err
 	}
-	if err := validateDate(convertibleBondRedemptionAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(ConvertibleBondRedemptionAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(convertibleBondRedemptionAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(ConvertibleBondRedemptionAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(convertibleBondRedemptionFields, field) {
+		if !slices.Contains(ConvertibleBondRedemptionFields, field) {
 			return fmt.Errorf("cb_call: unknown field %q", field)
 		}
 	}
@@ -117,7 +117,7 @@ func (s *BondAPI) ConvertibleBondRedemption(ctx context.Context, params *Convert
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: convertibleBondRedemptionAPIName,
+		APIName: ConvertibleBondRedemptionAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

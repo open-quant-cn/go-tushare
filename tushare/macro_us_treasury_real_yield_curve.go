@@ -18,7 +18,7 @@ const (
 )
 
 // Values accepted by the us_trycr API.
-var usTreasuryRealYieldCurveFields = []string{
+var UsTreasuryRealYieldCurveFields = []string{
 	USTreasuryRealYieldCurveFieldDate,
 	USTreasuryRealYieldCurveFieldY5,
 	USTreasuryRealYieldCurveFieldY7,
@@ -27,9 +27,9 @@ var usTreasuryRealYieldCurveFields = []string{
 	USTreasuryRealYieldCurveFieldY30,
 }
 
-// usTreasuryRealYieldCurveAPIName is the name of the us_trycr API, it also keys the
+// UsTreasuryRealYieldCurveAPIName is the name of the us_trycr API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const usTreasuryRealYieldCurveAPIName = "us_trycr"
+const UsTreasuryRealYieldCurveAPIName = "us_trycr"
 
 // USTreasuryRealYieldCurveParams holds the input parameters of the us_trycr API.
 // Every parameter is optional.
@@ -46,17 +46,17 @@ type USTreasuryRealYieldCurveParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *USTreasuryRealYieldCurveParams) validate() error {
-	if err := validateDate(usTreasuryRealYieldCurveAPIName, "date", p.Date); err != nil {
+	if err := validateDate(UsTreasuryRealYieldCurveAPIName, "date", p.Date); err != nil {
 		return err
 	}
-	if err := validateDate(usTreasuryRealYieldCurveAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(UsTreasuryRealYieldCurveAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(usTreasuryRealYieldCurveAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(UsTreasuryRealYieldCurveAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(usTreasuryRealYieldCurveFields, field) {
+		if !slices.Contains(UsTreasuryRealYieldCurveFields, field) {
 			return fmt.Errorf("us_trycr: unknown field %q", field)
 		}
 	}
@@ -96,7 +96,7 @@ func (s *MacroAPI) USTreasuryRealYieldCurve(ctx context.Context, params *USTreas
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: usTreasuryRealYieldCurveAPIName,
+		APIName: UsTreasuryRealYieldCurveAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

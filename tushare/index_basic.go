@@ -25,7 +25,7 @@ const (
 )
 
 // Values accepted by the index_basic API.
-var indexBasicFields = []string{
+var IndexBasicFields = []string{
 	IndexBasicFieldTSCode,
 	IndexBasicFieldName,
 	IndexBasicFieldFullname,
@@ -41,9 +41,9 @@ var indexBasicFields = []string{
 	IndexBasicFieldExpDate,
 }
 
-// indexBasicAPIName is the name of the index_basic API, it also keys the
+// IndexBasicAPIName is the name of the index_basic API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const indexBasicAPIName = "index_basic"
+const IndexBasicAPIName = "index_basic"
 
 // IndexBasicMarket is the market or the provider of an index.
 type IndexBasicMarket string
@@ -56,8 +56,8 @@ const (
 	IndexBasicMarketSW   IndexBasicMarket = "SW"
 )
 
-// indexBasicMarkets are the markets accepted by the index_basic API.
-var indexBasicMarkets = []IndexBasicMarket{
+// IndexBasicMarkets are the markets accepted by the index_basic API.
+var IndexBasicMarkets = []IndexBasicMarket{
 	IndexBasicMarketCSI,
 	IndexBasicMarketSSE,
 	IndexBasicMarketSZSE,
@@ -85,11 +85,11 @@ type IndexBasicParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *IndexBasicParams) validate() error {
-	if p.Market != "" && !slices.Contains(indexBasicMarkets, p.Market) {
+	if p.Market != "" && !slices.Contains(IndexBasicMarkets, p.Market) {
 		return fmt.Errorf("index_basic: invalid market %q", p.Market)
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(indexBasicFields, field) {
+		if !slices.Contains(IndexBasicFields, field) {
 			return fmt.Errorf("index_basic: unknown field %q", field)
 		}
 	}
@@ -136,7 +136,7 @@ func (s *IndexAPI) Basic(ctx context.Context, params *IndexBasicParams, opts ...
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: indexBasicAPIName,
+		APIName: IndexBasicAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

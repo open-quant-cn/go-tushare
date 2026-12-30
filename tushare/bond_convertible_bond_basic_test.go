@@ -121,7 +121,7 @@ func TestConvertibleBondBasicAllFields(t *testing.T) {
 
 	items, err := api.ConvertibleBondBasic(context.Background(), &ConvertibleBondBasicParams{
 		TSCode: "125002.SZ",
-		Fields: convertibleBondBasicFields,
+		Fields: ConvertibleBondBasicFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

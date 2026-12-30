@@ -21,7 +21,7 @@ const (
 
 // Values accepted by the stk_mins API.
 var (
-	stockMinuteBarFields = []string{
+	StockMinuteBarFields = []string{
 		StockMinuteBarFieldTSCode,
 		StockMinuteBarFieldTradeTime,
 		StockMinuteBarFieldOpen,
@@ -33,9 +33,9 @@ var (
 	}
 )
 
-// stockMinuteBarAPIName is the name of the stk_mins API, it also keys the
+// StockMinuteBarAPIName is the name of the stk_mins API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockMinuteBarAPIName = "stk_mins"
+const StockMinuteBarAPIName = "stk_mins"
 
 // StockMinuteBarParams holds the input parameters of the stk_mins API. TSCode
 // and Freq are required.
@@ -61,17 +61,17 @@ func (p *StockMinuteBarParams) validate() error {
 	if p.Freq == "" {
 		return fmt.Errorf("stk_mins: freq is required")
 	}
-	if !slices.Contains(minuteBarFreqs, p.Freq) {
+	if !slices.Contains(MinuteBarFreqs, p.Freq) {
 		return fmt.Errorf("stk_mins: invalid freq %q", p.Freq)
 	}
-	if err := validateDateTime(stockMinuteBarAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDateTime(StockMinuteBarAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDateTime(stockMinuteBarAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDateTime(StockMinuteBarAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockMinuteBarFields, field) {
+		if !slices.Contains(StockMinuteBarFields, field) {
 			return fmt.Errorf("stk_mins: unknown field %q", field)
 		}
 	}
@@ -113,7 +113,7 @@ func (s *StockAPI) MinuteBar(ctx context.Context, params *StockMinuteBarParams, 
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockMinuteBarAPIName,
+		APIName: StockMinuteBarAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

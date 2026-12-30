@@ -16,16 +16,16 @@ const (
 )
 
 // Values accepted by the sf_month API.
-var cnMonthlySocialFinancingFields = []string{
+var CnMonthlySocialFinancingFields = []string{
 	CNMonthlySocialFinancingFieldMonth,
 	CNMonthlySocialFinancingFieldIncMonth,
 	CNMonthlySocialFinancingFieldIncCumval,
 	CNMonthlySocialFinancingFieldStkEndval,
 }
 
-// cnMonthlySocialFinancingAPIName is the name of the sf_month API, it also keys the
+// CnMonthlySocialFinancingAPIName is the name of the sf_month API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const cnMonthlySocialFinancingAPIName = "sf_month"
+const CnMonthlySocialFinancingAPIName = "sf_month"
 
 // CNMonthlySocialFinancingParams holds the input parameters of the sf_month API.
 // Every parameter is optional.
@@ -43,7 +43,7 @@ type CNMonthlySocialFinancingParams struct {
 // validate checks the parameters against the values accepted by the API.
 func (p *CNMonthlySocialFinancingParams) validate() error {
 	for _, field := range p.Fields {
-		if !slices.Contains(cnMonthlySocialFinancingFields, field) {
+		if !slices.Contains(CnMonthlySocialFinancingFields, field) {
 			return fmt.Errorf("sf_month: unknown field %q", field)
 		}
 	}
@@ -81,7 +81,7 @@ func (s *MacroAPI) CNMonthlySocialFinancing(ctx context.Context, params *CNMonth
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: cnMonthlySocialFinancingAPIName,
+		APIName: CnMonthlySocialFinancingAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

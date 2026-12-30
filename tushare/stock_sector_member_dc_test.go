@@ -107,7 +107,7 @@ func TestStockSectorMemberDCAllFields(t *testing.T) {
 
 	items, err := api.SectorMemberDC(context.Background(), &StockSectorMemberDCParams{
 		TradeDate: "20250102",
-		Fields:    stockSectorMemberDCFields,
+		Fields:    StockSectorMemberDCFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

@@ -16,16 +16,16 @@ const (
 )
 
 // Values accepted by the us_tltr API.
-var usTreasuryLongTermRateFields = []string{
+var UsTreasuryLongTermRateFields = []string{
 	USTreasuryLongTermRateFieldDate,
 	USTreasuryLongTermRateFieldLtc,
 	USTreasuryLongTermRateFieldCmt,
 	USTreasuryLongTermRateFieldEFactor,
 }
 
-// usTreasuryLongTermRateAPIName is the name of the us_tltr API, it also keys the
+// UsTreasuryLongTermRateAPIName is the name of the us_tltr API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const usTreasuryLongTermRateAPIName = "us_tltr"
+const UsTreasuryLongTermRateAPIName = "us_tltr"
 
 // USTreasuryLongTermRateParams holds the input parameters of the us_tltr API.
 // Every parameter is optional.
@@ -42,17 +42,17 @@ type USTreasuryLongTermRateParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *USTreasuryLongTermRateParams) validate() error {
-	if err := validateDate(usTreasuryLongTermRateAPIName, "date", p.Date); err != nil {
+	if err := validateDate(UsTreasuryLongTermRateAPIName, "date", p.Date); err != nil {
 		return err
 	}
-	if err := validateDate(usTreasuryLongTermRateAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(UsTreasuryLongTermRateAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(usTreasuryLongTermRateAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(UsTreasuryLongTermRateAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(usTreasuryLongTermRateFields, field) {
+		if !slices.Contains(UsTreasuryLongTermRateFields, field) {
 			return fmt.Errorf("us_tltr: unknown field %q", field)
 		}
 	}
@@ -89,7 +89,7 @@ func (s *MacroAPI) USTreasuryLongTermRate(ctx context.Context, params *USTreasur
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: usTreasuryLongTermRateAPIName,
+		APIName: UsTreasuryLongTermRateAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

@@ -26,7 +26,7 @@ const (
 )
 
 // Values accepted by the daily_info API.
-var indexMarketDailyTradingSummaryFields = []string{
+var IndexMarketDailyTradingSummaryFields = []string{
 	IndexMarketDailyTradingSummaryFieldTradeDate,
 	IndexMarketDailyTradingSummaryFieldTSCode,
 	IndexMarketDailyTradingSummaryFieldTSName,
@@ -43,9 +43,9 @@ var indexMarketDailyTradingSummaryFields = []string{
 	IndexMarketDailyTradingSummaryFieldExchange,
 }
 
-// indexMarketDailyTradingSummaryAPIName is the name of the daily_info API, it also keys the
+// IndexMarketDailyTradingSummaryAPIName is the name of the daily_info API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const indexMarketDailyTradingSummaryAPIName = "daily_info"
+const IndexMarketDailyTradingSummaryAPIName = "daily_info"
 
 // IndexMarketDailyTradingSummaryParams holds the input parameters of the daily_info API.
 // Every parameter is optional.
@@ -66,17 +66,17 @@ type IndexMarketDailyTradingSummaryParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *IndexMarketDailyTradingSummaryParams) validate() error {
-	if err := validateDate(indexMarketDailyTradingSummaryAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(IndexMarketDailyTradingSummaryAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(indexMarketDailyTradingSummaryAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(IndexMarketDailyTradingSummaryAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(indexMarketDailyTradingSummaryAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(IndexMarketDailyTradingSummaryAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(indexMarketDailyTradingSummaryFields, field) {
+		if !slices.Contains(IndexMarketDailyTradingSummaryFields, field) {
 			return fmt.Errorf("daily_info: unknown field %q", field)
 		}
 	}
@@ -125,7 +125,7 @@ func (s *IndexAPI) MarketDailyTradingSummary(ctx context.Context, params *IndexM
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: indexMarketDailyTradingSummaryAPIName,
+		APIName: IndexMarketDailyTradingSummaryAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

@@ -156,7 +156,7 @@ func TestFundBasicAllFields(t *testing.T) {
 
 	items, err := api.Basic(context.Background(), &FundBasicParams{
 		TSCode: "512850.SH",
-		Fields: fundBasicFields,
+		Fields: FundBasicFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

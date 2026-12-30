@@ -108,7 +108,7 @@ func TestStockFinancialDisclosureScheduleAllFields(t *testing.T) {
 	})
 
 	items, err := api.FinancialDisclosureSchedule(context.Background(), &StockFinancialDisclosureScheduleParams{
-		Fields: stockFinancialDisclosureScheduleFields,
+		Fields: StockFinancialDisclosureScheduleFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

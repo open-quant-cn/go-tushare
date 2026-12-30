@@ -114,7 +114,7 @@ func TestUSLaborMarketIndicatorsAllFields(t *testing.T) {
 
 	items, err := api.USLaborMarketIndicators(context.Background(), &USLaborMarketIndicatorsParams{
 		TradeDate: "20261001",
-		Fields:    usLaborMarketIndicatorsFields,
+		Fields:    UsLaborMarketIndicatorsFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

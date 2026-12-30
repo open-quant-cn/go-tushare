@@ -17,7 +17,7 @@ const (
 )
 
 // Values accepted by the ci_index_weight_d API.
-var indexDailyWeightCIFields = []string{
+var IndexDailyWeightCIFields = []string{
 	IndexDailyWeightCIFieldTSCode,
 	IndexDailyWeightCIFieldConCode,
 	IndexDailyWeightCIFieldTradeDate,
@@ -25,9 +25,9 @@ var indexDailyWeightCIFields = []string{
 	IndexDailyWeightCIFieldWeight,
 }
 
-// indexDailyWeightCIAPIName is the name of the ci_index_weight_d API, it also keys the
+// IndexDailyWeightCIAPIName is the name of the ci_index_weight_d API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const indexDailyWeightCIAPIName = "ci_index_weight_d"
+const IndexDailyWeightCIAPIName = "ci_index_weight_d"
 
 // IndexDailyWeightCIIndexType is the level of the industry index of CITIC.
 type IndexDailyWeightCIIndexType string
@@ -39,8 +39,8 @@ const (
 	IndexDailyWeightCIIndexTypeL3 IndexDailyWeightCIIndexType = "l3"
 )
 
-// indexDailyWeightCIIndexTypes are the levels accepted by the ci_index_weight_d API.
-var indexDailyWeightCIIndexTypes = []IndexDailyWeightCIIndexType{
+// IndexDailyWeightCIIndexTypes are the levels accepted by the ci_index_weight_d API.
+var IndexDailyWeightCIIndexTypes = []IndexDailyWeightCIIndexType{
 	IndexDailyWeightCIIndexTypeL1,
 	IndexDailyWeightCIIndexTypeL2,
 	IndexDailyWeightCIIndexTypeL3,
@@ -73,20 +73,20 @@ func (p *IndexDailyWeightCIParams) validate() error {
 	if p.ConCode != "" && !tsCodePattern.MatchString(p.ConCode) {
 		return fmt.Errorf("ci_index_weight_d: invalid con_code %q", p.ConCode)
 	}
-	if p.IndexType != "" && !slices.Contains(indexDailyWeightCIIndexTypes, p.IndexType) {
+	if p.IndexType != "" && !slices.Contains(IndexDailyWeightCIIndexTypes, p.IndexType) {
 		return fmt.Errorf("ci_index_weight_d: invalid index_type %q", p.IndexType)
 	}
-	if err := validateDate(indexDailyWeightCIAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(IndexDailyWeightCIAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(indexDailyWeightCIAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(IndexDailyWeightCIAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(indexDailyWeightCIAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(IndexDailyWeightCIAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(indexDailyWeightCIFields, field) {
+		if !slices.Contains(IndexDailyWeightCIFields, field) {
 			return fmt.Errorf("ci_index_weight_d: unknown field %q", field)
 		}
 	}
@@ -126,7 +126,7 @@ func (s *IndexAPI) DailyWeightCI(ctx context.Context, params *IndexDailyWeightCI
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: indexDailyWeightCIAPIName,
+		APIName: IndexDailyWeightCIAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

@@ -114,7 +114,7 @@ func TestStockShareUnlockAllFields(t *testing.T) {
 
 	items, err := api.ShareUnlock(context.Background(), &StockShareUnlockParams{
 		TSCode: "600000.SH",
-		Fields: stockShareUnlockFields,
+		Fields: StockShareUnlockFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

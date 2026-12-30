@@ -114,7 +114,7 @@ func TestIndexProviderAnnouncementAllFields(t *testing.T) {
 
 	items, err := api.ProviderAnnouncement(context.Background(), &IndexProviderAnnouncementParams{
 		AnnDate: "20260416",
-		Fields:  indexProviderAnnouncementFields,
+		Fields:  IndexProviderAnnouncementFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

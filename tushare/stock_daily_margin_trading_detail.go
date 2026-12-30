@@ -23,7 +23,7 @@ const (
 )
 
 // Values accepted by the margin_detail API.
-var stockDailyMarginTradingDetailFields = []string{
+var StockDailyMarginTradingDetailFields = []string{
 	StockDailyMarginTradingDetailFieldTradeDate,
 	StockDailyMarginTradingDetailFieldTSCode,
 	StockDailyMarginTradingDetailFieldName,
@@ -37,9 +37,9 @@ var stockDailyMarginTradingDetailFields = []string{
 	StockDailyMarginTradingDetailFieldRzrqye,
 }
 
-// stockDailyMarginTradingDetailAPIName is the name of the margin_detail API, it also keys the
+// StockDailyMarginTradingDetailAPIName is the name of the margin_detail API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockDailyMarginTradingDetailAPIName = "margin_detail"
+const StockDailyMarginTradingDetailAPIName = "margin_detail"
 
 // StockDailyMarginTradingDetailParams holds the input parameters of the margin_detail API.
 // Every parameter is optional.
@@ -58,20 +58,20 @@ type StockDailyMarginTradingDetailParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *StockDailyMarginTradingDetailParams) validate() error {
-	if err := validateDate(stockDailyMarginTradingDetailAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(StockDailyMarginTradingDetailAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
 	if p.TSCode != "" && !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("margin_detail: invalid ts_code %q", p.TSCode)
 	}
-	if err := validateDate(stockDailyMarginTradingDetailAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(StockDailyMarginTradingDetailAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockDailyMarginTradingDetailAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(StockDailyMarginTradingDetailAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockDailyMarginTradingDetailFields, field) {
+		if !slices.Contains(StockDailyMarginTradingDetailFields, field) {
 			return fmt.Errorf("margin_detail: unknown field %q", field)
 		}
 	}
@@ -117,7 +117,7 @@ func (s *StockAPI) DailyMarginTradingDetail(ctx context.Context, params *StockDa
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockDailyMarginTradingDetailAPIName,
+		APIName: StockDailyMarginTradingDetailAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

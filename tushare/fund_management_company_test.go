@@ -113,7 +113,7 @@ func TestFundManagementCompanyAllFields(t *testing.T) {
 	})
 
 	items, err := api.ManagementCompany(context.Background(), &FundManagementCompanyParams{
-		Fields: fundManagementCompanyFields,
+		Fields: FundManagementCompanyFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

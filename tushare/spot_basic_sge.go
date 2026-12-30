@@ -27,7 +27,7 @@ const (
 
 // Values accepted by the sge_basic API.
 var (
-	spotBasicSGEFields = []string{
+	SpotBasicSGEFields = []string{
 		SpotBasicSGEFieldTSCode,
 		SpotBasicSGEFieldTSName,
 		SpotBasicSGEFieldTradeType,
@@ -45,9 +45,9 @@ var (
 	}
 )
 
-// spotBasicSGEAPIName is the name of the sge_basic API, it also keys the
+// SpotBasicSGEAPIName is the name of the sge_basic API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const spotBasicSGEAPIName = "sge_basic"
+const SpotBasicSGEAPIName = "sge_basic"
 
 // SpotBasicSGEParams holds the input parameters of the sge_basic API. Every
 // parameter is optional.
@@ -62,7 +62,7 @@ type SpotBasicSGEParams struct {
 // validate checks the parameters against the values accepted by the API.
 func (p *SpotBasicSGEParams) validate() error {
 	for _, field := range p.Fields {
-		if !slices.Contains(spotBasicSGEFields, field) {
+		if !slices.Contains(SpotBasicSGEFields, field) {
 			return fmt.Errorf("sge_basic: unknown field %q", field)
 		}
 	}
@@ -110,7 +110,7 @@ func (s *SpotAPI) SpotBasicSGE(ctx context.Context, params *SpotBasicSGEParams, 
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: spotBasicSGEAPIName,
+		APIName: SpotBasicSGEAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

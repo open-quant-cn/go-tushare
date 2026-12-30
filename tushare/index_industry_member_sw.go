@@ -23,7 +23,7 @@ const (
 )
 
 // Values accepted by the index_member_all API.
-var indexIndustryMemberSWFields = []string{
+var IndexIndustryMemberSWFields = []string{
 	IndexIndustryMemberSWFieldL1Code,
 	IndexIndustryMemberSWFieldL1Name,
 	IndexIndustryMemberSWFieldL2Code,
@@ -37,9 +37,9 @@ var indexIndustryMemberSWFields = []string{
 	IndexIndustryMemberSWFieldIsNew,
 }
 
-// indexIndustryMemberSWAPIName is the name of the index_member_all API, it also keys the
+// IndexIndustryMemberSWAPIName is the name of the index_member_all API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const indexIndustryMemberSWAPIName = "index_member_all"
+const IndexIndustryMemberSWAPIName = "index_member_all"
 
 // IndexIndustryMemberSWIsNew reports whether a stock is still a member of an industry.
 type IndexIndustryMemberSWIsNew string
@@ -50,8 +50,8 @@ const (
 	IndexIndustryMemberSWIsNewNo  IndexIndustryMemberSWIsNew = "N"
 )
 
-// indexIndustryMemberSWIsNews are the values accepted by the index_member_all API.
-var indexIndustryMemberSWIsNews = []IndexIndustryMemberSWIsNew{
+// IndexIndustryMemberSWIsNews are the values accepted by the index_member_all API.
+var IndexIndustryMemberSWIsNews = []IndexIndustryMemberSWIsNew{
 	IndexIndustryMemberSWIsNewYes,
 	IndexIndustryMemberSWIsNewNo,
 }
@@ -78,11 +78,11 @@ func (p *IndexIndustryMemberSWParams) validate() error {
 	if p.TSCode != "" && !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("index_member_all: invalid ts_code %q", p.TSCode)
 	}
-	if p.IsNew != "" && !slices.Contains(indexIndustryMemberSWIsNews, p.IsNew) {
+	if p.IsNew != "" && !slices.Contains(IndexIndustryMemberSWIsNews, p.IsNew) {
 		return fmt.Errorf("index_member_all: invalid is_new %q", p.IsNew)
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(indexIndustryMemberSWFields, field) {
+		if !slices.Contains(IndexIndustryMemberSWFields, field) {
 			return fmt.Errorf("index_member_all: unknown field %q", field)
 		}
 	}
@@ -128,7 +128,7 @@ func (s *IndexAPI) IndustryMemberSW(ctx context.Context, params *IndexIndustryMe
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: indexIndustryMemberSWAPIName,
+		APIName: IndexIndustryMemberSWAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

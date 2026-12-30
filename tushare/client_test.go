@@ -565,227 +565,227 @@ func TestResolveRateLimit(t *testing.T) {
 		},
 		{
 			name:    "rate limit of the api",
-			apiName: stockBasicAPIName,
+			apiName: StockBasicAPIName,
 			want:    RateLimitConfig{RequestsPerMinute: 50},
 		},
 		{
 			name:    "rate limit of the daily api",
-			apiName: stockDailyBarAPIName,
+			apiName: StockDailyBarAPIName,
 			want:    RateLimitConfig{RequestsPerMinute: 50},
 		},
 		{
 			name:    "one point below the higher tier of the daily api",
 			points:  4999,
-			apiName: stockDailyBarAPIName,
+			apiName: StockDailyBarAPIName,
 			want:    RateLimitConfig{RequestsPerMinute: 50},
 		},
 		{
 			name:    "higher tier of the daily api",
 			points:  5000,
-			apiName: stockDailyBarAPIName,
+			apiName: StockDailyBarAPIName,
 			want:    RateLimitConfig{RequestsPerMinute: 500},
 		},
 		{
 			name:    "rate limit of the report_rc api",
-			apiName: stockAnalystEarningsForecastAPIName,
+			apiName: StockAnalystEarningsForecastAPIName,
 			want:    RateLimitConfig{RequestsPerMinute: 10, RequestsPerDay: 10},
 		},
 		{
 			name:    "one point below the higher tier of the report_rc api",
 			points:  7999,
-			apiName: stockAnalystEarningsForecastAPIName,
+			apiName: StockAnalystEarningsForecastAPIName,
 			want:    RateLimitConfig{RequestsPerMinute: 10, RequestsPerDay: 10},
 		},
 		{
 			name:    "higher tier of the report_rc api",
 			points:  8000,
-			apiName: stockAnalystEarningsForecastAPIName,
+			apiName: StockAnalystEarningsForecastAPIName,
 			want:    RateLimitConfig{RequestsPerMinute: 10, RequestsPerDay: 100000},
 		},
 		{
 			name:    "highest tier of the report_rc api",
 			points:  10000,
-			apiName: stockAnalystEarningsForecastAPIName,
+			apiName: StockAnalystEarningsForecastAPIName,
 			want:    RateLimitConfig{RequestsPerMinute: 10},
 		},
 		{
 			name:    "points above the highest tier of the report_rc api",
 			points:  100000,
-			apiName: stockAnalystEarningsForecastAPIName,
+			apiName: StockAnalystEarningsForecastAPIName,
 			want:    RateLimitConfig{RequestsPerMinute: 10},
 		},
 		{
 			name:    "rate limit of the cyq_perf api",
-			apiName: stockDailyChipStatisticsAPIName,
+			apiName: StockDailyChipStatisticsAPIName,
 			want:    RateLimitConfig{RequestsPerMinute: 10, RequestsPerDay: 20000},
 		},
 		{
 			name:    "one point below the higher tier of the cyq_perf api",
 			points:  9999,
-			apiName: stockDailyChipStatisticsAPIName,
+			apiName: StockDailyChipStatisticsAPIName,
 			want:    RateLimitConfig{RequestsPerMinute: 10, RequestsPerDay: 20000},
 		},
 		{
 			name:    "higher tier of the cyq_perf api",
 			points:  10000,
-			apiName: stockDailyChipStatisticsAPIName,
+			apiName: StockDailyChipStatisticsAPIName,
 			want:    RateLimitConfig{RequestsPerMinute: 10, RequestsPerDay: 200000},
 		},
 		{
 			name:    "highest tier of the cyq_perf api",
 			points:  15000,
-			apiName: stockDailyChipStatisticsAPIName,
+			apiName: StockDailyChipStatisticsAPIName,
 			want:    RateLimitConfig{RequestsPerMinute: 10},
 		},
 		{
 			name:    "rate limit of the stk_holdernumber api",
-			apiName: stockShareholderCountAPIName,
+			apiName: StockShareholderCountAPIName,
 			want:    RateLimitConfig{RequestsPerMinute: 200},
 		},
 		{
 			name:    "rate limit of the cyq_chips api",
-			apiName: stockDailyChipDistributionAPIName,
+			apiName: StockDailyChipDistributionAPIName,
 			want:    RateLimitConfig{RequestsPerMinute: 200, RequestsPerDay: 20000},
 		},
 		{
 			name:    "higher tier of the cyq_chips api",
 			points:  10000,
-			apiName: stockDailyChipDistributionAPIName,
+			apiName: StockDailyChipDistributionAPIName,
 			want:    RateLimitConfig{RequestsPerMinute: 200, RequestsPerDay: 200000},
 		},
 		{
 			name:    "highest tier of the cyq_chips api",
 			points:  15000,
-			apiName: stockDailyChipDistributionAPIName,
+			apiName: StockDailyChipDistributionAPIName,
 			want:    RateLimitConfig{RequestsPerMinute: 200},
 		},
 		{
 			name:    "rate limit of the slb_len api",
-			apiName: stockDailyMarginRefinancingSummaryAPIName,
+			apiName: StockDailyMarginRefinancingSummaryAPIName,
 			want:    RateLimitConfig{RequestsPerMinute: 200},
 		},
 		{
 			name:    "rate limit of the limit_list_d api",
-			apiName: stockDailyPriceLimitListAPIName,
+			apiName: StockDailyPriceLimitListAPIName,
 			want:    RateLimitConfig{RequestsPerMinute: 200, RequestsPerDay: 10000},
 		},
 		{
 			name:    "one point below the higher tier of the limit_list_d api",
 			points:  7999,
-			apiName: stockDailyPriceLimitListAPIName,
+			apiName: StockDailyPriceLimitListAPIName,
 			want:    RateLimitConfig{RequestsPerMinute: 200, RequestsPerDay: 10000},
 		},
 		{
 			name:    "higher tier of the limit_list_d api",
 			points:  8000,
-			apiName: stockDailyPriceLimitListAPIName,
+			apiName: StockDailyPriceLimitListAPIName,
 			want:    RateLimitConfig{RequestsPerMinute: 500},
 		},
 		{
 			name:    "rate limit of the kpl_list api",
-			apiName: stockDailyPriceLimitListKPLAPIName,
+			apiName: StockDailyPriceLimitListKPLAPIName,
 			want:    RateLimitConfig{RequestsPerMinute: 200, RequestsPerDay: 10000},
 		},
 		{
 			name:    "higher tier of the kpl_list api",
 			points:  8000,
-			apiName: stockDailyPriceLimitListKPLAPIName,
+			apiName: StockDailyPriceLimitListKPLAPIName,
 			want:    RateLimitConfig{RequestsPerMinute: 500},
 		},
 		{
 			name:    "rate limit of the limit_list_ths api",
-			apiName: stockDailyPriceLimitListTHSAPIName,
+			apiName: StockDailyPriceLimitListTHSAPIName,
 			want:    RateLimitConfig{RequestsPerMinute: 500},
 		},
 		{
 			name:    "rate limit of the limit_step api",
-			apiName: stockDailyPriceLimitUpLadderAPIName,
+			apiName: StockDailyPriceLimitUpLadderAPIName,
 			want:    RateLimitConfig{RequestsPerMinute: 500},
 		},
 		{
 			name:    "rate limit of the limit_cpt_list api",
-			apiName: stockDailyPriceLimitUpSectorListAPIName,
+			apiName: StockDailyPriceLimitUpSectorListAPIName,
 			want:    RateLimitConfig{RequestsPerMinute: 500},
 		},
 		{
 			name:    "rate limit of the ths_member api",
-			apiName: stockSectorMemberTHSAPIName,
+			apiName: StockSectorMemberTHSAPIName,
 			want:    RateLimitConfig{RequestsPerMinute: 200},
 		},
 		{
 			name:    "rate limit of the etf_basic api",
-			apiName: fundETFBasicAPIName,
+			apiName: FundETFBasicAPIName,
 			want:    RateLimitConfig{RequestsPerMinute: 10},
 		},
 		{
 			name:    "higher tier of the etf_basic api",
 			points:  8000,
-			apiName: fundETFBasicAPIName,
+			apiName: FundETFBasicAPIName,
 			want:    RateLimitConfig{RequestsPerMinute: 500},
 		},
 		{
 			name:    "rate limit of the fund_portfolio api",
-			apiName: fundHoldingAPIName,
+			apiName: FundHoldingAPIName,
 			want:    RateLimitConfig{RequestsPerMinute: 200},
 		},
 		{
 			name:    "higher tier of the fund_portfolio api",
 			points:  8000,
-			apiName: fundHoldingAPIName,
+			apiName: FundHoldingAPIName,
 			want:    RateLimitConfig{RequestsPerMinute: 500},
 		},
 		{
 			name:    "rate limit of the cb_factor_pro api",
-			apiName: convertibleBondDailyTechnicalFactorsAPIName,
+			apiName: ConvertibleBondDailyTechnicalFactorsAPIName,
 			want:    RateLimitConfig{RequestsPerMinute: 500},
 		},
 		{
 			name:    "rate limit of the fund_factor_pro api",
-			apiName: fundProDailyTechFactorsAPIName,
+			apiName: FundProDailyTechFactorsAPIName,
 			want:    RateLimitConfig{RequestsPerMinute: 30},
 		},
 		{
 			name:    "higher tier of the fund_factor_pro api",
 			points:  8000,
-			apiName: fundProDailyTechFactorsAPIName,
+			apiName: FundProDailyTechFactorsAPIName,
 			want:    RateLimitConfig{RequestsPerMinute: 500},
 		},
 		{
 			name:    "rate limit of the idx_factor_pro api",
-			apiName: indexDailyTechnicalFactorsAPIName,
+			apiName: IndexDailyTechnicalFactorsAPIName,
 			want:    RateLimitConfig{RequestsPerMinute: 30},
 		},
 		{
 			name:    "higher tier of the idx_factor_pro api",
 			points:  8000,
-			apiName: indexDailyTechnicalFactorsAPIName,
+			apiName: IndexDailyTechnicalFactorsAPIName,
 			want:    RateLimitConfig{RequestsPerMinute: 500},
 		},
 		{
 			name:    "rate limit of the idx_anns api",
-			apiName: indexProviderAnnouncementAPIName,
+			apiName: IndexProviderAnnouncementAPIName,
 			want:    RateLimitConfig{RequestsPerMinute: 50, RequestsPerDay: 1000},
 		},
 		{
 			name:    "fixed rate limit of the idx_anns api",
 			points:  100000,
-			apiName: indexProviderAnnouncementAPIName,
+			apiName: IndexProviderAnnouncementAPIName,
 			want:    RateLimitConfig{RequestsPerMinute: 50, RequestsPerDay: 1000},
 		},
 		{
 			name:    "rate limit of the shibor_lpr api",
-			apiName: cnlprAPIName,
+			apiName: CnlprAPIName,
 			want:    RateLimitConfig{RequestsPerMinute: 50},
 		},
 		{
 			name:    "higher tier of the shibor_lpr api",
 			points:  5000,
-			apiName: cnlprAPIName,
+			apiName: CnlprAPIName,
 			want:    RateLimitConfig{RequestsPerMinute: 500},
 		},
 		{
 			name:    "options of the request",
-			apiName: stockBasicAPIName,
+			apiName: StockBasicAPIName,
 			options: RequestOption{RateLimit: &RateLimitConfig{RequestsPerMinute: 5}},
 			want:    RateLimitConfig{RequestsPerMinute: 5},
 		},
@@ -797,25 +797,25 @@ func TestResolveRateLimit(t *testing.T) {
 		},
 		{
 			name:    "options of the request disable the rate limit",
-			apiName: stockBasicAPIName,
+			apiName: StockBasicAPIName,
 			options: RequestOption{RateLimit: &RateLimitConfig{}},
 			want:    RateLimitConfig{},
 		},
 		{
 			name:    "options of the request disable the daily limit",
-			apiName: stockAnalystEarningsForecastAPIName,
+			apiName: StockAnalystEarningsForecastAPIName,
 			options: RequestOption{RateLimit: &RateLimitConfig{}},
 			want:    RateLimitConfig{},
 		},
 		{
 			name:    "options of the request keep the resolved minute limit",
-			apiName: stockAnalystEarningsForecastAPIName,
+			apiName: StockAnalystEarningsForecastAPIName,
 			options: RequestOption{RateLimit: &RateLimitConfig{RequestsPerDay: 100000}},
 			want:    RateLimitConfig{RequestsPerMinute: 10, RequestsPerDay: 100000},
 		},
 		{
 			name:    "options of the request keep the resolved daily limit",
-			apiName: stockDailyPriceLimitListAPIName,
+			apiName: StockDailyPriceLimitListAPIName,
 			options: RequestOption{RateLimit: &RateLimitConfig{RequestsPerMinute: 5}},
 			want:    RateLimitConfig{RequestsPerMinute: 5, RequestsPerDay: 10000},
 		},
@@ -869,13 +869,13 @@ func TestResolveRateLimitDailyDefaults(t *testing.T) {
 	t.Cleanup(func() { _ = client.Transport.Close() })
 
 	want := map[string]uint{
-		stockAnalystEarningsForecastAPIName: 10,
-		stockDailyChipStatisticsAPIName:     20000,
-		stockDailyChipDistributionAPIName:   20000,
-		stockDailyPriceLimitListAPIName:     10000,
-		stockDailyPriceLimitListKPLAPIName:  10000,
-		indexProviderAnnouncementAPIName:    1000,
-		stockMinuteBarAPIName:               300000,
+		StockAnalystEarningsForecastAPIName: 10,
+		StockDailyChipStatisticsAPIName:     20000,
+		StockDailyChipDistributionAPIName:   20000,
+		StockDailyPriceLimitListAPIName:     10000,
+		StockDailyPriceLimitListKPLAPIName:  10000,
+		IndexProviderAnnouncementAPIName:    1000,
+		StockMinuteBarAPIName:               300000,
 	}
 
 	got := make(map[string]uint)
@@ -941,7 +941,7 @@ func dailyCounters(limiter *apiRateLimiter) int {
 
 func TestAPIRateLimiterDailyQuota(t *testing.T) {
 	limiter := newAPIRateLimiter()
-	ctx := withRateLimit(context.Background(), stockAnalystEarningsForecastAPIName, RateLimitConfig{RequestsPerDay: 2})
+	ctx := withRateLimit(context.Background(), StockAnalystEarningsForecastAPIName, RateLimitConfig{RequestsPerDay: 2})
 
 	for i := 1; i <= 2; i++ {
 		if err := limiter.Allow(ctx); err != nil {
@@ -957,14 +957,14 @@ func TestAPIRateLimiterDailyQuota(t *testing.T) {
 		t.Fatalf("expected the error to wrap resty.ErrRateLimitExceeded, got %v", err)
 	}
 
-	if got := dailyUsed(limiter, stockAnalystEarningsForecastAPIName); got != 2 {
+	if got := dailyUsed(limiter, StockAnalystEarningsForecastAPIName); got != 2 {
 		t.Fatalf("expected 2 counted requests, got %d", got)
 	}
 }
 
 func TestAPIRateLimiterDailyExhaustedSkipsMinuteWait(t *testing.T) {
 	limiter := newAPIRateLimiter()
-	ctx := withRateLimit(context.Background(), stockAnalystEarningsForecastAPIName, RateLimitConfig{RequestsPerMinute: 1, RequestsPerDay: 1})
+	ctx := withRateLimit(context.Background(), StockAnalystEarningsForecastAPIName, RateLimitConfig{RequestsPerMinute: 1, RequestsPerDay: 1})
 
 	if err := limiter.Allow(ctx); err != nil {
 		t.Fatalf("unexpected error on the first request: %v", err)
@@ -987,7 +987,7 @@ func TestAPIRateLimiterDailyExhaustedSkipsMinuteWait(t *testing.T) {
 func TestAPIRateLimiterDailyExhaustionWakesQueuedRequests(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
 		limiter := newAPIRateLimiter()
-		ctx := withRateLimit(context.Background(), stockAnalystEarningsForecastAPIName, RateLimitConfig{RequestsPerMinute: 1, RequestsPerDay: 2})
+		ctx := withRateLimit(context.Background(), StockAnalystEarningsForecastAPIName, RateLimitConfig{RequestsPerMinute: 1, RequestsPerDay: 2})
 		ctx, cancel := context.WithTimeout(ctx, 90*time.Second)
 		defer cancel()
 
@@ -1024,7 +1024,7 @@ func TestAPIRateLimiterDailyExhaustionWakesQueuedRequests(t *testing.T) {
 func TestAPIRateLimiterDailyExhaustionOnlyWakesMatchingLimits(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
 		limiter := newAPIRateLimiter()
-		const api = stockAnalystEarningsForecastAPIName
+		const api = StockAnalystEarningsForecastAPIName
 		ctx := context.Background()
 		low := withRateLimit(ctx, api, RateLimitConfig{RequestsPerMinute: 1, RequestsPerDay: 2})
 		high := withRateLimit(ctx, api, RateLimitConfig{RequestsPerMinute: 1, RequestsPerDay: 3})
@@ -1053,7 +1053,7 @@ func TestAPIRateLimiterDailyExhaustionOnlyWakesMatchingLimits(t *testing.T) {
 
 func TestAPIRateLimiterDailyWaitCancelledDoesNotCount(t *testing.T) {
 	limiter := newAPIRateLimiter()
-	ctx := withRateLimit(context.Background(), stockAnalystEarningsForecastAPIName, RateLimitConfig{RequestsPerMinute: 1, RequestsPerDay: 2})
+	ctx := withRateLimit(context.Background(), StockAnalystEarningsForecastAPIName, RateLimitConfig{RequestsPerMinute: 1, RequestsPerDay: 2})
 
 	if err := limiter.Allow(ctx); err != nil {
 		t.Fatalf("unexpected error on the first request: %v", err)
@@ -1070,10 +1070,10 @@ func TestAPIRateLimiterDailyWaitCancelledDoesNotCount(t *testing.T) {
 		t.Fatalf("expected the cancelled wait to report the minute limit, got %v", err)
 	}
 
-	if got := dailyUsed(limiter, stockAnalystEarningsForecastAPIName); got != 1 {
+	if got := dailyUsed(limiter, StockAnalystEarningsForecastAPIName); got != 1 {
 		t.Fatalf("expected the cancelled wait not to be counted, got %d requests", got)
 	}
-	if len(limiter.daily[stockAnalystEarningsForecastAPIName].waiters) != 0 {
+	if len(limiter.daily[StockAnalystEarningsForecastAPIName].waiters) != 0 {
 		t.Fatal("expected the expired wait to be removed")
 	}
 }
@@ -1083,7 +1083,7 @@ func TestAPIRateLimiterDailyWaitCrossesMidnight(t *testing.T) {
 		limiter := newAPIRateLimiter()
 		clock := &fakeClock{now: time.Date(2026, time.January, 1, 15, 59, 59, 0, time.UTC)}
 		limiter.now = clock.Now
-		const api = stockAnalystEarningsForecastAPIName
+		const api = StockAnalystEarningsForecastAPIName
 		ctx := withRateLimit(context.Background(), api, RateLimitConfig{RequestsPerMinute: 1, RequestsPerDay: 2})
 		if err := limiter.Allow(ctx); err != nil {
 			t.Fatal(err)
@@ -1109,7 +1109,7 @@ func TestAPIRateLimiterDailyResetsOnBeijingMidnight(t *testing.T) {
 	clock := &fakeClock{now: time.Date(2026, time.January, 1, 15, 59, 59, 0, time.UTC)}
 	limiter.now = clock.Now
 
-	ctx := withRateLimit(context.Background(), stockAnalystEarningsForecastAPIName, RateLimitConfig{RequestsPerDay: 1})
+	ctx := withRateLimit(context.Background(), StockAnalystEarningsForecastAPIName, RateLimitConfig{RequestsPerDay: 1})
 
 	if err := limiter.Allow(ctx); err != nil {
 		t.Fatalf("unexpected error on the first request: %v", err)
@@ -1131,8 +1131,8 @@ func TestAPIRateLimiterDailyResetsOnBeijingMidnight(t *testing.T) {
 
 func TestAPIRateLimiterDailyIsolatesAPIs(t *testing.T) {
 	limiter := newAPIRateLimiter()
-	first := withRateLimit(context.Background(), stockAnalystEarningsForecastAPIName, RateLimitConfig{RequestsPerDay: 1})
-	second := withRateLimit(context.Background(), stockDailyChipStatisticsAPIName, RateLimitConfig{RequestsPerDay: 1})
+	first := withRateLimit(context.Background(), StockAnalystEarningsForecastAPIName, RateLimitConfig{RequestsPerDay: 1})
+	second := withRateLimit(context.Background(), StockDailyChipStatisticsAPIName, RateLimitConfig{RequestsPerDay: 1})
 
 	if err := limiter.Allow(first); err != nil {
 		t.Fatalf("unexpected error: %v", err)
@@ -1151,7 +1151,7 @@ func TestAPIRateLimiterDailyIsolatesAPIs(t *testing.T) {
 
 func TestAPIRateLimiterDailySharesUsageAcrossLimits(t *testing.T) {
 	limiter := newAPIRateLimiter()
-	ctx := withRateLimit(context.Background(), stockAnalystEarningsForecastAPIName, RateLimitConfig{RequestsPerDay: 2})
+	ctx := withRateLimit(context.Background(), StockAnalystEarningsForecastAPIName, RateLimitConfig{RequestsPerDay: 2})
 
 	for range 2 {
 		if err := limiter.Allow(ctx); err != nil {
@@ -1159,7 +1159,7 @@ func TestAPIRateLimiterDailySharesUsageAcrossLimits(t *testing.T) {
 		}
 	}
 
-	higher := withRateLimit(context.Background(), stockAnalystEarningsForecastAPIName, RateLimitConfig{RequestsPerDay: 3})
+	higher := withRateLimit(context.Background(), StockAnalystEarningsForecastAPIName, RateLimitConfig{RequestsPerDay: 3})
 	if err := limiter.Allow(higher); err != nil {
 		t.Fatalf("expected one more request with a higher limit, got %v", err)
 	}
@@ -1170,7 +1170,7 @@ func TestAPIRateLimiterDailySharesUsageAcrossLimits(t *testing.T) {
 
 func TestAPIRateLimiterWithoutDailyLimit(t *testing.T) {
 	limiter := newAPIRateLimiter()
-	ctx := withRateLimit(context.Background(), stockBasicAPIName, RateLimitConfig{RequestsPerMinute: 6000})
+	ctx := withRateLimit(context.Background(), StockBasicAPIName, RateLimitConfig{RequestsPerMinute: 6000})
 
 	for range 3 {
 		if err := limiter.Allow(ctx); err != nil {
@@ -1185,7 +1185,7 @@ func TestAPIRateLimiterWithoutDailyLimit(t *testing.T) {
 
 func TestAPIRateLimiterDailyConcurrent(t *testing.T) {
 	limiter := newAPIRateLimiter()
-	ctx := withRateLimit(context.Background(), stockAnalystEarningsForecastAPIName, RateLimitConfig{RequestsPerDay: 10})
+	ctx := withRateLimit(context.Background(), StockAnalystEarningsForecastAPIName, RateLimitConfig{RequestsPerDay: 10})
 
 	var allowed atomic.Int32
 	var wg sync.WaitGroup
@@ -1250,7 +1250,7 @@ func TestQueryPagination(t *testing.T) {
 	})
 
 	res, err := client.query(context.Background(), Request{
-		APIName:  stockBasicAPIName,
+		APIName:  StockBasicAPIName,
 		Paginate: true,
 		PageSize: 2,
 	}, &RequestOption{RateLimit: &RateLimitConfig{}})
@@ -1295,7 +1295,7 @@ func TestQueryPaginationStopsOnEmptyPage(t *testing.T) {
 	})
 
 	res, err := client.query(context.Background(), Request{
-		APIName:  stockBasicAPIName,
+		APIName:  StockBasicAPIName,
 		Paginate: true,
 	}, &RequestOption{RateLimit: &RateLimitConfig{}})
 	if err != nil {
@@ -1320,7 +1320,7 @@ func TestQueryPaginationStopsOnShortPage(t *testing.T) {
 	})
 
 	res, err := client.query(context.Background(), Request{
-		APIName:  stockBasicAPIName,
+		APIName:  StockBasicAPIName,
 		Paginate: true,
 		PageSize: 5,
 	}, &RequestOption{RateLimit: &RateLimitConfig{}})
@@ -1346,7 +1346,7 @@ func TestQueryPaginationMaxPages(t *testing.T) {
 	})
 
 	res, err := client.query(context.Background(), Request{
-		APIName:  stockBasicAPIName,
+		APIName:  StockBasicAPIName,
 		Paginate: true,
 		PageSize: 1,
 	}, &RequestOption{RateLimit: &RateLimitConfig{}, MaxPages: 2})
@@ -1385,7 +1385,7 @@ func TestQueryWithoutPagination(t *testing.T) {
 	})
 
 	res, err := client.query(context.Background(), Request{
-		APIName: stockBasicAPIName,
+		APIName: StockBasicAPIName,
 		Params:  map[string]any{"exchange": "SZSE"},
 	}, &RequestOption{RateLimit: &RateLimitConfig{}})
 	if err != nil {
@@ -1440,7 +1440,7 @@ func TestQueryPaginationStopsOnDailyLimit(t *testing.T) {
 	})
 
 	res, err := client.query(context.Background(), Request{
-		APIName:  stockAnalystEarningsForecastAPIName,
+		APIName:  StockAnalystEarningsForecastAPIName,
 		Paginate: true,
 		PageSize: 1,
 	}, &RequestOption{RateLimit: &RateLimitConfig{RequestsPerDay: 2}})
@@ -1469,7 +1469,7 @@ func TestQueryRetryStopsOnDailyLimit(t *testing.T) {
 
 	_, err := client.query(
 		context.Background(),
-		Request{APIName: stockAnalystEarningsForecastAPIName},
+		Request{APIName: StockAnalystEarningsForecastAPIName},
 		&RequestOption{RateLimit: &RateLimitConfig{RequestsPerDay: 1}},
 	)
 	if !errors.Is(err, ErrDailyLimitExceeded) {

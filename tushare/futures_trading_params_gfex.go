@@ -30,7 +30,7 @@ const (
 
 // Values accepted by the fut_trade_param_gfe API.
 var (
-	futuresTradingParamsGFEXFields = []string{
+	FuturesTradingParamsGFEXFields = []string{
 		FuturesTradingParamsGFEXFieldTSCode,
 		FuturesTradingParamsGFEXFieldTradeDate,
 		FuturesTradingParamsGFEXFieldExchange,
@@ -51,9 +51,9 @@ var (
 	}
 )
 
-// futuresTradingParamsGFEXAPIName is the name of the fut_trade_param_gfe API, it also keys the
+// FuturesTradingParamsGFEXAPIName is the name of the fut_trade_param_gfe API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const futuresTradingParamsGFEXAPIName = "fut_trade_param_gfe"
+const FuturesTradingParamsGFEXAPIName = "fut_trade_param_gfe"
 
 // FuturesTradingParamsGFEXParams holds the input parameters of the
 // fut_trade_param_gfe API. Every parameter is optional.
@@ -72,17 +72,17 @@ type FuturesTradingParamsGFEXParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *FuturesTradingParamsGFEXParams) validate() error {
-	if err := validateDate(futuresTradingParamsGFEXAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(FuturesTradingParamsGFEXAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(futuresTradingParamsGFEXAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(FuturesTradingParamsGFEXAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(futuresTradingParamsGFEXAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(FuturesTradingParamsGFEXAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(futuresTradingParamsGFEXFields, field) {
+		if !slices.Contains(FuturesTradingParamsGFEXFields, field) {
 			return fmt.Errorf("fut_trade_param_gfe: unknown field %q", field)
 		}
 	}
@@ -133,7 +133,7 @@ func (s *FuturesAPI) FuturesTradingParamsGFEX(ctx context.Context, params *Futur
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: futuresTradingParamsGFEXAPIName,
+		APIName: FuturesTradingParamsGFEXAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

@@ -20,8 +20,8 @@ const (
 
 // Values accepted by the us_income API.
 var (
-	usIncomeStatementReportTypes = []USIncomeStatementReportType{USIncomeStatementReportTypeQ1, USIncomeStatementReportTypeQ2, USIncomeStatementReportTypeQ3, USIncomeStatementReportTypeQ4}
-	usIncomeStatementFields      = []string{
+	UsIncomeStatementReportTypes = []USIncomeStatementReportType{USIncomeStatementReportTypeQ1, USIncomeStatementReportTypeQ2, USIncomeStatementReportTypeQ3, USIncomeStatementReportTypeQ4}
+	UsIncomeStatementFields      = []string{
 		USIncomeStatementFieldTSCode,
 		USIncomeStatementFieldEndDate,
 		USIncomeStatementFieldIndType,
@@ -32,9 +32,9 @@ var (
 	}
 )
 
-// usIncomeStatementAPIName is the name of the us_income API, it also keys the
+// UsIncomeStatementAPIName is the name of the us_income API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const usIncomeStatementAPIName = "us_income"
+const UsIncomeStatementAPIName = "us_income"
 
 // USIncomeStatementReportType is the type of the report period.
 type USIncomeStatementReportType string
@@ -75,20 +75,20 @@ func (p *USIncomeStatementParams) validate() error {
 	if p.TSCode == "" {
 		return fmt.Errorf("us_income: ts_code is required")
 	}
-	if err := validateDate(usIncomeStatementAPIName, "period", p.Period); err != nil {
+	if err := validateDate(UsIncomeStatementAPIName, "period", p.Period); err != nil {
 		return err
 	}
-	if p.ReportType != "" && !slices.Contains(usIncomeStatementReportTypes, p.ReportType) {
+	if p.ReportType != "" && !slices.Contains(UsIncomeStatementReportTypes, p.ReportType) {
 		return fmt.Errorf("us_income: invalid report_type %q", p.ReportType)
 	}
-	if err := validateDate(usIncomeStatementAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(UsIncomeStatementAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(usIncomeStatementAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(UsIncomeStatementAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(usIncomeStatementFields, field) {
+		if !slices.Contains(UsIncomeStatementFields, field) {
 			return fmt.Errorf("us_income: unknown field %q", field)
 		}
 	}
@@ -129,7 +129,7 @@ func (s *StockAPI) USIncomeStatement(ctx context.Context, params *USIncomeStatem
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: usIncomeStatementAPIName,
+		APIName: UsIncomeStatementAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

@@ -114,7 +114,7 @@ func TestStockDailyPriceLimitUpSectorListAllFields(t *testing.T) {
 
 	items, err := api.DailyPriceLimitUpSectorList(context.Background(), &StockDailyPriceLimitUpSectorListParams{
 		TradeDate: "20241127",
-		Fields:    stockDailyPriceLimitUpSectorListFields,
+		Fields:    StockDailyPriceLimitUpSectorListFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

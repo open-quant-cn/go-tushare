@@ -27,7 +27,7 @@ const (
 
 // Values accepted by the us_etf_daily API.
 var (
-	fundUSETFDailyBarFields = []string{
+	FundUSETFDailyBarFields = []string{
 		FundUSETFDailyBarFieldTSCode,
 		FundUSETFDailyBarFieldTradeDate,
 		FundUSETFDailyBarFieldClose,
@@ -45,9 +45,9 @@ var (
 	}
 )
 
-// fundUSETFDailyBarAPIName is the name of the us_etf_daily API, it also keys the
+// FundUSETFDailyBarAPIName is the name of the us_etf_daily API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const fundUSETFDailyBarAPIName = "us_etf_daily"
+const FundUSETFDailyBarAPIName = "us_etf_daily"
 
 // FundUSETFDailyBarParams holds the input parameters of the us_etf_daily API.
 // Every parameter is optional.
@@ -66,17 +66,17 @@ type FundUSETFDailyBarParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *FundUSETFDailyBarParams) validate() error {
-	if err := validateDate(fundUSETFDailyBarAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(FundUSETFDailyBarAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(fundUSETFDailyBarAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(FundUSETFDailyBarAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(fundUSETFDailyBarAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(FundUSETFDailyBarAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(fundUSETFDailyBarFields, field) {
+		if !slices.Contains(FundUSETFDailyBarFields, field) {
 			return fmt.Errorf("us_etf_daily: unknown field %q", field)
 		}
 	}
@@ -127,7 +127,7 @@ func (s *FundAPI) USETFDailyBar(ctx context.Context, params *FundUSETFDailyBarPa
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: fundUSETFDailyBarAPIName,
+		APIName: FundUSETFDailyBarAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

@@ -108,7 +108,7 @@ func TestStockShareRepurchaseAllFields(t *testing.T) {
 	})
 
 	items, err := api.ShareRepurchase(context.Background(), &StockShareRepurchaseParams{
-		Fields: stockShareRepurchaseFields,
+		Fields: StockShareRepurchaseFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

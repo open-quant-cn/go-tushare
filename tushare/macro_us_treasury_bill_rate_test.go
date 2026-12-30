@@ -156,7 +156,7 @@ func TestUSTreasuryBillRateAllFields(t *testing.T) {
 
 	items, err := api.USTreasuryBillRate(context.Background(), &USTreasuryBillRateParams{
 		Date:   "20200327",
-		Fields: usTreasuryBillRateFields,
+		Fields: UsTreasuryBillRateFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

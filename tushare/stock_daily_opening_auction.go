@@ -22,7 +22,7 @@ const (
 
 // Values accepted by the stk_auction API.
 var (
-	stockDailyOpeningAuctionFields = []string{
+	StockDailyOpeningAuctionFields = []string{
 		StockDailyOpeningAuctionFieldTSCode,
 		StockDailyOpeningAuctionFieldTradeDate,
 		StockDailyOpeningAuctionFieldVol,
@@ -35,9 +35,9 @@ var (
 	}
 )
 
-// stockDailyOpeningAuctionAPIName is the name of the stk_auction API, it also keys the
+// StockDailyOpeningAuctionAPIName is the name of the stk_auction API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockDailyOpeningAuctionAPIName = "stk_auction"
+const StockDailyOpeningAuctionAPIName = "stk_auction"
 
 // StockDailyOpeningAuctionParams holds the input parameters of the
 // stk_auction API. Every parameter is optional.
@@ -56,17 +56,17 @@ type StockDailyOpeningAuctionParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *StockDailyOpeningAuctionParams) validate() error {
-	if err := validateDate(stockDailyOpeningAuctionAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(StockDailyOpeningAuctionAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockDailyOpeningAuctionAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(StockDailyOpeningAuctionAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockDailyOpeningAuctionAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(StockDailyOpeningAuctionAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockDailyOpeningAuctionFields, field) {
+		if !slices.Contains(StockDailyOpeningAuctionFields, field) {
 			return fmt.Errorf("stk_auction: unknown field %q", field)
 		}
 	}
@@ -113,7 +113,7 @@ func (s *StockAPI) DailyOpeningAuction(ctx context.Context, params *StockDailyOp
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockDailyOpeningAuctionAPIName,
+		APIName: StockDailyOpeningAuctionAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

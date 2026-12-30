@@ -18,7 +18,7 @@ const (
 
 // Values accepted by the us_adjfactor API.
 var (
-	usAdjustmentFactorFields = []string{
+	UsAdjustmentFactorFields = []string{
 		USAdjustmentFactorFieldTSCode,
 		USAdjustmentFactorFieldTradeDate,
 		USAdjustmentFactorFieldExchange,
@@ -27,9 +27,9 @@ var (
 	}
 )
 
-// usAdjustmentFactorAPIName is the name of the us_adjfactor API, it also keys the
+// UsAdjustmentFactorAPIName is the name of the us_adjfactor API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const usAdjustmentFactorAPIName = "us_adjfactor"
+const UsAdjustmentFactorAPIName = "us_adjfactor"
 
 // USAdjustmentFactorParams holds the input parameters of the us_adjfactor
 // API. Every parameter is optional.
@@ -48,17 +48,17 @@ type USAdjustmentFactorParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *USAdjustmentFactorParams) validate() error {
-	if err := validateDate(usAdjustmentFactorAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(UsAdjustmentFactorAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(usAdjustmentFactorAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(UsAdjustmentFactorAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(usAdjustmentFactorAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(UsAdjustmentFactorAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(usAdjustmentFactorFields, field) {
+		if !slices.Contains(UsAdjustmentFactorFields, field) {
 			return fmt.Errorf("us_adjfactor: unknown field %q", field)
 		}
 	}
@@ -97,7 +97,7 @@ func (s *StockAPI) USAdjustmentFactor(ctx context.Context, params *USAdjustmentF
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: usAdjustmentFactorAPIName,
+		APIName: UsAdjustmentFactorAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

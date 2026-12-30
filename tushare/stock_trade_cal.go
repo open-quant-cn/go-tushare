@@ -27,7 +27,7 @@ const (
 
 // Values accepted by the trade_cal API.
 var (
-	tradeCalenderExchanges = []Exchange{
+	TradeCalenderExchanges = []Exchange{
 		ExchangeSSE,
 		ExchangeSZSE,
 		ExchangeCFFEX,
@@ -36,11 +36,11 @@ var (
 		ExchangeDCE,
 		ExchangeINE,
 	}
-	tradeCalenderIsOpen = []TradeCalenderIsOpen{
+	TradeCalenderIsOpenValues = []TradeCalenderIsOpen{
 		TradeCalenderIsOpenClosed,
 		TradeCalenderIsOpenTrading,
 	}
-	tradeCalenderFields = []string{
+	TradeCalenderFields = []string{
 		TradeCalenderFieldExchange,
 		TradeCalenderFieldCalDate,
 		TradeCalenderFieldIsOpen,
@@ -48,9 +48,9 @@ var (
 	}
 )
 
-// tradeCalAPIName is the name of the trade_cal API, it also keys the rate
+// TradeCalAPIName is the name of the trade_cal API, it also keys the rate
 // limit declared by the API in apiRateLimits.
-const tradeCalAPIName = "trade_cal"
+const TradeCalAPIName = "trade_cal"
 
 // tradeCalenderPageSize is the number of rows of a page. The API documents no
 // row limit, the client asks for 2000 rows per page.
@@ -72,20 +72,20 @@ type TradeCalenderParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *TradeCalenderParams) validate() error {
-	if p.Exchange != "" && !slices.Contains(tradeCalenderExchanges, p.Exchange) {
+	if p.Exchange != "" && !slices.Contains(TradeCalenderExchanges, p.Exchange) {
 		return fmt.Errorf("trade_cal: invalid exchange %q", p.Exchange)
 	}
-	if err := validateDate(tradeCalAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(TradeCalAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(tradeCalAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(TradeCalAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
-	if p.IsOpen != "" && !slices.Contains(tradeCalenderIsOpen, p.IsOpen) {
+	if p.IsOpen != "" && !slices.Contains(TradeCalenderIsOpenValues, p.IsOpen) {
 		return fmt.Errorf("trade_cal: invalid is_open %q", p.IsOpen)
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(tradeCalenderFields, field) {
+		if !slices.Contains(TradeCalenderFields, field) {
 			return fmt.Errorf("trade_cal: unknown field %q", field)
 		}
 	}
@@ -129,7 +129,7 @@ func (s *StockAPI) TradeCalender(ctx context.Context, params *TradeCalenderParam
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName:  tradeCalAPIName,
+		APIName:  TradeCalAPIName,
 		Params:   &tradeCalenderRequestParams{TradeCalenderParams: params},
 		Fields:   strings.Join(params.Fields, ","),
 		Paginate: true,

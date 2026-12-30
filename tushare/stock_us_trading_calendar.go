@@ -15,15 +15,15 @@ const (
 )
 
 // Values accepted by the us_tradecal API.
-var usTradingCalendarFields = []string{
+var UsTradingCalendarFields = []string{
 	USTradingCalendarFieldCalDate,
 	USTradingCalendarFieldIsOpen,
 	USTradingCalendarFieldPretradeDate,
 }
 
-// usTradingCalendarAPIName is the name of the us_tradecal API, it also keys the
+// UsTradingCalendarAPIName is the name of the us_tradecal API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const usTradingCalendarAPIName = "us_tradecal"
+const UsTradingCalendarAPIName = "us_tradecal"
 
 // USTradingCalendarIsOpen tells whether a day is a trading day of the US market.
 type USTradingCalendarIsOpen string
@@ -34,8 +34,8 @@ const (
 	USTradingCalendarIsOpenTrading USTradingCalendarIsOpen = "1"
 )
 
-// usTradingCalendarIsOpen are the trading statuses accepted by the us_tradecal API.
-var usTradingCalendarIsOpen = []USTradingCalendarIsOpen{
+// UsTradingCalendarIsOpen are the trading statuses accepted by the us_tradecal API.
+var UsTradingCalendarIsOpen = []USTradingCalendarIsOpen{
 	USTradingCalendarIsOpenClosed,
 	USTradingCalendarIsOpenTrading,
 }
@@ -55,17 +55,17 @@ type USTradingCalendarParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *USTradingCalendarParams) validate() error {
-	if err := validateDate(usTradingCalendarAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(UsTradingCalendarAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(usTradingCalendarAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(UsTradingCalendarAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
-	if p.IsOpen != "" && !slices.Contains(usTradingCalendarIsOpen, p.IsOpen) {
+	if p.IsOpen != "" && !slices.Contains(UsTradingCalendarIsOpen, p.IsOpen) {
 		return fmt.Errorf("us_tradecal: invalid is_open %q", p.IsOpen)
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(usTradingCalendarFields, field) {
+		if !slices.Contains(UsTradingCalendarFields, field) {
 			return fmt.Errorf("us_tradecal: unknown field %q", field)
 		}
 	}
@@ -101,7 +101,7 @@ func (s *StockAPI) USTradingCalendar(ctx context.Context, params *USTradingCalen
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: usTradingCalendarAPIName,
+		APIName: UsTradingCalendarAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

@@ -15,15 +15,15 @@ const (
 )
 
 // Values accepted by the hk_tradecal API.
-var hkTradingCalendarFields = []string{
+var HkTradingCalendarFields = []string{
 	HKTradingCalendarFieldCalDate,
 	HKTradingCalendarFieldIsOpen,
 	HKTradingCalendarFieldPretradeDate,
 }
 
-// hkTradingCalendarAPIName is the name of the hk_tradecal API, it also keys the
+// HkTradingCalendarAPIName is the name of the hk_tradecal API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const hkTradingCalendarAPIName = "hk_tradecal"
+const HkTradingCalendarAPIName = "hk_tradecal"
 
 // HKTradingCalendarIsOpen tells whether a day is a trading day of the Hong Kong market.
 type HKTradingCalendarIsOpen string
@@ -34,8 +34,8 @@ const (
 	HKTradingCalendarIsOpenTrading HKTradingCalendarIsOpen = "1"
 )
 
-// hkTradingCalendarIsOpen are the trading statuses accepted by the hk_tradecal API.
-var hkTradingCalendarIsOpen = []HKTradingCalendarIsOpen{
+// HkTradingCalendarIsOpen are the trading statuses accepted by the hk_tradecal API.
+var HkTradingCalendarIsOpen = []HKTradingCalendarIsOpen{
 	HKTradingCalendarIsOpenClosed,
 	HKTradingCalendarIsOpenTrading,
 }
@@ -55,17 +55,17 @@ type HKTradingCalendarParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *HKTradingCalendarParams) validate() error {
-	if err := validateDate(hkTradingCalendarAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(HkTradingCalendarAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(hkTradingCalendarAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(HkTradingCalendarAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
-	if p.IsOpen != "" && !slices.Contains(hkTradingCalendarIsOpen, p.IsOpen) {
+	if p.IsOpen != "" && !slices.Contains(HkTradingCalendarIsOpen, p.IsOpen) {
 		return fmt.Errorf("hk_tradecal: invalid is_open %q", p.IsOpen)
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(hkTradingCalendarFields, field) {
+		if !slices.Contains(HkTradingCalendarFields, field) {
 			return fmt.Errorf("hk_tradecal: unknown field %q", field)
 		}
 	}
@@ -101,7 +101,7 @@ func (s *StockAPI) HKTradingCalendar(ctx context.Context, params *HKTradingCalen
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: hkTradingCalendarAPIName,
+		APIName: HkTradingCalendarAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

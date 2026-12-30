@@ -107,7 +107,7 @@ func TestIndexMonthlyWeightAllFields(t *testing.T) {
 
 	items, err := api.MonthlyWeight(context.Background(), &IndexMonthlyWeightParams{
 		IndexCode: "399300.SZ",
-		Fields:    indexMonthlyWeightFields,
+		Fields:    IndexMonthlyWeightFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

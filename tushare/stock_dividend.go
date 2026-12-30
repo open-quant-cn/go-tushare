@@ -28,7 +28,7 @@ const (
 )
 
 // Values accepted by the dividend API.
-var stockDividendFields = []string{
+var StockDividendFields = []string{
 	StockDividendFieldTSCode,
 	StockDividendFieldEndDate,
 	StockDividendFieldAnnDate,
@@ -47,9 +47,9 @@ var stockDividendFields = []string{
 	StockDividendFieldBaseShare,
 }
 
-// stockDividendAPIName is the name of the dividend API, it also keys the
+// StockDividendAPIName is the name of the dividend API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockDividendAPIName = "dividend"
+const StockDividendAPIName = "dividend"
 
 // stockDividendMinDate is the first date the API has data for, the API
 // documents that its data starts on 2000-01-01.
@@ -59,7 +59,7 @@ const stockDividendMinDate = "20000101"
 // date formatted as YYYYMMDD and not earlier than the first date the API has
 // data for.
 func validateDividendDate(name, value string) error {
-	if err := validateDate(stockDividendAPIName, name, value); err != nil {
+	if err := validateDate(StockDividendAPIName, name, value); err != nil {
 		return err
 	}
 	if value != "" && value < stockDividendMinDate {
@@ -110,7 +110,7 @@ func (p *StockDividendParams) validate() error {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockDividendFields, field) {
+		if !slices.Contains(StockDividendFields, field) {
 			return fmt.Errorf("dividend: unknown field %q", field)
 		}
 	}
@@ -163,7 +163,7 @@ func (s *StockAPI) Dividend(ctx context.Context, params *StockDividendParams, op
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockDividendAPIName,
+		APIName: StockDividendAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

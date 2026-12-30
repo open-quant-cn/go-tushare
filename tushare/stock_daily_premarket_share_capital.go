@@ -20,7 +20,7 @@ const (
 
 // Values accepted by the stk_premarket API.
 var (
-	stockDailyPremarketShareCapitalFields = []string{
+	StockDailyPremarketShareCapitalFields = []string{
 		StockDailyPremarketShareCapitalFieldTradeDate,
 		StockDailyPremarketShareCapitalFieldTSCode,
 		StockDailyPremarketShareCapitalFieldTotalShare,
@@ -31,9 +31,9 @@ var (
 	}
 )
 
-// stockDailyPremarketShareCapitalAPIName is the name of the stk_premarket API, it also keys the
+// StockDailyPremarketShareCapitalAPIName is the name of the stk_premarket API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockDailyPremarketShareCapitalAPIName = "stk_premarket"
+const StockDailyPremarketShareCapitalAPIName = "stk_premarket"
 
 // StockDailyPremarketShareCapitalParams holds the input parameters of the
 // stk_premarket API. Every parameter is optional.
@@ -52,17 +52,17 @@ type StockDailyPremarketShareCapitalParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *StockDailyPremarketShareCapitalParams) validate() error {
-	if err := validateDate(stockDailyPremarketShareCapitalAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(StockDailyPremarketShareCapitalAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockDailyPremarketShareCapitalAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(StockDailyPremarketShareCapitalAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockDailyPremarketShareCapitalAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(StockDailyPremarketShareCapitalAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockDailyPremarketShareCapitalFields, field) {
+		if !slices.Contains(StockDailyPremarketShareCapitalFields, field) {
 			return fmt.Errorf("stk_premarket: unknown field %q", field)
 		}
 	}
@@ -105,7 +105,7 @@ func (s *StockAPI) DailyPremarketShareCapital(ctx context.Context, params *Stock
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockDailyPremarketShareCapitalAPIName,
+		APIName: StockDailyPremarketShareCapitalAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

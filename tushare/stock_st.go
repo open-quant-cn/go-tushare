@@ -17,7 +17,7 @@ const (
 )
 
 // Values accepted by the stock_st API.
-var stockSTFields = []string{
+var StockSTFields = []string{
 	StockSTFieldTSCode,
 	StockSTFieldName,
 	StockSTFieldTradeDate,
@@ -25,9 +25,9 @@ var stockSTFields = []string{
 	StockSTFieldTypeName,
 }
 
-// stockSTAPIName is the name of the stock_st API, it also keys the rate limit
+// StockSTAPIName is the name of the stock_st API, it also keys the rate limit
 // declared by the API in apiRateLimits.
-const stockSTAPIName = "stock_st"
+const StockSTAPIName = "stock_st"
 
 // stockSTPageSize is the number of rows of a page, the API returns at most
 // 1000 rows per call.
@@ -55,7 +55,7 @@ type StockSTParams struct {
 // formatted as YYYYMMDD and not earlier than the first date the API has data
 // for.
 func validateSTDate(name, value string) error {
-	if err := validateDate(stockSTAPIName, name, value); err != nil {
+	if err := validateDate(StockSTAPIName, name, value); err != nil {
 		return err
 	}
 	if value != "" && value < stockSTMinDate {
@@ -80,7 +80,7 @@ func (p *StockSTParams) validate() error {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockSTFields, field) {
+		if !slices.Contains(StockSTFields, field) {
 			return fmt.Errorf("stock_st: unknown field %q", field)
 		}
 	}
@@ -126,7 +126,7 @@ func (s *StockAPI) ST(ctx context.Context, params *StockSTParams, opts ...*Reque
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName:  stockSTAPIName,
+		APIName:  StockSTAPIName,
 		Params:   &stockSTRequestParams{StockSTParams: params},
 		Fields:   strings.Join(params.Fields, ","),
 		Paginate: true,

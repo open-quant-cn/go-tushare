@@ -114,7 +114,7 @@ func TestStockHotListDCAllFields(t *testing.T) {
 
 	items, err := api.HotListDC(context.Background(), &StockHotListDCParams{
 		TradeDate: "20240415",
-		Fields:    stockHotListDCFields,
+		Fields:    StockHotListDCFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

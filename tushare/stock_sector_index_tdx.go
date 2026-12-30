@@ -21,7 +21,7 @@ const (
 )
 
 // Values accepted by the tdx_index API.
-var stockSectorIndexTDXFields = []string{
+var StockSectorIndexTDXFields = []string{
 	StockSectorIndexTDXFieldTSCode,
 	StockSectorIndexTDXFieldTradeDate,
 	StockSectorIndexTDXFieldName,
@@ -33,9 +33,9 @@ var stockSectorIndexTDXFields = []string{
 	StockSectorIndexTDXFieldFloatMV,
 }
 
-// stockSectorIndexTDXAPIName is the name of the tdx_index API, it also keys the
+// StockSectorIndexTDXAPIName is the name of the tdx_index API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockSectorIndexTDXAPIName = "tdx_index"
+const StockSectorIndexTDXAPIName = "tdx_index"
 
 // StockSectorIndexTDXIdxType is the type of the board of the tdx_index API.
 type StockSectorIndexTDXIdxType string
@@ -48,8 +48,8 @@ const (
 	StockSectorIndexTDXIdxTypeRegion   StockSectorIndexTDXIdxType = "地区板块"
 )
 
-// stockSectorIndexTDXIdxTypes are the board types accepted by the tdx_index API.
-var stockSectorIndexTDXIdxTypes = []StockSectorIndexTDXIdxType{
+// StockSectorIndexTDXIdxTypes are the board types accepted by the tdx_index API.
+var StockSectorIndexTDXIdxTypes = []StockSectorIndexTDXIdxType{
 	StockSectorIndexTDXIdxTypeConcept,
 	StockSectorIndexTDXIdxTypeIndustry,
 	StockSectorIndexTDXIdxTypeStyle,
@@ -71,14 +71,14 @@ type StockSectorIndexTDXParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *StockSectorIndexTDXParams) validate() error {
-	if err := validateDate(stockSectorIndexTDXAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(StockSectorIndexTDXAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if p.IdxType != "" && !slices.Contains(stockSectorIndexTDXIdxTypes, p.IdxType) {
+	if p.IdxType != "" && !slices.Contains(StockSectorIndexTDXIdxTypes, p.IdxType) {
 		return fmt.Errorf("tdx_index: invalid idx_type %q", p.IdxType)
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockSectorIndexTDXFields, field) {
+		if !slices.Contains(StockSectorIndexTDXFields, field) {
 			return fmt.Errorf("tdx_index: unknown field %q", field)
 		}
 	}
@@ -121,7 +121,7 @@ func (s *StockAPI) SectorIndexTDX(ctx context.Context, params *StockSectorIndexT
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockSectorIndexTDXAPIName,
+		APIName: StockSectorIndexTDXAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

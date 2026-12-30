@@ -107,7 +107,7 @@ func TestUSTreasuryLongTermRateAllFields(t *testing.T) {
 
 	items, err := api.USTreasuryLongTermRate(context.Background(), &USTreasuryLongTermRateParams{
 		Date:   "20200327",
-		Fields: usTreasuryLongTermRateFields,
+		Fields: UsTreasuryLongTermRateFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

@@ -18,7 +18,7 @@ const (
 
 // Values accepted by the bse_mapping API.
 var (
-	stockBSEMappingFields = []string{
+	StockBSEMappingFields = []string{
 		StockBSEMappingFieldName,
 		StockBSEMappingFieldOCode,
 		StockBSEMappingFieldNCode,
@@ -30,9 +30,9 @@ var (
 	stockBSEMappingCodePattern = regexp.MustCompile(`^\d{6}\.BJ(,\d{6}\.BJ)*$`)
 )
 
-// stockBSEMappingAPIName is the name of the bse_mapping API, it also keys the
+// StockBSEMappingAPIName is the name of the bse_mapping API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockBSEMappingAPIName = "bse_mapping"
+const StockBSEMappingAPIName = "bse_mapping"
 
 // StockBSEMappingParams holds the input parameters of the bse_mapping API.
 type StockBSEMappingParams struct {
@@ -53,7 +53,7 @@ func (p *StockBSEMappingParams) validate() error {
 		return fmt.Errorf("bse_mapping: invalid n_code %q", p.NCode)
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockBSEMappingFields, field) {
+		if !slices.Contains(StockBSEMappingFields, field) {
 			return fmt.Errorf("bse_mapping: unknown field %q", field)
 		}
 	}
@@ -93,7 +93,7 @@ func (s *StockAPI) BSEMapping(ctx context.Context, params *StockBSEMappingParams
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockBSEMappingAPIName,
+		APIName: StockBSEMappingAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

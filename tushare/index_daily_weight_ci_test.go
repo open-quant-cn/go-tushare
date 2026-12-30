@@ -114,7 +114,7 @@ func TestIndexDailyWeightCIAllFields(t *testing.T) {
 
 	items, err := api.DailyWeightCI(context.Background(), &IndexDailyWeightCIParams{
 		TSCode: "CI005001.CI",
-		Fields: indexDailyWeightCIFields,
+		Fields: IndexDailyWeightCIFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

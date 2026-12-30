@@ -29,7 +29,7 @@ const (
 
 // Values accepted by the us_daily API.
 var (
-	usDailyBarFields = []string{
+	UsDailyBarFields = []string{
 		USDailyBarFieldTSCode,
 		USDailyBarFieldTradeDate,
 		USDailyBarFieldClose,
@@ -49,9 +49,9 @@ var (
 	}
 )
 
-// usDailyBarAPIName is the name of the us_daily API, it also keys the
+// UsDailyBarAPIName is the name of the us_daily API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const usDailyBarAPIName = "us_daily"
+const UsDailyBarAPIName = "us_daily"
 
 // USDailyBarParams holds the input parameters of the us_daily API. Every
 // parameter is optional.
@@ -70,17 +70,17 @@ type USDailyBarParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *USDailyBarParams) validate() error {
-	if err := validateDate(usDailyBarAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(UsDailyBarAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(usDailyBarAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(UsDailyBarAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(usDailyBarAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(UsDailyBarAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(usDailyBarFields, field) {
+		if !slices.Contains(UsDailyBarFields, field) {
 			return fmt.Errorf("us_daily: unknown field %q", field)
 		}
 	}
@@ -133,7 +133,7 @@ func (s *StockAPI) USDailyBar(ctx context.Context, params *USDailyBarParams, opt
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: usDailyBarAPIName,
+		APIName: UsDailyBarAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

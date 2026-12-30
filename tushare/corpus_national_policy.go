@@ -20,7 +20,7 @@ const (
 
 // Values accepted by the npr API.
 var (
-	nationalPolicyFields = []string{
+	NationalPolicyFields = []string{
 		NationalPolicyFieldPubTime,
 		NationalPolicyFieldTitle,
 		NationalPolicyFieldUrl,
@@ -31,9 +31,9 @@ var (
 	}
 )
 
-// nationalPolicyAPIName is the name of the npr API, it also keys the
+// NationalPolicyAPIName is the name of the npr API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const nationalPolicyAPIName = "npr"
+const NationalPolicyAPIName = "npr"
 
 // NationalPolicyParams holds the input parameters of the npr API. Every
 // parameter is optional.
@@ -53,14 +53,14 @@ type NationalPolicyParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *NationalPolicyParams) validate() error {
-	if err := validateDateTime(nationalPolicyAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDateTime(NationalPolicyAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDateTime(nationalPolicyAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDateTime(NationalPolicyAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(nationalPolicyFields, field) {
+		if !slices.Contains(NationalPolicyFields, field) {
 			return fmt.Errorf("npr: unknown field %q", field)
 		}
 	}
@@ -102,7 +102,7 @@ func (s *CorpusAPI) NationalPolicy(ctx context.Context, params *NationalPolicyPa
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: nationalPolicyAPIName,
+		APIName: NationalPolicyAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

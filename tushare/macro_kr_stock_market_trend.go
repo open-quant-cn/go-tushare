@@ -18,7 +18,7 @@ const (
 )
 
 // Values accepted by the stk_trend_kofia API.
-var krStockMarketTrendFields = []string{
+var KrStockMarketTrendFields = []string{
 	KRStockMarketTrendFieldTradeDate,
 	KRStockMarketTrendFieldCategory,
 	KRStockMarketTrendFieldMetric,
@@ -27,9 +27,9 @@ var krStockMarketTrendFields = []string{
 	KRStockMarketTrendFieldKOtc,
 }
 
-// krStockMarketTrendAPIName is the name of the stk_trend_kofia API, it also keys the
+// KrStockMarketTrendAPIName is the name of the stk_trend_kofia API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const krStockMarketTrendAPIName = "stk_trend_kofia"
+const KrStockMarketTrendAPIName = "stk_trend_kofia"
 
 // KRStockMarketTrendParams holds the input parameters of the stk_trend_kofia API.
 // Every parameter is optional.
@@ -46,17 +46,17 @@ type KRStockMarketTrendParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *KRStockMarketTrendParams) validate() error {
-	if err := validateDate(krStockMarketTrendAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(KrStockMarketTrendAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(krStockMarketTrendAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(KrStockMarketTrendAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(krStockMarketTrendAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(KrStockMarketTrendAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(krStockMarketTrendFields, field) {
+		if !slices.Contains(KrStockMarketTrendFields, field) {
 			return fmt.Errorf("stk_trend_kofia: unknown field %q", field)
 		}
 	}
@@ -96,7 +96,7 @@ func (s *MacroAPI) KRStockMarketTrend(ctx context.Context, params *KRStockMarket
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: krStockMarketTrendAPIName,
+		APIName: KrStockMarketTrendAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

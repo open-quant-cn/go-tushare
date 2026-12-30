@@ -16,16 +16,16 @@ const (
 
 // Values accepted by the cctv_news API.
 var (
-	cctvNewsTranscriptFields = []string{
+	CctvNewsTranscriptFields = []string{
 		CCTVNewsTranscriptFieldDate,
 		CCTVNewsTranscriptFieldTitle,
 		CCTVNewsTranscriptFieldContent,
 	}
 )
 
-// cctvNewsTranscriptAPIName is the name of the cctv_news API, it also keys the
+// CctvNewsTranscriptAPIName is the name of the cctv_news API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const cctvNewsTranscriptAPIName = "cctv_news"
+const CctvNewsTranscriptAPIName = "cctv_news"
 
 // CCTVNewsTranscriptParams holds the input parameters of the cctv_news API.
 // Date is required.
@@ -41,11 +41,11 @@ func (p *CCTVNewsTranscriptParams) validate() error {
 	if p.Date == "" {
 		return fmt.Errorf("cctv_news: date is required")
 	}
-	if err := validateDate(cctvNewsTranscriptAPIName, "date", p.Date); err != nil {
+	if err := validateDate(CctvNewsTranscriptAPIName, "date", p.Date); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(cctvNewsTranscriptFields, field) {
+		if !slices.Contains(CctvNewsTranscriptFields, field) {
 			return fmt.Errorf("cctv_news: unknown field %q", field)
 		}
 	}
@@ -82,7 +82,7 @@ func (s *CorpusAPI) CCTVNewsTranscript(ctx context.Context, params *CCTVNewsTran
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: cctvNewsTranscriptAPIName,
+		APIName: CctvNewsTranscriptAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

@@ -21,7 +21,7 @@ const (
 )
 
 // Values accepted by the fund_mmf_kofia API.
-var krMoneyMarketFundAUMFields = []string{
+var KrMoneyMarketFundAUMFields = []string{
 	KRMoneyMarketFundAUMFieldTradeDate,
 	KRMoneyMarketFundAUMFieldValueType,
 	KRMoneyMarketFundAUMFieldAssetManagementFirm,
@@ -33,9 +33,9 @@ var krMoneyMarketFundAUMFields = []string{
 	KRMoneyMarketFundAUMFieldChangePrevMonth,
 }
 
-// krMoneyMarketFundAUMAPIName is the name of the fund_mmf_kofia API, it also keys the
+// KrMoneyMarketFundAUMAPIName is the name of the fund_mmf_kofia API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const krMoneyMarketFundAUMAPIName = "fund_mmf_kofia"
+const KrMoneyMarketFundAUMAPIName = "fund_mmf_kofia"
 
 // KRMoneyMarketFundAUMParams holds the input parameters of the fund_mmf_kofia API.
 // Every parameter is optional.
@@ -52,17 +52,17 @@ type KRMoneyMarketFundAUMParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *KRMoneyMarketFundAUMParams) validate() error {
-	if err := validateDate(krMoneyMarketFundAUMAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(KrMoneyMarketFundAUMAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(krMoneyMarketFundAUMAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(KrMoneyMarketFundAUMAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(krMoneyMarketFundAUMAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(KrMoneyMarketFundAUMAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(krMoneyMarketFundAUMFields, field) {
+		if !slices.Contains(KrMoneyMarketFundAUMFields, field) {
 			return fmt.Errorf("fund_mmf_kofia: unknown field %q", field)
 		}
 	}
@@ -105,7 +105,7 @@ func (s *MacroAPI) KRMoneyMarketFundAUM(ctx context.Context, params *KRMoneyMark
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: krMoneyMarketFundAUMAPIName,
+		APIName: KrMoneyMarketFundAUMAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

@@ -108,7 +108,7 @@ func TestStockShareIssuanceAllFields(t *testing.T) {
 	})
 
 	items, err := api.ShareIssuance(context.Background(), &StockShareIssuanceParams{
-		Fields: stockShareIssuanceFields,
+		Fields: StockShareIssuanceFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

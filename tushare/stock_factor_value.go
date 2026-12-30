@@ -17,7 +17,7 @@ const (
 
 // Values accepted by the factor_value API.
 var (
-	stockFactorValueFields = []string{
+	StockFactorValueFields = []string{
 		StockFactorValueFieldFactorName,
 		StockFactorValueFieldTSCode,
 		StockFactorValueFieldTradeDate,
@@ -25,9 +25,9 @@ var (
 	}
 )
 
-// stockFactorValueAPIName is the name of the factor_value API, it also keys the
+// StockFactorValueAPIName is the name of the factor_value API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockFactorValueAPIName = "factor_value"
+const StockFactorValueAPIName = "factor_value"
 
 // StockFactorValueParams holds the input parameters of the factor_value API.
 // TSCode or FactorName is required.
@@ -51,17 +51,17 @@ func (p *StockFactorValueParams) validate() error {
 	if p.TSCode == "" && p.FactorName == "" {
 		return fmt.Errorf("factor_value: ts_code or factor_name is required")
 	}
-	if err := validateDate(stockFactorValueAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(StockFactorValueAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockFactorValueAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(StockFactorValueAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockFactorValueAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(StockFactorValueAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockFactorValueFields, field) {
+		if !slices.Contains(StockFactorValueFields, field) {
 			return fmt.Errorf("factor_value: unknown field %q", field)
 		}
 	}
@@ -103,7 +103,7 @@ func (s *StockAPI) FactorValue(ctx context.Context, params *StockFactorValuePara
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockFactorValueAPIName,
+		APIName: StockFactorValueAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

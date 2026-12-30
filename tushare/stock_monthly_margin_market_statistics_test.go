@@ -114,7 +114,7 @@ func TestStockMonthlyMarginMarketStatisticsAllFields(t *testing.T) {
 
 	items, err := api.MonthlyMarginMarketStatistics(context.Background(), &StockMonthlyMarginMarketStatisticsParams{
 		Month:  "202611",
-		Fields: stockMonthlyMarginMarketStatisticsFields,
+		Fields: StockMonthlyMarginMarketStatisticsFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

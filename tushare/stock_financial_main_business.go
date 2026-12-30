@@ -21,7 +21,7 @@ const (
 )
 
 // Values accepted by the fina_mainbz API.
-var stockFinancialMainBusinessFields = []string{
+var StockFinancialMainBusinessFields = []string{
 	StockFinancialMainBusinessFieldTSCode,
 	StockFinancialMainBusinessFieldEndDate,
 	StockFinancialMainBusinessFieldBzItem,
@@ -33,9 +33,9 @@ var stockFinancialMainBusinessFields = []string{
 	StockFinancialMainBusinessFieldUpdateFlag,
 }
 
-// stockFinancialMainBusinessAPIName is the name of the fina_mainbz API, it also keys the
+// StockFinancialMainBusinessAPIName is the name of the fina_mainbz API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockFinancialMainBusinessAPIName = "fina_mainbz"
+const StockFinancialMainBusinessAPIName = "fina_mainbz"
 
 // StockFinancialMainBusinessType is the way the main business is broken down.
 type StockFinancialMainBusinessType string
@@ -48,8 +48,8 @@ const (
 	StockFinancialMainBusinessTypeSalesModel StockFinancialMainBusinessType = "S"
 )
 
-// stockFinancialMainBusinessTypes are the breakdown types accepted by the fina_mainbz API.
-var stockFinancialMainBusinessTypes = []StockFinancialMainBusinessType{
+// StockFinancialMainBusinessTypes are the breakdown types accepted by the fina_mainbz API.
+var StockFinancialMainBusinessTypes = []StockFinancialMainBusinessType{
 	StockFinancialMainBusinessTypeProduct,
 	StockFinancialMainBusinessTypeRegion,
 	StockFinancialMainBusinessTypeIndustry,
@@ -81,20 +81,20 @@ func (p *StockFinancialMainBusinessParams) validate() error {
 	if !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("fina_mainbz: invalid ts_code %q", p.TSCode)
 	}
-	if err := validateDate(stockFinancialMainBusinessAPIName, "period", p.Period); err != nil {
+	if err := validateDate(StockFinancialMainBusinessAPIName, "period", p.Period); err != nil {
 		return err
 	}
-	if p.Type != "" && !slices.Contains(stockFinancialMainBusinessTypes, p.Type) {
+	if p.Type != "" && !slices.Contains(StockFinancialMainBusinessTypes, p.Type) {
 		return fmt.Errorf("fina_mainbz: invalid type %q", p.Type)
 	}
-	if err := validateDate(stockFinancialMainBusinessAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(StockFinancialMainBusinessAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockFinancialMainBusinessAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(StockFinancialMainBusinessAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockFinancialMainBusinessFields, field) {
+		if !slices.Contains(StockFinancialMainBusinessFields, field) {
 			return fmt.Errorf("fina_mainbz: unknown field %q", field)
 		}
 	}
@@ -142,7 +142,7 @@ func (s *StockAPI) FinancialMainBusiness(ctx context.Context, params *StockFinan
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockFinancialMainBusinessAPIName,
+		APIName: StockFinancialMainBusinessAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

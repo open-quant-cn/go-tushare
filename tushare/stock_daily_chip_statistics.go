@@ -23,7 +23,7 @@ const (
 )
 
 // Values accepted by the cyq_perf API.
-var stockDailyChipStatisticsFields = []string{
+var StockDailyChipStatisticsFields = []string{
 	StockDailyChipStatisticsFieldTSCode,
 	StockDailyChipStatisticsFieldTradeDate,
 	StockDailyChipStatisticsFieldHisLow,
@@ -37,9 +37,9 @@ var stockDailyChipStatisticsFields = []string{
 	StockDailyChipStatisticsFieldWinnerRate,
 }
 
-// stockDailyChipStatisticsAPIName is the name of the cyq_perf API, it also keys the
+// StockDailyChipStatisticsAPIName is the name of the cyq_perf API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockDailyChipStatisticsAPIName = "cyq_perf"
+const StockDailyChipStatisticsAPIName = "cyq_perf"
 
 // stockDailyChipStatisticsPageSize is the number of rows of a page, the API returns at most
 // 6000 rows per call.
@@ -68,17 +68,17 @@ func (p *StockDailyChipStatisticsParams) validate() error {
 	if !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("cyq_perf: invalid ts_code %q", p.TSCode)
 	}
-	if err := validateDate(stockDailyChipStatisticsAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(StockDailyChipStatisticsAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockDailyChipStatisticsAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(StockDailyChipStatisticsAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockDailyChipStatisticsAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(StockDailyChipStatisticsAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockDailyChipStatisticsFields, field) {
+		if !slices.Contains(StockDailyChipStatisticsFields, field) {
 			return fmt.Errorf("cyq_perf: unknown field %q", field)
 		}
 	}
@@ -134,7 +134,7 @@ func (s *StockAPI) DailyChipStatistics(ctx context.Context, params *StockDailyCh
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName:  stockDailyChipStatisticsAPIName,
+		APIName:  StockDailyChipStatisticsAPIName,
 		Params:   &stockDailyChipStatisticsRequestParams{StockDailyChipStatisticsParams: params},
 		Fields:   strings.Join(params.Fields, ","),
 		Paginate: true,

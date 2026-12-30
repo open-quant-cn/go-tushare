@@ -114,7 +114,7 @@ func TestStockFinancialMainBusinessAllFields(t *testing.T) {
 
 	items, err := api.FinancialMainBusiness(context.Background(), &StockFinancialMainBusinessParams{
 		TSCode: "600000.SH",
-		Fields: stockFinancialMainBusinessFields,
+		Fields: StockFinancialMainBusinessFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

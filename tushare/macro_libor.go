@@ -21,7 +21,7 @@ const (
 )
 
 // Values accepted by the libor API.
-var liborFields = []string{
+var LiborFields = []string{
 	LIBORFieldDate,
 	LIBORFieldCurrType,
 	LIBORFieldOvernight,
@@ -33,9 +33,9 @@ var liborFields = []string{
 	LIBORFieldTwelveMonth,
 }
 
-// liborAPIName is the name of the libor API, it also keys the
+// LiborAPIName is the name of the libor API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const liborAPIName = "libor"
+const LiborAPIName = "libor"
 
 // LIBORCurrType is the currency of the Libor rates.
 type LIBORCurrType string
@@ -49,8 +49,8 @@ const (
 	LIBORCurrTypeCHF LIBORCurrType = "CHF"
 )
 
-// liborCurrTypes are the currencies accepted by the libor API.
-var liborCurrTypes = []LIBORCurrType{
+// LiborCurrTypes are the currencies accepted by the libor API.
+var LiborCurrTypes = []LIBORCurrType{
 	LIBORCurrTypeUSD,
 	LIBORCurrTypeEUR,
 	LIBORCurrTypeJPY,
@@ -75,20 +75,20 @@ type LIBORParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *LIBORParams) validate() error {
-	if err := validateDate(liborAPIName, "date", p.Date); err != nil {
+	if err := validateDate(LiborAPIName, "date", p.Date); err != nil {
 		return err
 	}
-	if err := validateDate(liborAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(LiborAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(liborAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(LiborAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
-	if p.CurrType != "" && !slices.Contains(liborCurrTypes, p.CurrType) {
+	if p.CurrType != "" && !slices.Contains(LiborCurrTypes, p.CurrType) {
 		return fmt.Errorf("libor: invalid curr_type %q", p.CurrType)
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(liborFields, field) {
+		if !slices.Contains(LiborFields, field) {
 			return fmt.Errorf("libor: unknown field %q", field)
 		}
 	}
@@ -130,7 +130,7 @@ func (s *MacroAPI) LIBOR(ctx context.Context, params *LIBORParams, opts ...*Requ
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: liborAPIName,
+		APIName: LiborAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

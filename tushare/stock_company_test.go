@@ -92,7 +92,7 @@ func TestStockCompanyAllFields(t *testing.T) {
 	})
 
 	items, err := api.Company(context.Background(), &StockCompanyParams{
-		Fields: stockCompanyFields,
+		Fields: StockCompanyFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

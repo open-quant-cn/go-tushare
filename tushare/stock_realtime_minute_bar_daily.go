@@ -22,7 +22,7 @@ const (
 
 // Values accepted by the rt_min_daily API.
 var (
-	stockRealtimeMinuteBarDailyFields = []string{
+	StockRealtimeMinuteBarDailyFields = []string{
 		StockRealtimeMinuteBarDailyFieldTSCode,
 		StockRealtimeMinuteBarDailyFieldFreq,
 		StockRealtimeMinuteBarDailyFieldTime,
@@ -35,9 +35,9 @@ var (
 	}
 )
 
-// stockRealtimeMinuteBarDailyAPIName is the name of the rt_min_daily API, it also keys the
+// StockRealtimeMinuteBarDailyAPIName is the name of the rt_min_daily API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockRealtimeMinuteBarDailyAPIName = "rt_min_daily"
+const StockRealtimeMinuteBarDailyAPIName = "rt_min_daily"
 
 // StockRealtimeMinuteBarDailyParams holds the input parameters of the
 // rt_min_daily API. Freq and TSCode are required.
@@ -55,14 +55,14 @@ func (p *StockRealtimeMinuteBarDailyParams) validate() error {
 	if p.Freq == "" {
 		return fmt.Errorf("rt_min_daily: freq is required")
 	}
-	if !slices.Contains(realtimeMinuteBarFreqs, p.Freq) {
+	if !slices.Contains(RealtimeMinuteBarFreqs, p.Freq) {
 		return fmt.Errorf("rt_min_daily: invalid freq %q", p.Freq)
 	}
 	if p.TSCode == "" {
 		return fmt.Errorf("rt_min_daily: ts_code is required")
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockRealtimeMinuteBarDailyFields, field) {
+		if !slices.Contains(StockRealtimeMinuteBarDailyFields, field) {
 			return fmt.Errorf("rt_min_daily: unknown field %q", field)
 		}
 	}
@@ -106,7 +106,7 @@ func (s *StockAPI) RealtimeMinuteBarDaily(ctx context.Context, params *StockReal
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockRealtimeMinuteBarDailyAPIName,
+		APIName: StockRealtimeMinuteBarDailyAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

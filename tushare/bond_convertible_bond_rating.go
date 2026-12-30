@@ -20,7 +20,7 @@ const (
 )
 
 // Values accepted by the cb_rating API.
-var convertibleBondRatingFields = []string{
+var ConvertibleBondRatingFields = []string{
 	ConvertibleBondRatingFieldTSCode,
 	ConvertibleBondRatingFieldAnnDate,
 	ConvertibleBondRatingFieldRatingDate,
@@ -31,9 +31,9 @@ var convertibleBondRatingFields = []string{
 	ConvertibleBondRatingFieldRatingOutlook,
 }
 
-// convertibleBondRatingAPIName is the name of the cb_rating API, it also keys the
+// ConvertibleBondRatingAPIName is the name of the cb_rating API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const convertibleBondRatingAPIName = "cb_rating"
+const ConvertibleBondRatingAPIName = "cb_rating"
 
 // ConvertibleBondRatingParams holds the input parameters of the cb_rating API.
 // TSCode is required.
@@ -53,7 +53,7 @@ func (p *ConvertibleBondRatingParams) validate() error {
 		return fmt.Errorf("cb_rating: invalid ts_code %q", p.TSCode)
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(convertibleBondRatingFields, field) {
+		if !slices.Contains(ConvertibleBondRatingFields, field) {
 			return fmt.Errorf("cb_rating: unknown field %q", field)
 		}
 	}
@@ -95,7 +95,7 @@ func (s *BondAPI) ConvertibleBondRating(ctx context.Context, params *Convertible
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: convertibleBondRatingAPIName,
+		APIName: ConvertibleBondRatingAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

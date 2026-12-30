@@ -19,7 +19,7 @@ const (
 )
 
 // Values accepted by the st API.
-var stockSTRiskFields = []string{
+var StockSTRiskFields = []string{
 	StockSTRiskFieldTSCode,
 	StockSTRiskFieldName,
 	StockSTRiskFieldPubDate,
@@ -29,9 +29,9 @@ var stockSTRiskFields = []string{
 	StockSTRiskFieldSTExplain,
 }
 
-// stockSTRiskAPIName is the name of the st API, it also keys the rate limit
+// StockSTRiskAPIName is the name of the st API, it also keys the rate limit
 // declared by the API in apiRateLimits.
-const stockSTRiskAPIName = "st"
+const StockSTRiskAPIName = "st"
 
 // StockSTRiskParams holds the input parameters of the st API.
 type StockSTRiskParams struct {
@@ -50,14 +50,14 @@ func (p *StockSTRiskParams) validate() error {
 	if p.TSCode != "" && !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("st: invalid ts_code %q", p.TSCode)
 	}
-	if err := validateDate(stockSTRiskAPIName, "pub_date", p.PubDate); err != nil {
+	if err := validateDate(StockSTRiskAPIName, "pub_date", p.PubDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockSTRiskAPIName, "imp_date", p.ImpDate); err != nil {
+	if err := validateDate(StockSTRiskAPIName, "imp_date", p.ImpDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockSTRiskFields, field) {
+		if !slices.Contains(StockSTRiskFields, field) {
 			return fmt.Errorf("st: unknown field %q", field)
 		}
 	}
@@ -100,7 +100,7 @@ func (s *StockAPI) STRisk(ctx context.Context, params *StockSTRiskParams, opts .
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockSTRiskAPIName,
+		APIName: StockSTRiskAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

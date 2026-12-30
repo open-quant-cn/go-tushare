@@ -25,7 +25,7 @@ const (
 )
 
 // Values accepted by the stk_weekly_monthly API.
-var stockPeriodicBarSnapshotFields = []string{
+var StockPeriodicBarSnapshotFields = []string{
 	StockPeriodicBarSnapshotFieldTSCode,
 	StockPeriodicBarSnapshotFieldTradeDate,
 	StockPeriodicBarSnapshotFieldEndDate,
@@ -41,9 +41,9 @@ var stockPeriodicBarSnapshotFields = []string{
 	StockPeriodicBarSnapshotFieldPctChg,
 }
 
-// stockPeriodicBarSnapshotAPIName is the name of the stk_weekly_monthly API,
+// StockPeriodicBarSnapshotAPIName is the name of the stk_weekly_monthly API,
 // it also keys the rate limit declared by the API in apiRateLimits.
-const stockPeriodicBarSnapshotAPIName = "stk_weekly_monthly"
+const StockPeriodicBarSnapshotAPIName = "stk_weekly_monthly"
 
 // StockPeriodicBarSnapshotParams holds the input parameters of the
 // stk_weekly_monthly API. Freq is required.
@@ -67,23 +67,23 @@ func (p *StockPeriodicBarSnapshotParams) validate() error {
 	if p.TSCode != "" && !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("stk_weekly_monthly: invalid ts_code %q", p.TSCode)
 	}
-	if err := validateDate(stockPeriodicBarSnapshotAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(StockPeriodicBarSnapshotAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockPeriodicBarSnapshotAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(StockPeriodicBarSnapshotAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockPeriodicBarSnapshotAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(StockPeriodicBarSnapshotAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	if p.Freq == "" {
 		return fmt.Errorf("stk_weekly_monthly: freq is required")
 	}
-	if !slices.Contains(stockPeriodicBarFreqs, p.Freq) {
+	if !slices.Contains(StockPeriodicBarFreqs, p.Freq) {
 		return fmt.Errorf("stk_weekly_monthly: invalid freq %q", p.Freq)
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockPeriodicBarSnapshotFields, field) {
+		if !slices.Contains(StockPeriodicBarSnapshotFields, field) {
 			return fmt.Errorf("stk_weekly_monthly: unknown field %q", field)
 		}
 	}
@@ -133,7 +133,7 @@ func (s *StockAPI) PeriodicBarSnapshot(ctx context.Context, params *StockPeriodi
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockPeriodicBarSnapshotAPIName,
+		APIName: StockPeriodicBarSnapshotAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

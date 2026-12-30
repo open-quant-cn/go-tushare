@@ -20,8 +20,8 @@ const (
 
 // Values accepted by the us_balancesheet API.
 var (
-	usBalanceSheetReportTypes = []USBalanceSheetReportType{USBalanceSheetReportTypeQ1, USBalanceSheetReportTypeQ2, USBalanceSheetReportTypeQ3, USBalanceSheetReportTypeQ4}
-	usBalanceSheetFields      = []string{
+	UsBalanceSheetReportTypes = []USBalanceSheetReportType{USBalanceSheetReportTypeQ1, USBalanceSheetReportTypeQ2, USBalanceSheetReportTypeQ3, USBalanceSheetReportTypeQ4}
+	UsBalanceSheetFields      = []string{
 		USBalanceSheetFieldTSCode,
 		USBalanceSheetFieldEndDate,
 		USBalanceSheetFieldIndType,
@@ -32,9 +32,9 @@ var (
 	}
 )
 
-// usBalanceSheetAPIName is the name of the us_balancesheet API, it also keys the
+// UsBalanceSheetAPIName is the name of the us_balancesheet API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const usBalanceSheetAPIName = "us_balancesheet"
+const UsBalanceSheetAPIName = "us_balancesheet"
 
 // USBalanceSheetReportType is the type of the report period.
 type USBalanceSheetReportType string
@@ -75,20 +75,20 @@ func (p *USBalanceSheetParams) validate() error {
 	if p.TSCode == "" {
 		return fmt.Errorf("us_balancesheet: ts_code is required")
 	}
-	if err := validateDate(usBalanceSheetAPIName, "period", p.Period); err != nil {
+	if err := validateDate(UsBalanceSheetAPIName, "period", p.Period); err != nil {
 		return err
 	}
-	if p.ReportType != "" && !slices.Contains(usBalanceSheetReportTypes, p.ReportType) {
+	if p.ReportType != "" && !slices.Contains(UsBalanceSheetReportTypes, p.ReportType) {
 		return fmt.Errorf("us_balancesheet: invalid report_type %q", p.ReportType)
 	}
-	if err := validateDate(usBalanceSheetAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(UsBalanceSheetAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(usBalanceSheetAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(UsBalanceSheetAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(usBalanceSheetFields, field) {
+		if !slices.Contains(UsBalanceSheetFields, field) {
 			return fmt.Errorf("us_balancesheet: unknown field %q", field)
 		}
 	}
@@ -129,7 +129,7 @@ func (s *StockAPI) USBalanceSheet(ctx context.Context, params *USBalanceSheetPar
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: usBalanceSheetAPIName,
+		APIName: UsBalanceSheetAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

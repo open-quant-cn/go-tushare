@@ -113,7 +113,7 @@ func TestStockDailyMarginEligibleSecurityAllFields(t *testing.T) {
 	items, err := api.DailyMarginEligibleSecurity(context.Background(), &StockDailyMarginEligibleSecurityParams{
 		TradeDate: "20240417",
 		Exchange:  ExchangeSSE,
-		Fields:    stockDailyMarginEligibleSecurityFields,
+		Fields:    StockDailyMarginEligibleSecurityFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

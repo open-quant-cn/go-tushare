@@ -36,7 +36,7 @@ const (
 
 // Values accepted by the us_fut_cot_tff API.
 var (
-	usFuturesOptionsPositionDetailFields = []string{
+	UsFuturesOptionsPositionDetailFields = []string{
 		USFuturesOptionsPositionDetailFieldTSCode,
 		USFuturesOptionsPositionDetailFieldReportDate,
 		USFuturesOptionsPositionDetailFieldReportType,
@@ -63,9 +63,9 @@ var (
 	}
 )
 
-// usFuturesOptionsPositionDetailAPIName is the name of the us_fut_cot_tff API, it also keys the
+// UsFuturesOptionsPositionDetailAPIName is the name of the us_fut_cot_tff API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const usFuturesOptionsPositionDetailAPIName = "us_fut_cot_tff"
+const UsFuturesOptionsPositionDetailAPIName = "us_fut_cot_tff"
 
 // USFuturesOptionsPositionDetailParams holds the input parameters of the
 // us_fut_cot_tff API. Every parameter is optional.
@@ -86,17 +86,17 @@ type USFuturesOptionsPositionDetailParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *USFuturesOptionsPositionDetailParams) validate() error {
-	if err := validateDate(usFuturesOptionsPositionDetailAPIName, "pub_date", p.PubDate); err != nil {
+	if err := validateDate(UsFuturesOptionsPositionDetailAPIName, "pub_date", p.PubDate); err != nil {
 		return err
 	}
-	if err := validateDate(usFuturesOptionsPositionDetailAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(UsFuturesOptionsPositionDetailAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(usFuturesOptionsPositionDetailAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(UsFuturesOptionsPositionDetailAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(usFuturesOptionsPositionDetailFields, field) {
+		if !slices.Contains(UsFuturesOptionsPositionDetailFields, field) {
 			return fmt.Errorf("us_fut_cot_tff: unknown field %q", field)
 		}
 	}
@@ -154,7 +154,7 @@ func (s *FuturesAPI) USFuturesOptionsPositionDetail(ctx context.Context, params 
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: usFuturesOptionsPositionDetailAPIName,
+		APIName: UsFuturesOptionsPositionDetailAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

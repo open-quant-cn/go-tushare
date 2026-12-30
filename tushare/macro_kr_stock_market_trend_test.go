@@ -107,7 +107,7 @@ func TestKRStockMarketTrendAllFields(t *testing.T) {
 
 	items, err := api.KRStockMarketTrend(context.Background(), &KRStockMarketTrendParams{
 		TradeDate: "20261103",
-		Fields:    krStockMarketTrendFields,
+		Fields:    KrStockMarketTrendFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

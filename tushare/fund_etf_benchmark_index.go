@@ -20,7 +20,7 @@ const (
 )
 
 // Values accepted by the etf_index API.
-var fundETFBenchmarkIndexFields = []string{
+var FundETFBenchmarkIndexFields = []string{
 	FundETFBenchmarkIndexFieldTSCode,
 	FundETFBenchmarkIndexFieldIndxName,
 	FundETFBenchmarkIndexFieldIndxCsname,
@@ -31,9 +31,9 @@ var fundETFBenchmarkIndexFields = []string{
 	FundETFBenchmarkIndexFieldAdjCircle,
 }
 
-// fundETFBenchmarkIndexAPIName is the name of the etf_index API, it also keys the
+// FundETFBenchmarkIndexAPIName is the name of the etf_index API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const fundETFBenchmarkIndexAPIName = "etf_index"
+const FundETFBenchmarkIndexAPIName = "etf_index"
 
 // FundETFBenchmarkIndexParams holds the input parameters of the etf_index API.
 // Every parameter is optional.
@@ -50,14 +50,14 @@ type FundETFBenchmarkIndexParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *FundETFBenchmarkIndexParams) validate() error {
-	if err := validateDate(fundETFBenchmarkIndexAPIName, "pub_date", p.PubDate); err != nil {
+	if err := validateDate(FundETFBenchmarkIndexAPIName, "pub_date", p.PubDate); err != nil {
 		return err
 	}
-	if err := validateDate(fundETFBenchmarkIndexAPIName, "base_date", p.BaseDate); err != nil {
+	if err := validateDate(FundETFBenchmarkIndexAPIName, "base_date", p.BaseDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(fundETFBenchmarkIndexFields, field) {
+		if !slices.Contains(FundETFBenchmarkIndexFields, field) {
 			return fmt.Errorf("etf_index: unknown field %q", field)
 		}
 	}
@@ -98,7 +98,7 @@ func (s *FundAPI) ETFBenchmarkIndex(ctx context.Context, params *FundETFBenchmar
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: fundETFBenchmarkIndexAPIName,
+		APIName: FundETFBenchmarkIndexAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

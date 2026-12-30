@@ -108,7 +108,7 @@ func TestStockSharePledgeDetailAllFields(t *testing.T) {
 	})
 
 	items, err := api.SharePledgeDetail(context.Background(), &StockSharePledgeDetailParams{
-		Fields: stockSharePledgeDetailFields,
+		Fields: StockSharePledgeDetailFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

@@ -135,7 +135,7 @@ func TestIndexWeeklyBarAllFields(t *testing.T) {
 
 	items, err := api.WeeklyBar(context.Background(), &IndexWeeklyBarParams{
 		TSCode: "000001.SH",
-		Fields: indexWeeklyBarFields,
+		Fields: IndexWeeklyBarFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

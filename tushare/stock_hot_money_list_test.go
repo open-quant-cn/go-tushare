@@ -96,7 +96,7 @@ func TestStockHotMoneyListAllFields(t *testing.T) {
 
 	items, err := api.HotMoneyList(context.Background(), &StockHotMoneyListParams{
 		Name:   "章盟主",
-		Fields: stockHotMoneyListFields,
+		Fields: StockHotMoneyListFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

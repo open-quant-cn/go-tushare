@@ -35,9 +35,9 @@ const (
 
 // Values accepted by the opt_undl API.
 var (
-	optionProductStatuses  = []OptionProductStatus{OptionProductStatusNormal, OptionProductStatusSuspended, OptionProductStatusTerminated}
-	optionProductExchanges = []Exchange{ExchangeSSE, ExchangeSZSE, ExchangeCZCE, ExchangeSHFE, ExchangeDCE, ExchangeCFFEX}
-	optionProductFields    = []string{
+	OptionProductStatuses  = []OptionProductStatus{OptionProductStatusNormal, OptionProductStatusSuspended, OptionProductStatusTerminated}
+	OptionProductExchanges = []Exchange{ExchangeSSE, ExchangeSZSE, ExchangeCZCE, ExchangeSHFE, ExchangeDCE, ExchangeCFFEX}
+	OptionProductFields    = []string{
 		OptionProductFieldTSCode,
 		OptionProductFieldUndlCode,
 		OptionProductFieldUlaCode,
@@ -63,9 +63,9 @@ var (
 	}
 )
 
-// optionProductAPIName is the name of the opt_undl API, it also keys the
+// OptionProductAPIName is the name of the opt_undl API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const optionProductAPIName = "opt_undl"
+const OptionProductAPIName = "opt_undl"
 
 // OptionProductStatus is the listing status of an option product.
 type OptionProductStatus string
@@ -95,14 +95,14 @@ type OptionProductParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *OptionProductParams) validate() error {
-	if p.OptStatus != "" && !slices.Contains(optionProductStatuses, p.OptStatus) {
+	if p.OptStatus != "" && !slices.Contains(OptionProductStatuses, p.OptStatus) {
 		return fmt.Errorf("opt_undl: invalid opt_status %q", p.OptStatus)
 	}
-	if p.Exchange != "" && !slices.Contains(optionProductExchanges, p.Exchange) {
+	if p.Exchange != "" && !slices.Contains(OptionProductExchanges, p.Exchange) {
 		return fmt.Errorf("opt_undl: invalid exchange %q", p.Exchange)
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(optionProductFields, field) {
+		if !slices.Contains(OptionProductFields, field) {
 			return fmt.Errorf("opt_undl: unknown field %q", field)
 		}
 	}
@@ -159,7 +159,7 @@ func (s *OptionsAPI) OptionProduct(ctx context.Context, params *OptionProductPar
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: optionProductAPIName,
+		APIName: OptionProductAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

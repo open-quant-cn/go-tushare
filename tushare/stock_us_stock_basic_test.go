@@ -114,7 +114,7 @@ func TestUSStockBasicAllFields(t *testing.T) {
 
 	items, err := api.USStockBasic(context.Background(), &USStockBasicParams{
 		TSCode: "ZBRA",
-		Fields: usStockBasicFields,
+		Fields: UsStockBasicFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

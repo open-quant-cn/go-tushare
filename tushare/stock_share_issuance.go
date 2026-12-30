@@ -81,7 +81,7 @@ const (
 )
 
 // Values accepted by the stk_seasoned API.
-var stockShareIssuanceFields = []string{
+var StockShareIssuanceFields = []string{
 	StockShareIssuanceFieldTSCode,
 	StockShareIssuanceFieldAnnDate,
 	StockShareIssuanceFieldFirstAnnDate,
@@ -153,9 +153,9 @@ var stockShareIssuanceFields = []string{
 	StockShareIssuanceFieldUpdateFlag,
 }
 
-// stockShareIssuanceAPIName is the name of the stk_seasoned API, it also keys the
+// StockShareIssuanceAPIName is the name of the stk_seasoned API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockShareIssuanceAPIName = "stk_seasoned"
+const StockShareIssuanceAPIName = "stk_seasoned"
 
 // StockShareIssuanceParams holds the input parameters of the stk_seasoned API.
 // Every parameter is optional.
@@ -177,17 +177,17 @@ func (p *StockShareIssuanceParams) validate() error {
 	if p.TSCode != "" && !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("stk_seasoned: invalid ts_code %q", p.TSCode)
 	}
-	if err := validateDate(stockShareIssuanceAPIName, "ann_date", p.AnnDate); err != nil {
+	if err := validateDate(StockShareIssuanceAPIName, "ann_date", p.AnnDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockShareIssuanceAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(StockShareIssuanceAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockShareIssuanceAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(StockShareIssuanceAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockShareIssuanceFields, field) {
+		if !slices.Contains(StockShareIssuanceFields, field) {
 			return fmt.Errorf("stk_seasoned: unknown field %q", field)
 		}
 	}
@@ -292,7 +292,7 @@ func (s *StockAPI) ShareIssuance(ctx context.Context, params *StockShareIssuance
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockShareIssuanceAPIName,
+		APIName: StockShareIssuanceAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

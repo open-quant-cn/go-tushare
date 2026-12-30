@@ -27,7 +27,7 @@ const (
 )
 
 // Values accepted by the cb_daily API.
-var convertibleBondDailyBarFields = []string{
+var ConvertibleBondDailyBarFields = []string{
 	ConvertibleBondDailyBarFieldTSCode,
 	ConvertibleBondDailyBarFieldTradeDate,
 	ConvertibleBondDailyBarFieldPreClose,
@@ -45,9 +45,9 @@ var convertibleBondDailyBarFields = []string{
 	ConvertibleBondDailyBarFieldCbOverRate,
 }
 
-// convertibleBondDailyBarAPIName is the name of the cb_daily API, it also keys the
+// ConvertibleBondDailyBarAPIName is the name of the cb_daily API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const convertibleBondDailyBarAPIName = "cb_daily"
+const ConvertibleBondDailyBarAPIName = "cb_daily"
 
 // ConvertibleBondDailyBarParams holds the input parameters of the cb_daily API.
 // Every parameter is optional.
@@ -69,17 +69,17 @@ func (p *ConvertibleBondDailyBarParams) validate() error {
 	if p.TSCode != "" && !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("cb_daily: invalid ts_code %q", p.TSCode)
 	}
-	if err := validateDate(convertibleBondDailyBarAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(ConvertibleBondDailyBarAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(convertibleBondDailyBarAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(ConvertibleBondDailyBarAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(convertibleBondDailyBarAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(ConvertibleBondDailyBarAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(convertibleBondDailyBarFields, field) {
+		if !slices.Contains(ConvertibleBondDailyBarFields, field) {
 			return fmt.Errorf("cb_daily: unknown field %q", field)
 		}
 	}
@@ -127,7 +127,7 @@ func (s *BondAPI) ConvertibleBondDailyBar(ctx context.Context, params *Convertib
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: convertibleBondDailyBarAPIName,
+		APIName: ConvertibleBondDailyBarAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

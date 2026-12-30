@@ -16,16 +16,16 @@ const (
 )
 
 // Values accepted by the stk_holdernumber API.
-var stockShareholderCountFields = []string{
+var StockShareholderCountFields = []string{
 	StockShareholderCountFieldTSCode,
 	StockShareholderCountFieldAnnDate,
 	StockShareholderCountFieldEndDate,
 	StockShareholderCountFieldHolderNum,
 }
 
-// stockShareholderCountAPIName is the name of the stk_holdernumber API, it also keys the
+// StockShareholderCountAPIName is the name of the stk_holdernumber API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockShareholderCountAPIName = "stk_holdernumber"
+const StockShareholderCountAPIName = "stk_holdernumber"
 
 // StockShareholderCountParams holds the input parameters of the stk_holdernumber API.
 // Every parameter is optional.
@@ -49,20 +49,20 @@ func (p *StockShareholderCountParams) validate() error {
 	if p.TSCode != "" && !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("stk_holdernumber: invalid ts_code %q", p.TSCode)
 	}
-	if err := validateDate(stockShareholderCountAPIName, "ann_date", p.AnnDate); err != nil {
+	if err := validateDate(StockShareholderCountAPIName, "ann_date", p.AnnDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockShareholderCountAPIName, "enddate", p.CutoffDate); err != nil {
+	if err := validateDate(StockShareholderCountAPIName, "enddate", p.CutoffDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockShareholderCountAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(StockShareholderCountAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockShareholderCountAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(StockShareholderCountAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockShareholderCountFields, field) {
+		if !slices.Contains(StockShareholderCountFields, field) {
 			return fmt.Errorf("stk_holdernumber: unknown field %q", field)
 		}
 	}
@@ -102,7 +102,7 @@ func (s *StockAPI) ShareholderCount(ctx context.Context, params *StockShareholde
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockShareholderCountAPIName,
+		APIName: StockShareholderCountAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

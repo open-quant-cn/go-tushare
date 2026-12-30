@@ -729,19 +729,19 @@ type rateLimitTier struct {
 var apiRateLimits = map[string][]rateLimitTier{
 	// stock_basic allows 50 requests per minute, see
 	// https://tushare.pro/document/2?doc_id=25.
-	stockBasicAPIName: {
+	StockBasicAPIName: {
 		{limit: RateLimitConfig{RequestsPerMinute: 50}},
 	},
 	// daily allows 50 requests per minute with 120 points and 500 with 5000
 	// points, see https://tushare.pro/document/2?doc_id=27.
-	stockDailyBarAPIName: {
+	StockDailyBarAPIName: {
 		{limit: RateLimitConfig{RequestsPerMinute: 50}},
 		{minPoints: 5000, limit: RateLimitConfig{RequestsPerMinute: 500}},
 	},
 	// report_rc allows 10 requests per day with 2000 points, 100000 with 8000
 	// points and no daily limit with 10000 points, it documents no requests
 	// per minute, see https://tushare.pro/document/2?doc_id=292.
-	stockAnalystEarningsForecastAPIName: {
+	StockAnalystEarningsForecastAPIName: {
 		{limit: RateLimitConfig{RequestsPerDay: 10}},
 		{minPoints: 8000, limit: RateLimitConfig{RequestsPerDay: 100000}},
 		{minPoints: 10000, limit: RateLimitConfig{}},
@@ -749,14 +749,14 @@ var apiRateLimits = map[string][]rateLimitTier{
 	// cyq_perf allows 20000 requests per day with 5000 points, 200000 with
 	// 10000 points and no daily limit with 15000 points, it documents no
 	// requests per minute, see https://tushare.pro/document/2?doc_id=293.
-	stockDailyChipStatisticsAPIName: {
+	StockDailyChipStatisticsAPIName: {
 		{limit: RateLimitConfig{RequestsPerDay: 20000}},
 		{minPoints: 10000, limit: RateLimitConfig{RequestsPerDay: 200000}},
 		{minPoints: 15000, limit: RateLimitConfig{}},
 	},
 	// stk_holdernumber allows 200 requests per minute with the base points, see
 	// https://tushare.pro/document/2?doc_id=166.
-	stockShareholderCountAPIName: {
+	StockShareholderCountAPIName: {
 		{limit: RateLimitConfig{RequestsPerMinute: 200}},
 	},
 	// cyq_chips allows 200 requests per minute and 20000 requests per day with
@@ -765,99 +765,99 @@ var apiRateLimits = map[string][]rateLimitTier{
 	// https://tushare.pro/document/2?doc_id=294.
 	// The higher tiers document no requests per minute, 200 is kept so that a
 	// higher tier does not drop to the base rate limit of the client.
-	stockDailyChipDistributionAPIName: {
+	StockDailyChipDistributionAPIName: {
 		{limit: RateLimitConfig{RequestsPerMinute: 200, RequestsPerDay: 20000}},
 		{minPoints: 10000, limit: RateLimitConfig{RequestsPerMinute: 200, RequestsPerDay: 200000}},
 		{minPoints: 15000, limit: RateLimitConfig{RequestsPerMinute: 200}},
 	},
 	// slb_len allows 200 requests per minute with 2000 points, see
 	// https://tushare.pro/document/2?doc_id=331.
-	stockDailyMarginRefinancingSummaryAPIName: {
+	StockDailyMarginRefinancingSummaryAPIName: {
 		{limit: RateLimitConfig{RequestsPerMinute: 200}},
 	},
 	// limit_list_d allows 200 requests per minute and 10000 requests per day
 	// with 5000 points, 500 requests per minute and no daily limit with 8000
 	// points, see https://tushare.pro/document/2?doc_id=298.
-	stockDailyPriceLimitListAPIName: {
+	StockDailyPriceLimitListAPIName: {
 		{limit: RateLimitConfig{RequestsPerMinute: 200, RequestsPerDay: 10000}},
 		{minPoints: 8000, limit: RateLimitConfig{RequestsPerMinute: 500}},
 	},
 	// kpl_list allows 200 requests per minute and 10000 requests per day with
 	// 5000 points, 500 requests per minute and no daily limit with 8000
 	// points, see https://tushare.pro/document/2?doc_id=347.
-	stockDailyPriceLimitListKPLAPIName: {
+	StockDailyPriceLimitListKPLAPIName: {
 		{limit: RateLimitConfig{RequestsPerMinute: 200, RequestsPerDay: 10000}},
 		{minPoints: 8000, limit: RateLimitConfig{RequestsPerMinute: 500}},
 	},
 	// limit_list_ths allows 500 requests per minute with 8000 points, see
 	// https://tushare.pro/document/2?doc_id=355.
-	stockDailyPriceLimitListTHSAPIName: {
+	StockDailyPriceLimitListTHSAPIName: {
 		{limit: RateLimitConfig{RequestsPerMinute: 500}},
 	},
 	// limit_step allows 500 requests per minute with 8000 points, see
 	// https://tushare.pro/document/2?doc_id=356.
-	stockDailyPriceLimitUpLadderAPIName: {
+	StockDailyPriceLimitUpLadderAPIName: {
 		{limit: RateLimitConfig{RequestsPerMinute: 500}},
 	},
 	// limit_cpt_list allows 500 requests per minute with 8000 points, see
 	// https://tushare.pro/document/2?doc_id=357.
-	stockDailyPriceLimitUpSectorListAPIName: {
+	StockDailyPriceLimitUpSectorListAPIName: {
 		{limit: RateLimitConfig{RequestsPerMinute: 500}},
 	},
 	// ths_member allows 200 requests per minute with 6000 points, see
 	// https://tushare.pro/document/2?doc_id=261.
-	stockSectorMemberTHSAPIName: {
+	StockSectorMemberTHSAPIName: {
 		{limit: RateLimitConfig{RequestsPerMinute: 200}},
 	},
 	// etf_basic documents no requests per minute with 5000 points and allows
 	// 500 with 8000 points, see https://tushare.pro/document/2?doc_id=385.
-	fundETFBasicAPIName: {
+	FundETFBasicAPIName: {
 		{limit: RateLimitConfig{}},
 		{minPoints: 8000, limit: RateLimitConfig{RequestsPerMinute: 500}},
 	},
 	// fund_portfolio allows 200 requests per minute with 5000 points and 500 with
 	// 8000 points, see https://tushare.pro/document/2?doc_id=121.
-	fundHoldingAPIName: {
+	FundHoldingAPIName: {
 		{limit: RateLimitConfig{RequestsPerMinute: 200}},
 		{minPoints: 8000, limit: RateLimitConfig{RequestsPerMinute: 500}},
 	},
 	// cb_factor_pro allows 500 requests per minute with 8000 points, see
 	// https://tushare.pro/document/2?doc_id=392.
-	convertibleBondDailyTechnicalFactorsAPIName: {
+	ConvertibleBondDailyTechnicalFactorsAPIName: {
 		{limit: RateLimitConfig{RequestsPerMinute: 500}},
 	},
 	// fund_factor_pro allows 30 requests per minute with 5000 points and 500 with
 	// 8000 points, see https://tushare.pro/document/2?doc_id=359.
-	fundProDailyTechFactorsAPIName: {
+	FundProDailyTechFactorsAPIName: {
 		{limit: RateLimitConfig{RequestsPerMinute: 30}},
 		{minPoints: 8000, limit: RateLimitConfig{RequestsPerMinute: 500}},
 	},
 	// idx_factor_pro allows 30 requests per minute with 5000 points and 500 with
 	// 8000 points, see https://tushare.pro/document/2?doc_id=358.
-	indexDailyTechnicalFactorsAPIName: {
+	IndexDailyTechnicalFactorsAPIName: {
 		{limit: RateLimitConfig{RequestsPerMinute: 30}},
 		{minPoints: 8000, limit: RateLimitConfig{RequestsPerMinute: 500}},
 	},
 	// idx_anns allows 50 requests per minute and 1000 requests per day, see
 	// https://tushare.pro/document/2?doc_id=460.
-	indexProviderAnnouncementAPIName: {
+	IndexProviderAnnouncementAPIName: {
 		{limit: RateLimitConfig{RequestsPerMinute: 50, RequestsPerDay: 1000}},
 	},
 	// shibor_lpr allows 500 requests per minute with 5000 points, the base
 	// points document no requests per minute and 50 are assumed, see
 	// https://tushare.pro/document/2?doc_id=151.
-	cnlprAPIName: {
+	CnlprAPIName: {
 		{limit: RateLimitConfig{RequestsPerMinute: 50}},
 		{minPoints: 5000, limit: RateLimitConfig{RequestsPerMinute: 500}},
 	},
 	// stk_mins allows 500 requests per minute and 300000 requests per day, see
 	// https://tushare.pro/document/2?doc_id=370.
-	stockMinuteBarAPIName: {
+	StockMinuteBarAPIName: {
 		{limit: RateLimitConfig{RequestsPerMinute: 500, RequestsPerDay: 300000}},
 	},
 	// rt_fut_min allows 500 requests per minute, see
 	// https://tushare.pro/document/2?doc_id=340.
-	futuresRealtimeMinuteBarAPIName: {
+	FuturesRealtimeMinuteBarAPIName: {
 		{limit: RateLimitConfig{RequestsPerMinute: 500}},
 	},
 }

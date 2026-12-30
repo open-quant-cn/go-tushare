@@ -29,9 +29,9 @@ const (
 
 // Values accepted by the fut_basic API.
 var (
-	futuresContractBasicExchanges = []Exchange{ExchangeCFFEX, ExchangeDCE, ExchangeCZCE, ExchangeSHFE, ExchangeINE, ExchangeGFEX}
-	futuresContractBasicFutTypes  = []FuturesContractBasicFutType{FuturesContractBasicFutTypeRegular, FuturesContractBasicFutTypeMainContinuous}
-	futuresContractBasicFields    = []string{
+	FuturesContractBasicExchanges = []Exchange{ExchangeCFFEX, ExchangeDCE, ExchangeCZCE, ExchangeSHFE, ExchangeINE, ExchangeGFEX}
+	FuturesContractBasicFutTypes  = []FuturesContractBasicFutType{FuturesContractBasicFutTypeRegular, FuturesContractBasicFutTypeMainContinuous}
+	FuturesContractBasicFields    = []string{
 		FuturesContractBasicFieldTSCode,
 		FuturesContractBasicFieldSymbol,
 		FuturesContractBasicFieldExchange,
@@ -51,9 +51,9 @@ var (
 	}
 )
 
-// futuresContractBasicAPIName is the name of the fut_basic API, it also keys the
+// FuturesContractBasicAPIName is the name of the fut_basic API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const futuresContractBasicAPIName = "fut_basic"
+const FuturesContractBasicAPIName = "fut_basic"
 
 // FuturesContractBasicFutType is the type of the futures contracts.
 type FuturesContractBasicFutType string
@@ -88,17 +88,17 @@ func (p *FuturesContractBasicParams) validate() error {
 	if p.Exchange == "" {
 		return fmt.Errorf("fut_basic: exchange is required")
 	}
-	if !slices.Contains(futuresContractBasicExchanges, p.Exchange) {
+	if !slices.Contains(FuturesContractBasicExchanges, p.Exchange) {
 		return fmt.Errorf("fut_basic: invalid exchange %q", p.Exchange)
 	}
-	if p.FutType != "" && !slices.Contains(futuresContractBasicFutTypes, p.FutType) {
+	if p.FutType != "" && !slices.Contains(FuturesContractBasicFutTypes, p.FutType) {
 		return fmt.Errorf("fut_basic: invalid fut_type %q", p.FutType)
 	}
-	if err := validateDate(futuresContractBasicAPIName, "list_date", p.ListDate); err != nil {
+	if err := validateDate(FuturesContractBasicAPIName, "list_date", p.ListDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(futuresContractBasicFields, field) {
+		if !slices.Contains(FuturesContractBasicFields, field) {
 			return fmt.Errorf("fut_basic: unknown field %q", field)
 		}
 	}
@@ -149,7 +149,7 @@ func (s *FuturesAPI) FuturesContractBasic(ctx context.Context, params *FuturesCo
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: futuresContractBasicAPIName,
+		APIName: FuturesContractBasicAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

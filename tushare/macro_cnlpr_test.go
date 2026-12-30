@@ -93,7 +93,7 @@ func TestCNLPRAllFields(t *testing.T) {
 
 	items, err := api.CNLPR(context.Background(), &CNLPRParams{
 		Date:   "20181130",
-		Fields: cnlprFields,
+		Fields: CnlprFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

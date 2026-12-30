@@ -16,16 +16,16 @@ const (
 )
 
 // Values accepted by the us_job_offers API.
-var usjoltsFields = []string{
+var UsjoltsFields = []string{
 	USJOLTSFieldTSDate,
 	USJOLTSFieldCategory,
 	USJOLTSFieldUnit,
 	USJOLTSFieldValue,
 }
 
-// usjoltsAPIName is the name of the us_job_offers API, it also keys the
+// UsjoltsAPIName is the name of the us_job_offers API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const usjoltsAPIName = "us_job_offers"
+const UsjoltsAPIName = "us_job_offers"
 
 // USJOLTSParams holds the input parameters of the us_job_offers API.
 // Every parameter is optional.
@@ -42,17 +42,17 @@ type USJOLTSParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *USJOLTSParams) validate() error {
-	if err := validateDate(usjoltsAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(UsjoltsAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(usjoltsAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(UsjoltsAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(usjoltsAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(UsjoltsAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(usjoltsFields, field) {
+		if !slices.Contains(UsjoltsFields, field) {
 			return fmt.Errorf("us_job_offers: unknown field %q", field)
 		}
 	}
@@ -90,7 +90,7 @@ func (s *MacroAPI) USJOLTS(ctx context.Context, params *USJOLTSParams, opts ...*
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: usjoltsAPIName,
+		APIName: UsjoltsAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

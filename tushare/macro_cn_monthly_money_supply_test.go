@@ -149,7 +149,7 @@ func TestCNMonthlyMoneySupplyAllFields(t *testing.T) {
 
 	items, err := api.CNMonthlyMoneySupply(context.Background(), &CNMonthlyMoneySupplyParams{
 		Month:  "202003",
-		Fields: cnMonthlyMoneySupplyFields,
+		Fields: CnMonthlyMoneySupplyFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

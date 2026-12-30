@@ -19,7 +19,7 @@ const (
 )
 
 // Values accepted by the kpl_concept_cons API.
-var stockConceptMemberKPLFields = []string{
+var StockConceptMemberKPLFields = []string{
 	StockConceptMemberKPLFieldTSCode,
 	StockConceptMemberKPLFieldName,
 	StockConceptMemberKPLFieldConName,
@@ -29,9 +29,9 @@ var stockConceptMemberKPLFields = []string{
 	StockConceptMemberKPLFieldHotNum,
 }
 
-// stockConceptMemberKPLAPIName is the name of the kpl_concept_cons API, it also keys the
+// StockConceptMemberKPLAPIName is the name of the kpl_concept_cons API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockConceptMemberKPLAPIName = "kpl_concept_cons"
+const StockConceptMemberKPLAPIName = "kpl_concept_cons"
 
 // StockConceptMemberKPLParams holds the input parameters of the kpl_concept_cons API.
 // Every parameter is optional.
@@ -48,14 +48,14 @@ type StockConceptMemberKPLParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *StockConceptMemberKPLParams) validate() error {
-	if err := validateDate(stockConceptMemberKPLAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(StockConceptMemberKPLAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
 	if p.ConCode != "" && !tsCodePattern.MatchString(p.ConCode) {
 		return fmt.Errorf("kpl_concept_cons: invalid con_code %q", p.ConCode)
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockConceptMemberKPLFields, field) {
+		if !slices.Contains(StockConceptMemberKPLFields, field) {
 			return fmt.Errorf("kpl_concept_cons: unknown field %q", field)
 		}
 	}
@@ -95,7 +95,7 @@ func (s *StockAPI) ConceptMemberKPL(ctx context.Context, params *StockConceptMem
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockConceptMemberKPLAPIName,
+		APIName: StockConceptMemberKPLAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

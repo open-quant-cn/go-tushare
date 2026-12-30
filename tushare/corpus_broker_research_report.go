@@ -23,8 +23,8 @@ const (
 
 // Values accepted by the research_report API.
 var (
-	brokerResearchReportTypes  = []BrokerResearchReportType{BrokerResearchReportTypeStock, BrokerResearchReportTypeIndustry}
-	brokerResearchReportFields = []string{
+	BrokerResearchReportTypes  = []BrokerResearchReportType{BrokerResearchReportTypeStock, BrokerResearchReportTypeIndustry}
+	BrokerResearchReportFields = []string{
 		BrokerResearchReportFieldTradeDate,
 		BrokerResearchReportFieldAbstr,
 		BrokerResearchReportFieldTitle,
@@ -38,9 +38,9 @@ var (
 	}
 )
 
-// brokerResearchReportAPIName is the name of the research_report API, it also keys the
+// BrokerResearchReportAPIName is the name of the research_report API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const brokerResearchReportAPIName = "research_report"
+const BrokerResearchReportAPIName = "research_report"
 
 // BrokerResearchReportType is the type of a research report.
 type BrokerResearchReportType string
@@ -76,20 +76,20 @@ type BrokerResearchReportParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *BrokerResearchReportParams) validate() error {
-	if err := validateDate(brokerResearchReportAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(BrokerResearchReportAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(brokerResearchReportAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(BrokerResearchReportAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(brokerResearchReportAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(BrokerResearchReportAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
-	if p.ReportType != "" && !slices.Contains(brokerResearchReportTypes, p.ReportType) {
+	if p.ReportType != "" && !slices.Contains(BrokerResearchReportTypes, p.ReportType) {
 		return fmt.Errorf("research_report: invalid report_type %q", p.ReportType)
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(brokerResearchReportFields, field) {
+		if !slices.Contains(BrokerResearchReportFields, field) {
 			return fmt.Errorf("research_report: unknown field %q", field)
 		}
 	}
@@ -134,7 +134,7 @@ func (s *CorpusAPI) BrokerResearchReport(ctx context.Context, params *BrokerRese
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: brokerResearchReportAPIName,
+		APIName: BrokerResearchReportAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

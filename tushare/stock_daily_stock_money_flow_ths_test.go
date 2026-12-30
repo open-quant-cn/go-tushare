@@ -114,7 +114,7 @@ func TestStockDailyStockMoneyFlowTHSAllFields(t *testing.T) {
 
 	items, err := api.DailyStockMoneyFlowTHS(context.Background(), &StockDailyStockMoneyFlowTHSParams{
 		TSCode: "600000.SH",
-		Fields: stockDailyStockMoneyFlowTHSFields,
+		Fields: StockDailyStockMoneyFlowTHSFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

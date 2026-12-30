@@ -25,7 +25,7 @@ const (
 
 // Values accepted by the opt_rank_org API.
 var (
-	optionDailyMemberRankingFields = []string{
+	OptionDailyMemberRankingFields = []string{
 		OptionDailyMemberRankingFieldTSCode,
 		OptionDailyMemberRankingFieldTradeDate,
 		OptionDailyMemberRankingFieldExchange,
@@ -41,9 +41,9 @@ var (
 	}
 )
 
-// optionDailyMemberRankingAPIName is the name of the opt_rank_org API, it also keys the
+// OptionDailyMemberRankingAPIName is the name of the opt_rank_org API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const optionDailyMemberRankingAPIName = "opt_rank_org"
+const OptionDailyMemberRankingAPIName = "opt_rank_org"
 
 // OptionDailyMemberRankingParams holds the input parameters of the
 // opt_rank_org API. Every parameter is optional.
@@ -64,17 +64,17 @@ type OptionDailyMemberRankingParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *OptionDailyMemberRankingParams) validate() error {
-	if err := validateDate(optionDailyMemberRankingAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(OptionDailyMemberRankingAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(optionDailyMemberRankingAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(OptionDailyMemberRankingAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(optionDailyMemberRankingAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(OptionDailyMemberRankingAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(optionDailyMemberRankingFields, field) {
+		if !slices.Contains(OptionDailyMemberRankingFields, field) {
 			return fmt.Errorf("opt_rank_org: unknown field %q", field)
 		}
 	}
@@ -120,7 +120,7 @@ func (s *OptionsAPI) OptionDailyMemberRanking(ctx context.Context, params *Optio
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: optionDailyMemberRankingAPIName,
+		APIName: OptionDailyMemberRankingAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

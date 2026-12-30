@@ -107,7 +107,7 @@ func TestUSRetailSalesMoMAllFields(t *testing.T) {
 
 	items, err := api.USRetailSalesMoM(context.Background(), &USRetailSalesMoMParams{
 		TradeDate: "20260901",
-		Fields:    usRetailSalesMoMFields,
+		Fields:    UsRetailSalesMoMFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

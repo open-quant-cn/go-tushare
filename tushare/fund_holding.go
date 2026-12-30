@@ -20,7 +20,7 @@ const (
 )
 
 // Values accepted by the fund_portfolio API.
-var fundHoldingFields = []string{
+var FundHoldingFields = []string{
 	FundHoldingFieldTSCode,
 	FundHoldingFieldAnnDate,
 	FundHoldingFieldEndDate,
@@ -31,9 +31,9 @@ var fundHoldingFields = []string{
 	FundHoldingFieldStkFloatRatio,
 }
 
-// fundHoldingAPIName is the name of the fund_portfolio API, it also keys the
+// FundHoldingAPIName is the name of the fund_portfolio API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const fundHoldingAPIName = "fund_portfolio"
+const FundHoldingAPIName = "fund_portfolio"
 
 // FundHoldingParams holds the input parameters of the fund_portfolio API.
 // One of TSCode, AnnDate and Period is required.
@@ -62,20 +62,20 @@ func (p *FundHoldingParams) validate() error {
 	if p.Symbol != "" && !tsCodePattern.MatchString(p.Symbol) {
 		return fmt.Errorf("fund_portfolio: invalid symbol %q", p.Symbol)
 	}
-	if err := validateDate(fundHoldingAPIName, "ann_date", p.AnnDate); err != nil {
+	if err := validateDate(FundHoldingAPIName, "ann_date", p.AnnDate); err != nil {
 		return err
 	}
-	if err := validateDate(fundHoldingAPIName, "period", p.Period); err != nil {
+	if err := validateDate(FundHoldingAPIName, "period", p.Period); err != nil {
 		return err
 	}
-	if err := validateDate(fundHoldingAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(FundHoldingAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(fundHoldingAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(FundHoldingAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(fundHoldingFields, field) {
+		if !slices.Contains(FundHoldingFields, field) {
 			return fmt.Errorf("fund_portfolio: unknown field %q", field)
 		}
 	}
@@ -118,7 +118,7 @@ func (s *FundAPI) Holding(ctx context.Context, params *FundHoldingParams, opts .
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: fundHoldingAPIName,
+		APIName: FundHoldingAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

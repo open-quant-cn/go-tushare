@@ -18,7 +18,7 @@ const (
 )
 
 // Values accepted by the slb_len API.
-var stockDailyMarginRefinancingSummaryFields = []string{
+var StockDailyMarginRefinancingSummaryFields = []string{
 	StockDailyMarginRefinancingSummaryFieldTradeDate,
 	StockDailyMarginRefinancingSummaryFieldOb,
 	StockDailyMarginRefinancingSummaryFieldAucAmount,
@@ -27,9 +27,9 @@ var stockDailyMarginRefinancingSummaryFields = []string{
 	StockDailyMarginRefinancingSummaryFieldCb,
 }
 
-// stockDailyMarginRefinancingSummaryAPIName is the name of the slb_len API, it also keys the
+// StockDailyMarginRefinancingSummaryAPIName is the name of the slb_len API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockDailyMarginRefinancingSummaryAPIName = "slb_len"
+const StockDailyMarginRefinancingSummaryAPIName = "slb_len"
 
 // StockDailyMarginRefinancingSummaryParams holds the input parameters of the slb_len API.
 // Every parameter is optional.
@@ -46,17 +46,17 @@ type StockDailyMarginRefinancingSummaryParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *StockDailyMarginRefinancingSummaryParams) validate() error {
-	if err := validateDate(stockDailyMarginRefinancingSummaryAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(StockDailyMarginRefinancingSummaryAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockDailyMarginRefinancingSummaryAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(StockDailyMarginRefinancingSummaryAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockDailyMarginRefinancingSummaryAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(StockDailyMarginRefinancingSummaryAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockDailyMarginRefinancingSummaryFields, field) {
+		if !slices.Contains(StockDailyMarginRefinancingSummaryFields, field) {
 			return fmt.Errorf("slb_len: unknown field %q", field)
 		}
 	}
@@ -97,7 +97,7 @@ func (s *StockAPI) DailyMarginRefinancingSummary(ctx context.Context, params *St
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockDailyMarginRefinancingSummaryAPIName,
+		APIName: StockDailyMarginRefinancingSummaryAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

@@ -14,14 +14,14 @@ const (
 )
 
 // Values accepted by the us_trltr API.
-var usTreasuryLongTermRealRateAverageFields = []string{
+var UsTreasuryLongTermRealRateAverageFields = []string{
 	USTreasuryLongTermRealRateAverageFieldDate,
 	USTreasuryLongTermRealRateAverageFieldLtrAvg,
 }
 
-// usTreasuryLongTermRealRateAverageAPIName is the name of the us_trltr API, it also keys the
+// UsTreasuryLongTermRealRateAverageAPIName is the name of the us_trltr API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const usTreasuryLongTermRealRateAverageAPIName = "us_trltr"
+const UsTreasuryLongTermRealRateAverageAPIName = "us_trltr"
 
 // USTreasuryLongTermRealRateAverageParams holds the input parameters of the us_trltr API.
 // Every parameter is optional.
@@ -38,17 +38,17 @@ type USTreasuryLongTermRealRateAverageParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *USTreasuryLongTermRealRateAverageParams) validate() error {
-	if err := validateDate(usTreasuryLongTermRealRateAverageAPIName, "date", p.Date); err != nil {
+	if err := validateDate(UsTreasuryLongTermRealRateAverageAPIName, "date", p.Date); err != nil {
 		return err
 	}
-	if err := validateDate(usTreasuryLongTermRealRateAverageAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(UsTreasuryLongTermRealRateAverageAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(usTreasuryLongTermRealRateAverageAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(UsTreasuryLongTermRealRateAverageAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(usTreasuryLongTermRealRateAverageFields, field) {
+		if !slices.Contains(UsTreasuryLongTermRealRateAverageFields, field) {
 			return fmt.Errorf("us_trltr: unknown field %q", field)
 		}
 	}
@@ -84,7 +84,7 @@ func (s *MacroAPI) USTreasuryLongTermRealRateAverage(ctx context.Context, params
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: usTreasuryLongTermRealRateAverageAPIName,
+		APIName: UsTreasuryLongTermRealRateAverageAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

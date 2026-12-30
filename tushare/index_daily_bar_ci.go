@@ -23,7 +23,7 @@ const (
 )
 
 // Values accepted by the ci_daily API.
-var indexDailyBarCIFields = []string{
+var IndexDailyBarCIFields = []string{
 	IndexDailyBarCIFieldTSCode,
 	IndexDailyBarCIFieldTradeDate,
 	IndexDailyBarCIFieldOpen,
@@ -37,9 +37,9 @@ var indexDailyBarCIFields = []string{
 	IndexDailyBarCIFieldAmount,
 }
 
-// indexDailyBarCIAPIName is the name of the ci_daily API, it also keys the
+// IndexDailyBarCIAPIName is the name of the ci_daily API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const indexDailyBarCIAPIName = "ci_daily"
+const IndexDailyBarCIAPIName = "ci_daily"
 
 // IndexDailyBarCIParams holds the input parameters of the ci_daily API.
 // Every parameter is optional.
@@ -58,17 +58,17 @@ type IndexDailyBarCIParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *IndexDailyBarCIParams) validate() error {
-	if err := validateDate(indexDailyBarCIAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(IndexDailyBarCIAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(indexDailyBarCIAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(IndexDailyBarCIAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(indexDailyBarCIAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(IndexDailyBarCIAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(indexDailyBarCIFields, field) {
+		if !slices.Contains(IndexDailyBarCIFields, field) {
 			return fmt.Errorf("ci_daily: unknown field %q", field)
 		}
 	}
@@ -112,7 +112,7 @@ func (s *IndexAPI) DailyBarCI(ctx context.Context, params *IndexDailyBarCIParams
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: indexDailyBarCIAPIName,
+		APIName: IndexDailyBarCIAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

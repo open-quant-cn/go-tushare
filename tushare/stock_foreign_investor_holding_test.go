@@ -108,7 +108,7 @@ func TestStockForeignInvestorHoldingAllFields(t *testing.T) {
 	})
 
 	items, err := api.ForeignInvestorHolding(context.Background(), &StockForeignInvestorHoldingParams{
-		Fields: stockForeignInvestorHoldingFields,
+		Fields: StockForeignInvestorHoldingFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

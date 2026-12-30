@@ -21,7 +21,7 @@ const (
 )
 
 // Values accepted by the cn_gdp API.
-var cngdpFields = []string{
+var CngdpFields = []string{
 	CNGDPFieldQuarter,
 	CNGDPFieldGdp,
 	CNGDPFieldGdpYoy,
@@ -33,9 +33,9 @@ var cngdpFields = []string{
 	CNGDPFieldTiYoy,
 }
 
-// cngdpAPIName is the name of the cn_gdp API, it also keys the
+// CngdpAPIName is the name of the cn_gdp API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const cngdpAPIName = "cn_gdp"
+const CngdpAPIName = "cn_gdp"
 
 // CNGDPParams holds the input parameters of the cn_gdp API.
 // Every parameter is optional.
@@ -53,7 +53,7 @@ type CNGDPParams struct {
 // validate checks the parameters against the values accepted by the API.
 func (p *CNGDPParams) validate() error {
 	for _, field := range p.Fields {
-		if !slices.Contains(cngdpFields, field) {
+		if !slices.Contains(CngdpFields, field) {
 			return fmt.Errorf("cn_gdp: unknown field %q", field)
 		}
 	}
@@ -97,7 +97,7 @@ func (s *MacroAPI) CNGDP(ctx context.Context, params *CNGDPParams, opts ...*Requ
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: cngdpAPIName,
+		APIName: CngdpAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

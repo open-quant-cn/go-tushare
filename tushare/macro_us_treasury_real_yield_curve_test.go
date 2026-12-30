@@ -121,7 +121,7 @@ func TestUSTreasuryRealYieldCurveAllFields(t *testing.T) {
 
 	items, err := api.USTreasuryRealYieldCurve(context.Background(), &USTreasuryRealYieldCurveParams{
 		Date:   "20200327",
-		Fields: usTreasuryRealYieldCurveFields,
+		Fields: UsTreasuryRealYieldCurveFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

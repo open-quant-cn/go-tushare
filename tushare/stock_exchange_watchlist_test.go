@@ -108,7 +108,7 @@ func TestStockExchangeWatchlistAllFields(t *testing.T) {
 	})
 
 	items, err := api.ExchangeWatchlist(context.Background(), &StockExchangeWatchlistParams{
-		Fields: stockExchangeWatchlistFields,
+		Fields: StockExchangeWatchlistFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

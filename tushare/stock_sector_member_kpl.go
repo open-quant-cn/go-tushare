@@ -16,16 +16,16 @@ const (
 )
 
 // Values accepted by the kpl_member API.
-var stockSectorMemberKPLFields = []string{
+var StockSectorMemberKPLFields = []string{
 	StockSectorMemberKPLFieldTSCode,
 	StockSectorMemberKPLFieldPlateName,
 	StockSectorMemberKPLFieldConCode,
 	StockSectorMemberKPLFieldTradeDate,
 }
 
-// stockSectorMemberKPLAPIName is the name of the kpl_member API, it also keys the
+// StockSectorMemberKPLAPIName is the name of the kpl_member API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockSectorMemberKPLAPIName = "kpl_member"
+const StockSectorMemberKPLAPIName = "kpl_member"
 
 // StockSectorMemberKPLParams holds the input parameters of the kpl_member API.
 // Every parameter is optional.
@@ -49,17 +49,17 @@ func (p *StockSectorMemberKPLParams) validate() error {
 	if p.ConCode != "" && !tsCodePattern.MatchString(p.ConCode) {
 		return fmt.Errorf("kpl_member: invalid con_code %q", p.ConCode)
 	}
-	if err := validateDate(stockSectorMemberKPLAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(StockSectorMemberKPLAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockSectorMemberKPLAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(StockSectorMemberKPLAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockSectorMemberKPLAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(StockSectorMemberKPLAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockSectorMemberKPLFields, field) {
+		if !slices.Contains(StockSectorMemberKPLFields, field) {
 			return fmt.Errorf("kpl_member: unknown field %q", field)
 		}
 	}
@@ -97,7 +97,7 @@ func (s *StockAPI) SectorMemberKPL(ctx context.Context, params *StockSectorMembe
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockSectorMemberKPLAPIName,
+		APIName: StockSectorMemberKPLAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

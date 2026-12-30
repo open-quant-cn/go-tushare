@@ -121,7 +121,7 @@ func TestIndexDailyBarAllFields(t *testing.T) {
 
 	items, err := api.DailyBar(context.Background(), &IndexDailyBarParams{
 		TSCode: "399300.SZ",
-		Fields: indexDailyBarFields,
+		Fields: IndexDailyBarFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

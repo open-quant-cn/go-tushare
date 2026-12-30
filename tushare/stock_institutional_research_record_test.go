@@ -114,7 +114,7 @@ func TestStockInstitutionalResearchRecordAllFields(t *testing.T) {
 
 	items, err := api.InstitutionalResearchRecord(context.Background(), &StockInstitutionalResearchRecordParams{
 		TSCode: "002223.SZ",
-		Fields: stockInstitutionalResearchRecordFields,
+		Fields: StockInstitutionalResearchRecordFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

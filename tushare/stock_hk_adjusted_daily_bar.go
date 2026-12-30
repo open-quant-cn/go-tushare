@@ -31,7 +31,7 @@ const (
 
 // Values accepted by the hk_daily_adj API.
 var (
-	hkAdjustedDailyBarFields = []string{
+	HkAdjustedDailyBarFields = []string{
 		HKAdjustedDailyBarFieldTSCode,
 		HKAdjustedDailyBarFieldTradeDate,
 		HKAdjustedDailyBarFieldClose,
@@ -53,9 +53,9 @@ var (
 	}
 )
 
-// hkAdjustedDailyBarAPIName is the name of the hk_daily_adj API, it also keys the
+// HkAdjustedDailyBarAPIName is the name of the hk_daily_adj API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const hkAdjustedDailyBarAPIName = "hk_daily_adj"
+const HkAdjustedDailyBarAPIName = "hk_daily_adj"
 
 // HKAdjustedDailyBarParams holds the input parameters of the hk_daily_adj
 // API. Every parameter is optional.
@@ -74,17 +74,17 @@ type HKAdjustedDailyBarParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *HKAdjustedDailyBarParams) validate() error {
-	if err := validateDate(hkAdjustedDailyBarAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(HkAdjustedDailyBarAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(hkAdjustedDailyBarAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(HkAdjustedDailyBarAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(hkAdjustedDailyBarAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(HkAdjustedDailyBarAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(hkAdjustedDailyBarFields, field) {
+		if !slices.Contains(HkAdjustedDailyBarFields, field) {
 			return fmt.Errorf("hk_daily_adj: unknown field %q", field)
 		}
 	}
@@ -140,7 +140,7 @@ func (s *StockAPI) HKAdjustedDailyBar(ctx context.Context, params *HKAdjustedDai
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: hkAdjustedDailyBarAPIName,
+		APIName: HkAdjustedDailyBarAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

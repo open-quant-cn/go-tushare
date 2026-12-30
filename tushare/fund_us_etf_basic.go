@@ -39,7 +39,7 @@ const (
 )
 
 // Values accepted by the us_etf_basic API.
-var fundUSETFBasicFields = []string{
+var FundUSETFBasicFields = []string{
 	FundUSETFBasicFieldTSCode,
 	FundUSETFBasicFieldName,
 	FundUSETFBasicFieldEnname,
@@ -69,9 +69,9 @@ var fundUSETFBasicFields = []string{
 	FundUSETFBasicFieldFundDesc,
 }
 
-// fundUSETFBasicAPIName is the name of the us_etf_basic API, it also keys the
+// FundUSETFBasicAPIName is the name of the us_etf_basic API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const fundUSETFBasicAPIName = "us_etf_basic"
+const FundUSETFBasicAPIName = "us_etf_basic"
 
 // FundUSETFBasicListStatus is the listing status of a US ETF.
 type FundUSETFBasicListStatus string
@@ -83,8 +83,8 @@ const (
 	FundUSETFBasicListStatusPending  FundUSETFBasicListStatus = "P"
 )
 
-// fundUSETFBasicListStatuses are the listing statuses accepted by the us_etf_basic API.
-var fundUSETFBasicListStatuses = []FundUSETFBasicListStatus{
+// FundUSETFBasicListStatuses are the listing statuses accepted by the us_etf_basic API.
+var FundUSETFBasicListStatuses = []FundUSETFBasicListStatus{
 	FundUSETFBasicListStatusListed,
 	FundUSETFBasicListStatusDelisted,
 	FundUSETFBasicListStatusPending,
@@ -102,8 +102,8 @@ const (
 	FundUSETFBasicExchangeOTC      FundUSETFBasicExchange = "OTC"
 )
 
-// fundUSETFBasicExchanges are the exchanges accepted by the us_etf_basic API.
-var fundUSETFBasicExchanges = []FundUSETFBasicExchange{
+// FundUSETFBasicExchanges are the exchanges accepted by the us_etf_basic API.
+var FundUSETFBasicExchanges = []FundUSETFBasicExchange{
 	FundUSETFBasicExchangeNASDAQ,
 	FundUSETFBasicExchangeNYSE,
 	FundUSETFBasicExchangeNYSEARCA,
@@ -130,17 +130,17 @@ type FundUSETFBasicParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *FundUSETFBasicParams) validate() error {
-	if err := validateDate(fundUSETFBasicAPIName, "list_date", p.ListDate); err != nil {
+	if err := validateDate(FundUSETFBasicAPIName, "list_date", p.ListDate); err != nil {
 		return err
 	}
-	if p.ListStatus != "" && !slices.Contains(fundUSETFBasicListStatuses, p.ListStatus) {
+	if p.ListStatus != "" && !slices.Contains(FundUSETFBasicListStatuses, p.ListStatus) {
 		return fmt.Errorf("us_etf_basic: invalid list_status %q", p.ListStatus)
 	}
-	if p.Exchange != "" && !slices.Contains(fundUSETFBasicExchanges, p.Exchange) {
+	if p.Exchange != "" && !slices.Contains(FundUSETFBasicExchanges, p.Exchange) {
 		return fmt.Errorf("us_etf_basic: invalid exchange %q", p.Exchange)
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(fundUSETFBasicFields, field) {
+		if !slices.Contains(FundUSETFBasicFields, field) {
 			return fmt.Errorf("us_etf_basic: unknown field %q", field)
 		}
 	}
@@ -202,7 +202,7 @@ func (s *FundAPI) USETFBasic(ctx context.Context, params *FundUSETFBasicParams, 
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: fundUSETFBasicAPIName,
+		APIName: FundUSETFBasicAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

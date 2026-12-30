@@ -23,8 +23,8 @@ const (
 
 // Values accepted by the fut_holding API.
 var (
-	futuresDailyPositionRankingExchanges = []Exchange{ExchangeCFFEX, ExchangeDCE, ExchangeCZCE, ExchangeSHFE, ExchangeINE, ExchangeGFEX}
-	futuresDailyPositionRankingFields    = []string{
+	FuturesDailyPositionRankingExchanges = []Exchange{ExchangeCFFEX, ExchangeDCE, ExchangeCZCE, ExchangeSHFE, ExchangeINE, ExchangeGFEX}
+	FuturesDailyPositionRankingFields    = []string{
 		FuturesDailyPositionRankingFieldTradeDate,
 		FuturesDailyPositionRankingFieldSymbol,
 		FuturesDailyPositionRankingFieldBroker,
@@ -38,9 +38,9 @@ var (
 	}
 )
 
-// futuresDailyPositionRankingAPIName is the name of the fut_holding API, it also keys the
+// FuturesDailyPositionRankingAPIName is the name of the fut_holding API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const futuresDailyPositionRankingAPIName = "fut_holding"
+const FuturesDailyPositionRankingAPIName = "fut_holding"
 
 // FuturesDailyPositionRankingParams holds the input parameters of the
 // fut_holding API. One of TradeDate and Symbol is required.
@@ -64,20 +64,20 @@ func (p *FuturesDailyPositionRankingParams) validate() error {
 	if p.TradeDate == "" && p.Symbol == "" {
 		return fmt.Errorf("fut_holding: trade_date or symbol is required")
 	}
-	if err := validateDate(futuresDailyPositionRankingAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(FuturesDailyPositionRankingAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(futuresDailyPositionRankingAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(FuturesDailyPositionRankingAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(futuresDailyPositionRankingAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(FuturesDailyPositionRankingAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
-	if p.Exchange != "" && !slices.Contains(futuresDailyPositionRankingExchanges, p.Exchange) {
+	if p.Exchange != "" && !slices.Contains(FuturesDailyPositionRankingExchanges, p.Exchange) {
 		return fmt.Errorf("fut_holding: invalid exchange %q", p.Exchange)
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(futuresDailyPositionRankingFields, field) {
+		if !slices.Contains(FuturesDailyPositionRankingFields, field) {
 			return fmt.Errorf("fut_holding: unknown field %q", field)
 		}
 	}
@@ -123,7 +123,7 @@ func (s *FuturesAPI) FuturesDailyPositionRanking(ctx context.Context, params *Fu
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: futuresDailyPositionRankingAPIName,
+		APIName: FuturesDailyPositionRankingAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

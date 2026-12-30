@@ -17,7 +17,7 @@ const (
 )
 
 // Values accepted by the stk_alert API.
-var stockExchangeWatchlistFields = []string{
+var StockExchangeWatchlistFields = []string{
 	StockExchangeWatchlistFieldTSCode,
 	StockExchangeWatchlistFieldName,
 	StockExchangeWatchlistFieldStartDate,
@@ -25,9 +25,9 @@ var stockExchangeWatchlistFields = []string{
 	StockExchangeWatchlistFieldType,
 }
 
-// stockExchangeWatchlistAPIName is the name of the stk_alert API, it also keys the
+// StockExchangeWatchlistAPIName is the name of the stk_alert API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockExchangeWatchlistAPIName = "stk_alert"
+const StockExchangeWatchlistAPIName = "stk_alert"
 
 // StockExchangeWatchlistParams holds the input parameters of the stk_alert API.
 // Every parameter is optional.
@@ -49,17 +49,17 @@ func (p *StockExchangeWatchlistParams) validate() error {
 	if p.TSCode != "" && !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("stk_alert: invalid ts_code %q", p.TSCode)
 	}
-	if err := validateDate(stockExchangeWatchlistAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(StockExchangeWatchlistAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockExchangeWatchlistAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(StockExchangeWatchlistAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockExchangeWatchlistAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(StockExchangeWatchlistAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockExchangeWatchlistFields, field) {
+		if !slices.Contains(StockExchangeWatchlistFields, field) {
 			return fmt.Errorf("stk_alert: unknown field %q", field)
 		}
 	}
@@ -99,7 +99,7 @@ func (s *StockAPI) ExchangeWatchlist(ctx context.Context, params *StockExchangeW
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockExchangeWatchlistAPIName,
+		APIName: StockExchangeWatchlistAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

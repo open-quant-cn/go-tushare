@@ -25,7 +25,7 @@ const (
 )
 
 // Values accepted by the bc_otcqt API.
-var otcBondQuoteFields = []string{
+var OtcBondQuoteFields = []string{
 	OTCBondQuoteFieldTradeDate,
 	OTCBondQuoteFieldQtTime,
 	OTCBondQuoteFieldBank,
@@ -41,9 +41,9 @@ var otcBondQuoteFields = []string{
 	OTCBondQuoteFieldSellYield,
 }
 
-// otcBondQuoteAPIName is the name of the bc_otcqt API, it also keys the
+// OtcBondQuoteAPIName is the name of the bc_otcqt API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const otcBondQuoteAPIName = "bc_otcqt"
+const OtcBondQuoteAPIName = "bc_otcqt"
 
 // OTCBondQuoteParams holds the input parameters of the bc_otcqt API.
 // Every parameter is optional.
@@ -64,17 +64,17 @@ type OTCBondQuoteParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *OTCBondQuoteParams) validate() error {
-	if err := validateDate(otcBondQuoteAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(OtcBondQuoteAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(otcBondQuoteAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(OtcBondQuoteAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(otcBondQuoteAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(OtcBondQuoteAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(otcBondQuoteFields, field) {
+		if !slices.Contains(OtcBondQuoteFields, field) {
 			return fmt.Errorf("bc_otcqt: unknown field %q", field)
 		}
 	}
@@ -121,7 +121,7 @@ func (s *BondAPI) OTCBondQuote(ctx context.Context, params *OTCBondQuoteParams, 
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: otcBondQuoteAPIName,
+		APIName: OtcBondQuoteAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

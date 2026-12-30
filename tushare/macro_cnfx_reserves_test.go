@@ -114,7 +114,7 @@ func TestCNFXReservesAllFields(t *testing.T) {
 
 	items, err := api.CNFXReserves(context.Background(), &CNFXReservesParams{
 		Month:  "202610",
-		Fields: cnfxReservesFields,
+		Fields: CnfxReservesFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

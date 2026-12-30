@@ -27,11 +27,11 @@ const (
 
 // Values accepted by the suspend_d API.
 var (
-	stockTradingSuspensionTypes = []StockTradingSuspensionType{
+	StockTradingSuspensionTypes = []StockTradingSuspensionType{
 		StockTradingSuspensionTypeSuspend,
 		StockTradingSuspensionTypeResume,
 	}
-	stockTradingSuspensionFields = []string{
+	StockTradingSuspensionFields = []string{
 		StockTradingSuspensionFieldTSCode,
 		StockTradingSuspensionFieldTradeDate,
 		StockTradingSuspensionFieldSuspendTiming,
@@ -39,9 +39,9 @@ var (
 	}
 )
 
-// stockTradingSuspensionAPIName is the name of the suspend_d API, it also keys
+// StockTradingSuspensionAPIName is the name of the suspend_d API, it also keys
 // the rate limit declared by the API in apiRateLimits.
-const stockTradingSuspensionAPIName = "suspend_d"
+const StockTradingSuspensionAPIName = "suspend_d"
 
 // stockTradingSuspensionMinDate is the first date the API has data for, earlier
 // history cannot be fetched.
@@ -69,7 +69,7 @@ type StockTradingSuspensionParams struct {
 // empty, a real date formatted as YYYYMMDD and not earlier than the first
 // date the API has data for.
 func validateTradingSuspensionDate(name, value string) error {
-	if err := validateDate(stockTradingSuspensionAPIName, name, value); err != nil {
+	if err := validateDate(StockTradingSuspensionAPIName, name, value); err != nil {
 		return err
 	}
 	if value != "" && value < stockTradingSuspensionMinDate {
@@ -93,11 +93,11 @@ func (p *StockTradingSuspensionParams) validate() error {
 	if err := validateTradingSuspensionDate("end_date", p.EndDate); err != nil {
 		return err
 	}
-	if p.SuspendType != "" && !slices.Contains(stockTradingSuspensionTypes, p.SuspendType) {
+	if p.SuspendType != "" && !slices.Contains(StockTradingSuspensionTypes, p.SuspendType) {
 		return fmt.Errorf("suspend_d: invalid suspend_type %q", p.SuspendType)
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockTradingSuspensionFields, field) {
+		if !slices.Contains(StockTradingSuspensionFields, field) {
 			return fmt.Errorf("suspend_d: unknown field %q", field)
 		}
 	}
@@ -137,7 +137,7 @@ func (s *StockAPI) TradingSuspension(ctx context.Context, params *StockTradingSu
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockTradingSuspensionAPIName,
+		APIName: StockTradingSuspensionAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

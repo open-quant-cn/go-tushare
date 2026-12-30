@@ -27,7 +27,7 @@ const (
 )
 
 // Values accepted by the etf_bs_sz_detail API.
-var fundETFDailyPCFDetailSZFields = []string{
+var FundETFDailyPCFDetailSZFields = []string{
 	FundETFDailyPCFDetailSZFieldAnnDate,
 	FundETFDailyPCFDetailSZFieldTradeDate,
 	FundETFDailyPCFDetailSZFieldTSCode,
@@ -45,9 +45,9 @@ var fundETFDailyPCFDetailSZFields = []string{
 	FundETFDailyPCFDetailSZFieldCreationRedemption,
 }
 
-// fundETFDailyPCFDetailSZAPIName is the name of the etf_bs_sz_detail API, it also keys the
+// FundETFDailyPCFDetailSZAPIName is the name of the etf_bs_sz_detail API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const fundETFDailyPCFDetailSZAPIName = "etf_bs_sz_detail"
+const FundETFDailyPCFDetailSZAPIName = "etf_bs_sz_detail"
 
 // FundETFDailyPCFDetailSZParams holds the input parameters of the etf_bs_sz_detail API.
 // Every parameter is optional.
@@ -66,20 +66,20 @@ type FundETFDailyPCFDetailSZParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *FundETFDailyPCFDetailSZParams) validate() error {
-	if err := validateDate(fundETFDailyPCFDetailSZAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(FundETFDailyPCFDetailSZAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
 	if p.TSCode != "" && !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("etf_bs_sz_detail: invalid ts_code %q", p.TSCode)
 	}
-	if err := validateDate(fundETFDailyPCFDetailSZAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(FundETFDailyPCFDetailSZAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(fundETFDailyPCFDetailSZAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(FundETFDailyPCFDetailSZAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(fundETFDailyPCFDetailSZFields, field) {
+		if !slices.Contains(FundETFDailyPCFDetailSZFields, field) {
 			return fmt.Errorf("etf_bs_sz_detail: unknown field %q", field)
 		}
 	}
@@ -129,7 +129,7 @@ func (s *FundAPI) ETFDailyPCFDetailSZ(ctx context.Context, params *FundETFDailyP
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: fundETFDailyPCFDetailSZAPIName,
+		APIName: FundETFDailyPCFDetailSZAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

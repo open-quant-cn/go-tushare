@@ -27,7 +27,7 @@ const (
 
 // Values accepted by the sge_daily API.
 var (
-	spotDailyBarSGEFields = []string{
+	SpotDailyBarSGEFields = []string{
 		SpotDailyBarSGEFieldTSCode,
 		SpotDailyBarSGEFieldTradeDate,
 		SpotDailyBarSGEFieldClose,
@@ -45,9 +45,9 @@ var (
 	}
 )
 
-// spotDailyBarSGEAPIName is the name of the sge_daily API, it also keys the
+// SpotDailyBarSGEAPIName is the name of the sge_daily API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const spotDailyBarSGEAPIName = "sge_daily"
+const SpotDailyBarSGEAPIName = "sge_daily"
 
 // SpotDailyBarSGEParams holds the input parameters of the sge_daily API.
 // Every parameter is optional.
@@ -67,17 +67,17 @@ type SpotDailyBarSGEParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *SpotDailyBarSGEParams) validate() error {
-	if err := validateDate(spotDailyBarSGEAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(SpotDailyBarSGEAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(spotDailyBarSGEAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(SpotDailyBarSGEAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(spotDailyBarSGEAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(SpotDailyBarSGEAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(spotDailyBarSGEFields, field) {
+		if !slices.Contains(SpotDailyBarSGEFields, field) {
 			return fmt.Errorf("sge_daily: unknown field %q", field)
 		}
 	}
@@ -125,7 +125,7 @@ func (s *SpotAPI) SpotDailyBarSGE(ctx context.Context, params *SpotDailyBarSGEPa
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: spotDailyBarSGEAPIName,
+		APIName: SpotDailyBarSGEAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

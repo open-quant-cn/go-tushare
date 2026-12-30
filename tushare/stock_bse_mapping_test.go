@@ -89,7 +89,7 @@ func TestStockBSEMappingAllFields(t *testing.T) {
 	})
 
 	items, err := api.BSEMapping(context.Background(), &StockBSEMappingParams{
-		Fields: stockBSEMappingFields,
+		Fields: StockBSEMappingFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

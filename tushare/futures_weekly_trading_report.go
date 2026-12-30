@@ -32,8 +32,8 @@ const (
 
 // Values accepted by the fut_weekly_detail API.
 var (
-	futuresWeeklyTradingReportExchanges = []Exchange{ExchangeCFFEX, ExchangeDCE, ExchangeCZCE, ExchangeSHFE, ExchangeINE, ExchangeGFEX}
-	futuresWeeklyTradingReportFields    = []string{
+	FuturesWeeklyTradingReportExchanges = []Exchange{ExchangeCFFEX, ExchangeDCE, ExchangeCZCE, ExchangeSHFE, ExchangeINE, ExchangeGFEX}
+	FuturesWeeklyTradingReportFields    = []string{
 		FuturesWeeklyTradingReportFieldExchange,
 		FuturesWeeklyTradingReportFieldPrd,
 		FuturesWeeklyTradingReportFieldName,
@@ -54,9 +54,9 @@ var (
 	}
 )
 
-// futuresWeeklyTradingReportAPIName is the name of the fut_weekly_detail API, it also keys the
+// FuturesWeeklyTradingReportAPIName is the name of the fut_weekly_detail API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const futuresWeeklyTradingReportAPIName = "fut_weekly_detail"
+const FuturesWeeklyTradingReportAPIName = "fut_weekly_detail"
 
 // futuresWeeklyTradingReportWeekPattern matches a week parameter of the
 // fut_weekly_detail API, formatted as YYYYWW.
@@ -110,11 +110,11 @@ func (p *FuturesWeeklyTradingReportParams) validate() error {
 	if err := validateFuturesWeeklyTradingReportWeek("end_week", p.EndWeek); err != nil {
 		return err
 	}
-	if p.Exchange != "" && !slices.Contains(futuresWeeklyTradingReportExchanges, p.Exchange) {
+	if p.Exchange != "" && !slices.Contains(FuturesWeeklyTradingReportExchanges, p.Exchange) {
 		return fmt.Errorf("fut_weekly_detail: invalid exchange %q", p.Exchange)
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(futuresWeeklyTradingReportFields, field) {
+		if !slices.Contains(FuturesWeeklyTradingReportFields, field) {
 			return fmt.Errorf("fut_weekly_detail: unknown field %q", field)
 		}
 	}
@@ -168,7 +168,7 @@ func (s *FuturesAPI) FuturesWeeklyTradingReport(ctx context.Context, params *Fut
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: futuresWeeklyTradingReportAPIName,
+		APIName: FuturesWeeklyTradingReportAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

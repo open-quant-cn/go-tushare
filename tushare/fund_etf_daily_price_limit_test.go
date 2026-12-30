@@ -121,7 +121,7 @@ func TestFundETFDailyPriceLimitAllFields(t *testing.T) {
 
 	items, err := api.ETFDailyPriceLimit(context.Background(), &FundETFDailyPriceLimitParams{
 		TSCode: "159001.SZ",
-		Fields: fundETFDailyPriceLimitFields,
+		Fields: FundETFDailyPriceLimitFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

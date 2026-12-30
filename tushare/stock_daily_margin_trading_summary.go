@@ -21,7 +21,7 @@ const (
 )
 
 // Values accepted by the margin API.
-var stockDailyMarginTradingSummaryFields = []string{
+var StockDailyMarginTradingSummaryFields = []string{
 	StockDailyMarginTradingSummaryFieldTradeDate,
 	StockDailyMarginTradingSummaryFieldExchangeID,
 	StockDailyMarginTradingSummaryFieldRzye,
@@ -33,12 +33,12 @@ var stockDailyMarginTradingSummaryFields = []string{
 	StockDailyMarginTradingSummaryFieldRqyl,
 }
 
-// stockDailyMarginTradingSummaryAPIName is the name of the margin API, it also keys the
+// StockDailyMarginTradingSummaryAPIName is the name of the margin API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockDailyMarginTradingSummaryAPIName = "margin"
+const StockDailyMarginTradingSummaryAPIName = "margin"
 
-// stockDailyMarginTradingSummaryExchanges are the exchanges accepted by the margin API.
-var stockDailyMarginTradingSummaryExchanges = []Exchange{
+// StockDailyMarginTradingSummaryExchanges are the exchanges accepted by the margin API.
+var StockDailyMarginTradingSummaryExchanges = []Exchange{
 	ExchangeSSE,
 	ExchangeSZSE,
 	ExchangeBSE,
@@ -61,20 +61,20 @@ type StockDailyMarginTradingSummaryParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *StockDailyMarginTradingSummaryParams) validate() error {
-	if err := validateDate(stockDailyMarginTradingSummaryAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(StockDailyMarginTradingSummaryAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockDailyMarginTradingSummaryAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(StockDailyMarginTradingSummaryAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockDailyMarginTradingSummaryAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(StockDailyMarginTradingSummaryAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
-	if p.ExchangeID != "" && !slices.Contains(stockDailyMarginTradingSummaryExchanges, p.ExchangeID) {
+	if p.ExchangeID != "" && !slices.Contains(StockDailyMarginTradingSummaryExchanges, p.ExchangeID) {
 		return fmt.Errorf("margin: invalid exchange_id %q", p.ExchangeID)
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockDailyMarginTradingSummaryFields, field) {
+		if !slices.Contains(StockDailyMarginTradingSummaryFields, field) {
 			return fmt.Errorf("margin: unknown field %q", field)
 		}
 	}
@@ -118,7 +118,7 @@ func (s *StockAPI) DailyMarginTradingSummary(ctx context.Context, params *StockD
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockDailyMarginTradingSummaryAPIName,
+		APIName: StockDailyMarginTradingSummaryAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

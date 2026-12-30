@@ -124,7 +124,7 @@ func TestStockWeeklyBarAllFields(t *testing.T) {
 
 	items, err := api.WeeklyBar(context.Background(), &StockWeeklyBarParams{
 		TradeDate: "20181026",
-		Fields:    stockWeeklyBarFields,
+		Fields:    StockWeeklyBarFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

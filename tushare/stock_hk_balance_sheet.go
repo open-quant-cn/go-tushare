@@ -18,7 +18,7 @@ const (
 
 // Values accepted by the hk_balancesheet API.
 var (
-	hkBalanceSheetFields = []string{
+	HkBalanceSheetFields = []string{
 		HKBalanceSheetFieldTSCode,
 		HKBalanceSheetFieldName,
 		HKBalanceSheetFieldEndDate,
@@ -27,9 +27,9 @@ var (
 	}
 )
 
-// hkBalanceSheetAPIName is the name of the hk_balancesheet API, it also keys the
+// HkBalanceSheetAPIName is the name of the hk_balancesheet API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const hkBalanceSheetAPIName = "hk_balancesheet"
+const HkBalanceSheetAPIName = "hk_balancesheet"
 
 // HKBalanceSheetParams holds the input parameters of the hk_balancesheet API.
 // TSCode is required.
@@ -53,17 +53,17 @@ func (p *HKBalanceSheetParams) validate() error {
 	if p.TSCode == "" {
 		return fmt.Errorf("hk_balancesheet: ts_code is required")
 	}
-	if err := validateDate(hkBalanceSheetAPIName, "period", p.Period); err != nil {
+	if err := validateDate(HkBalanceSheetAPIName, "period", p.Period); err != nil {
 		return err
 	}
-	if err := validateDate(hkBalanceSheetAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(HkBalanceSheetAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(hkBalanceSheetAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(HkBalanceSheetAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(hkBalanceSheetFields, field) {
+		if !slices.Contains(HkBalanceSheetFields, field) {
 			return fmt.Errorf("hk_balancesheet: unknown field %q", field)
 		}
 	}
@@ -102,7 +102,7 @@ func (s *StockAPI) HKBalanceSheet(ctx context.Context, params *HKBalanceSheetPar
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: hkBalanceSheetAPIName,
+		APIName: HkBalanceSheetAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

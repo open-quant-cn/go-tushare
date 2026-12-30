@@ -128,7 +128,7 @@ func TestIndexBasicAllFields(t *testing.T) {
 
 	items, err := api.Basic(context.Background(), &IndexBasicParams{
 		Market: IndexBasicMarketSW,
-		Fields: indexBasicFields,
+		Fields: IndexBasicFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

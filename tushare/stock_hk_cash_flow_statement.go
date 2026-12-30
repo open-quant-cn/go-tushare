@@ -18,7 +18,7 @@ const (
 
 // Values accepted by the hk_cashflow API.
 var (
-	hkCashFlowStatementFields = []string{
+	HkCashFlowStatementFields = []string{
 		HKCashFlowStatementFieldTSCode,
 		HKCashFlowStatementFieldEndDate,
 		HKCashFlowStatementFieldName,
@@ -27,9 +27,9 @@ var (
 	}
 )
 
-// hkCashFlowStatementAPIName is the name of the hk_cashflow API, it also keys the
+// HkCashFlowStatementAPIName is the name of the hk_cashflow API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const hkCashFlowStatementAPIName = "hk_cashflow"
+const HkCashFlowStatementAPIName = "hk_cashflow"
 
 // HKCashFlowStatementParams holds the input parameters of the hk_cashflow
 // API. TSCode is required.
@@ -53,17 +53,17 @@ func (p *HKCashFlowStatementParams) validate() error {
 	if p.TSCode == "" {
 		return fmt.Errorf("hk_cashflow: ts_code is required")
 	}
-	if err := validateDate(hkCashFlowStatementAPIName, "period", p.Period); err != nil {
+	if err := validateDate(HkCashFlowStatementAPIName, "period", p.Period); err != nil {
 		return err
 	}
-	if err := validateDate(hkCashFlowStatementAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(HkCashFlowStatementAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(hkCashFlowStatementAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(HkCashFlowStatementAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(hkCashFlowStatementFields, field) {
+		if !slices.Contains(HkCashFlowStatementFields, field) {
 			return fmt.Errorf("hk_cashflow: unknown field %q", field)
 		}
 	}
@@ -103,7 +103,7 @@ func (s *StockAPI) HKCashFlowStatement(ctx context.Context, params *HKCashFlowSt
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: hkCashFlowStatementAPIName,
+		APIName: HkCashFlowStatementAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

@@ -108,7 +108,7 @@ func TestStockShareholdingChangeAllFields(t *testing.T) {
 	})
 
 	items, err := api.ShareholdingChange(context.Background(), &StockShareholdingChangeParams{
-		Fields: stockShareholdingChangeFields,
+		Fields: StockShareholdingChangeFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

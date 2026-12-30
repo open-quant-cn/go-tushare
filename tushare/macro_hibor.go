@@ -21,7 +21,7 @@ const (
 )
 
 // Values accepted by the hibor API.
-var hiborFields = []string{
+var HiborFields = []string{
 	HIBORFieldDate,
 	HIBORFieldOvernight,
 	HIBORFieldOneWeek,
@@ -33,9 +33,9 @@ var hiborFields = []string{
 	HIBORFieldTwelveMonth,
 }
 
-// hiborAPIName is the name of the hibor API, it also keys the
+// HiborAPIName is the name of the hibor API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const hiborAPIName = "hibor"
+const HiborAPIName = "hibor"
 
 // HIBORParams holds the input parameters of the hibor API.
 // Every parameter is optional.
@@ -52,17 +52,17 @@ type HIBORParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *HIBORParams) validate() error {
-	if err := validateDate(hiborAPIName, "date", p.Date); err != nil {
+	if err := validateDate(HiborAPIName, "date", p.Date); err != nil {
 		return err
 	}
-	if err := validateDate(hiborAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(HiborAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(hiborAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(HiborAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(hiborFields, field) {
+		if !slices.Contains(HiborFields, field) {
 			return fmt.Errorf("hibor: unknown field %q", field)
 		}
 	}
@@ -104,7 +104,7 @@ func (s *MacroAPI) HIBOR(ctx context.Context, params *HIBORParams, opts ...*Requ
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: hiborAPIName,
+		APIName: HiborAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

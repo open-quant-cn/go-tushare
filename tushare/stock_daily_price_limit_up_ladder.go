@@ -16,16 +16,16 @@ const (
 )
 
 // Values accepted by the limit_step API.
-var stockDailyPriceLimitUpLadderFields = []string{
+var StockDailyPriceLimitUpLadderFields = []string{
 	StockDailyPriceLimitUpLadderFieldTSCode,
 	StockDailyPriceLimitUpLadderFieldName,
 	StockDailyPriceLimitUpLadderFieldTradeDate,
 	StockDailyPriceLimitUpLadderFieldNums,
 }
 
-// stockDailyPriceLimitUpLadderAPIName is the name of the limit_step API, it also keys the
+// StockDailyPriceLimitUpLadderAPIName is the name of the limit_step API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockDailyPriceLimitUpLadderAPIName = "limit_step"
+const StockDailyPriceLimitUpLadderAPIName = "limit_step"
 
 // StockDailyPriceLimitUpLadderParams holds the input parameters of the limit_step API.
 // Every parameter is optional.
@@ -46,20 +46,20 @@ type StockDailyPriceLimitUpLadderParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *StockDailyPriceLimitUpLadderParams) validate() error {
-	if err := validateDate(stockDailyPriceLimitUpLadderAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(StockDailyPriceLimitUpLadderAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
 	if p.TSCode != "" && !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("limit_step: invalid ts_code %q", p.TSCode)
 	}
-	if err := validateDate(stockDailyPriceLimitUpLadderAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(StockDailyPriceLimitUpLadderAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockDailyPriceLimitUpLadderAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(StockDailyPriceLimitUpLadderAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockDailyPriceLimitUpLadderFields, field) {
+		if !slices.Contains(StockDailyPriceLimitUpLadderFields, field) {
 			return fmt.Errorf("limit_step: unknown field %q", field)
 		}
 	}
@@ -98,7 +98,7 @@ func (s *StockAPI) DailyPriceLimitUpLadder(ctx context.Context, params *StockDai
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockDailyPriceLimitUpLadderAPIName,
+		APIName: StockDailyPriceLimitUpLadderAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

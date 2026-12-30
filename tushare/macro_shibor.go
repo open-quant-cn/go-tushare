@@ -21,7 +21,7 @@ const (
 )
 
 // Values accepted by the shibor API.
-var shiborFields = []string{
+var ShiborFields = []string{
 	SHIBORFieldDate,
 	SHIBORFieldOvernight,
 	SHIBORFieldOneWeek,
@@ -33,9 +33,9 @@ var shiborFields = []string{
 	SHIBORFieldOneYear,
 }
 
-// shiborAPIName is the name of the shibor API, it also keys the
+// ShiborAPIName is the name of the shibor API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const shiborAPIName = "shibor"
+const ShiborAPIName = "shibor"
 
 // SHIBORParams holds the input parameters of the shibor API.
 // Every parameter is optional.
@@ -52,17 +52,17 @@ type SHIBORParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *SHIBORParams) validate() error {
-	if err := validateDate(shiborAPIName, "date", p.Date); err != nil {
+	if err := validateDate(ShiborAPIName, "date", p.Date); err != nil {
 		return err
 	}
-	if err := validateDate(shiborAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(ShiborAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(shiborAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(ShiborAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(shiborFields, field) {
+		if !slices.Contains(ShiborFields, field) {
 			return fmt.Errorf("shibor: unknown field %q", field)
 		}
 	}
@@ -104,7 +104,7 @@ func (s *MacroAPI) SHIBOR(ctx context.Context, params *SHIBORParams, opts ...*Re
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: shiborAPIName,
+		APIName: ShiborAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

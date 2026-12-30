@@ -135,7 +135,7 @@ func TestLIBORAllFields(t *testing.T) {
 
 	items, err := api.LIBOR(context.Background(), &LIBORParams{
 		Date:   "20181130",
-		Fields: liborFields,
+		Fields: LiborFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

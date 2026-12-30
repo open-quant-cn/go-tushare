@@ -21,7 +21,7 @@ const (
 
 // Values accepted by the rt_min API.
 var (
-	stockRealtimeMinuteBarFields = []string{
+	StockRealtimeMinuteBarFields = []string{
 		StockRealtimeMinuteBarFieldTSCode,
 		StockRealtimeMinuteBarFieldTime,
 		StockRealtimeMinuteBarFieldOpen,
@@ -33,9 +33,9 @@ var (
 	}
 )
 
-// stockRealtimeMinuteBarAPIName is the name of the rt_min API, it also keys the
+// StockRealtimeMinuteBarAPIName is the name of the rt_min API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockRealtimeMinuteBarAPIName = "rt_min"
+const StockRealtimeMinuteBarAPIName = "rt_min"
 
 // StockRealtimeMinuteBarParams holds the input parameters of the rt_min API.
 // Freq and TSCode are required.
@@ -53,14 +53,14 @@ func (p *StockRealtimeMinuteBarParams) validate() error {
 	if p.Freq == "" {
 		return fmt.Errorf("rt_min: freq is required")
 	}
-	if !slices.Contains(realtimeMinuteBarFreqs, p.Freq) {
+	if !slices.Contains(RealtimeMinuteBarFreqs, p.Freq) {
 		return fmt.Errorf("rt_min: invalid freq %q", p.Freq)
 	}
 	if p.TSCode == "" {
 		return fmt.Errorf("rt_min: ts_code is required")
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockRealtimeMinuteBarFields, field) {
+		if !slices.Contains(StockRealtimeMinuteBarFields, field) {
 			return fmt.Errorf("rt_min: unknown field %q", field)
 		}
 	}
@@ -103,7 +103,7 @@ func (s *StockAPI) RealtimeMinuteBar(ctx context.Context, params *StockRealtimeM
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockRealtimeMinuteBarAPIName,
+		APIName: StockRealtimeMinuteBarAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

@@ -25,7 +25,7 @@ const (
 )
 
 // Values accepted by the cn_cpi API.
-var cncpiFields = []string{
+var CncpiFields = []string{
 	CNCPIFieldMonth,
 	CNCPIFieldNtVal,
 	CNCPIFieldNtYoy,
@@ -41,9 +41,9 @@ var cncpiFields = []string{
 	CNCPIFieldCntAccu,
 }
 
-// cncpiAPIName is the name of the cn_cpi API, it also keys the
+// CncpiAPIName is the name of the cn_cpi API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const cncpiAPIName = "cn_cpi"
+const CncpiAPIName = "cn_cpi"
 
 // CNCPIParams holds the input parameters of the cn_cpi API.
 // Every parameter is optional.
@@ -61,7 +61,7 @@ type CNCPIParams struct {
 // validate checks the parameters against the values accepted by the API.
 func (p *CNCPIParams) validate() error {
 	for _, field := range p.Fields {
-		if !slices.Contains(cncpiFields, field) {
+		if !slices.Contains(CncpiFields, field) {
 			return fmt.Errorf("cn_cpi: unknown field %q", field)
 		}
 	}
@@ -108,7 +108,7 @@ func (s *MacroAPI) CNCPI(ctx context.Context, params *CNCPIParams, opts ...*Requ
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: cncpiAPIName,
+		APIName: CncpiAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

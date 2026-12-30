@@ -128,7 +128,7 @@ func TestGlobalEconomicEventAllFields(t *testing.T) {
 
 	items, err := api.GlobalEconomicEvent(context.Background(), &GlobalEconomicEventParams{
 		Date:   "20200410",
-		Fields: globalEconomicEventFields,
+		Fields: GlobalEconomicEventFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

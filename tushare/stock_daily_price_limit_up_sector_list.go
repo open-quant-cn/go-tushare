@@ -21,7 +21,7 @@ const (
 )
 
 // Values accepted by the limit_cpt_list API.
-var stockDailyPriceLimitUpSectorListFields = []string{
+var StockDailyPriceLimitUpSectorListFields = []string{
 	StockDailyPriceLimitUpSectorListFieldTSCode,
 	StockDailyPriceLimitUpSectorListFieldName,
 	StockDailyPriceLimitUpSectorListFieldTradeDate,
@@ -33,9 +33,9 @@ var stockDailyPriceLimitUpSectorListFields = []string{
 	StockDailyPriceLimitUpSectorListFieldRank,
 }
 
-// stockDailyPriceLimitUpSectorListAPIName is the name of the limit_cpt_list API, it also keys the
+// StockDailyPriceLimitUpSectorListAPIName is the name of the limit_cpt_list API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockDailyPriceLimitUpSectorListAPIName = "limit_cpt_list"
+const StockDailyPriceLimitUpSectorListAPIName = "limit_cpt_list"
 
 // StockDailyPriceLimitUpSectorListParams holds the input parameters of the limit_cpt_list API.
 // Every parameter is optional.
@@ -54,17 +54,17 @@ type StockDailyPriceLimitUpSectorListParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *StockDailyPriceLimitUpSectorListParams) validate() error {
-	if err := validateDate(stockDailyPriceLimitUpSectorListAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(StockDailyPriceLimitUpSectorListAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockDailyPriceLimitUpSectorListAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(StockDailyPriceLimitUpSectorListAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockDailyPriceLimitUpSectorListAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(StockDailyPriceLimitUpSectorListAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockDailyPriceLimitUpSectorListFields, field) {
+		if !slices.Contains(StockDailyPriceLimitUpSectorListFields, field) {
 			return fmt.Errorf("limit_cpt_list: unknown field %q", field)
 		}
 	}
@@ -108,7 +108,7 @@ func (s *StockAPI) DailyPriceLimitUpSectorList(ctx context.Context, params *Stoc
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockDailyPriceLimitUpSectorListAPIName,
+		APIName: StockDailyPriceLimitUpSectorListAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

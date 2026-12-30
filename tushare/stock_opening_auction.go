@@ -22,7 +22,7 @@ const (
 
 // Values accepted by the stk_auction_o API.
 var (
-	stockOpeningAuctionFields = []string{
+	StockOpeningAuctionFields = []string{
 		StockOpeningAuctionFieldTSCode,
 		StockOpeningAuctionFieldTradeDate,
 		StockOpeningAuctionFieldClose,
@@ -35,9 +35,9 @@ var (
 	}
 )
 
-// stockOpeningAuctionAPIName is the name of the stk_auction_o API, it also keys the
+// StockOpeningAuctionAPIName is the name of the stk_auction_o API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockOpeningAuctionAPIName = "stk_auction_o"
+const StockOpeningAuctionAPIName = "stk_auction_o"
 
 // StockOpeningAuctionParams holds the input parameters of the stk_auction_o
 // API. Every parameter is optional.
@@ -56,17 +56,17 @@ type StockOpeningAuctionParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *StockOpeningAuctionParams) validate() error {
-	if err := validateDate(stockOpeningAuctionAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(StockOpeningAuctionAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockOpeningAuctionAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(StockOpeningAuctionAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockOpeningAuctionAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(StockOpeningAuctionAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockOpeningAuctionFields, field) {
+		if !slices.Contains(StockOpeningAuctionFields, field) {
 			return fmt.Errorf("stk_auction_o: unknown field %q", field)
 		}
 	}
@@ -110,7 +110,7 @@ func (s *StockAPI) OpeningAuction(ctx context.Context, params *StockOpeningAucti
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockOpeningAuctionAPIName,
+		APIName: StockOpeningAuctionAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

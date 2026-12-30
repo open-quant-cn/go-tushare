@@ -20,7 +20,7 @@ const (
 
 // Values accepted by the cb_price_chg API.
 var (
-	convertibleBondConversionPriceChangeFields = []string{
+	ConvertibleBondConversionPriceChangeFields = []string{
 		ConvertibleBondConversionPriceChangeFieldTSCode,
 		ConvertibleBondConversionPriceChangeFieldBondShortName,
 		ConvertibleBondConversionPriceChangeFieldPublishDate,
@@ -31,9 +31,9 @@ var (
 	}
 )
 
-// convertibleBondConversionPriceChangeAPIName is the name of the cb_price_chg API, it also keys the
+// ConvertibleBondConversionPriceChangeAPIName is the name of the cb_price_chg API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const convertibleBondConversionPriceChangeAPIName = "cb_price_chg"
+const ConvertibleBondConversionPriceChangeAPIName = "cb_price_chg"
 
 // ConvertibleBondConversionPriceChangeParams holds the input parameters of
 // the cb_price_chg API. TSCode is required.
@@ -50,7 +50,7 @@ func (p *ConvertibleBondConversionPriceChangeParams) validate() error {
 		return fmt.Errorf("cb_price_chg: ts_code is required")
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(convertibleBondConversionPriceChangeFields, field) {
+		if !slices.Contains(ConvertibleBondConversionPriceChangeFields, field) {
 			return fmt.Errorf("cb_price_chg: unknown field %q", field)
 		}
 	}
@@ -92,7 +92,7 @@ func (s *BondAPI) ConvertibleBondConversionPriceChange(ctx context.Context, para
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: convertibleBondConversionPriceChangeAPIName,
+		APIName: ConvertibleBondConversionPriceChangeAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

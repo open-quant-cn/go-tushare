@@ -17,7 +17,7 @@ const (
 
 // Values accepted by the hk_adjfactor API.
 var (
-	hkAdjustmentFactorFields = []string{
+	HkAdjustmentFactorFields = []string{
 		HKAdjustmentFactorFieldTSCode,
 		HKAdjustmentFactorFieldTradeDate,
 		HKAdjustmentFactorFieldCumAdjfactor,
@@ -25,9 +25,9 @@ var (
 	}
 )
 
-// hkAdjustmentFactorAPIName is the name of the hk_adjfactor API, it also keys the
+// HkAdjustmentFactorAPIName is the name of the hk_adjfactor API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const hkAdjustmentFactorAPIName = "hk_adjfactor"
+const HkAdjustmentFactorAPIName = "hk_adjfactor"
 
 // HKAdjustmentFactorParams holds the input parameters of the hk_adjfactor
 // API. Every parameter is optional.
@@ -46,17 +46,17 @@ type HKAdjustmentFactorParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *HKAdjustmentFactorParams) validate() error {
-	if err := validateDate(hkAdjustmentFactorAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(HkAdjustmentFactorAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(hkAdjustmentFactorAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(HkAdjustmentFactorAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(hkAdjustmentFactorAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(HkAdjustmentFactorAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(hkAdjustmentFactorFields, field) {
+		if !slices.Contains(HkAdjustmentFactorFields, field) {
 			return fmt.Errorf("hk_adjfactor: unknown field %q", field)
 		}
 	}
@@ -95,7 +95,7 @@ func (s *StockAPI) HKAdjustmentFactor(ctx context.Context, params *HKAdjustmentF
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: hkAdjustmentFactorAPIName,
+		APIName: HkAdjustmentFactorAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

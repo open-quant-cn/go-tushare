@@ -114,7 +114,7 @@ func TestStockDailyMarginCollateralStatisticsAllFields(t *testing.T) {
 
 	items, err := api.DailyMarginCollateralStatistics(context.Background(), &StockDailyMarginCollateralStatisticsParams{
 		TSCode: "600000.SH",
-		Fields: stockDailyMarginCollateralStatisticsFields,
+		Fields: StockDailyMarginCollateralStatisticsFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

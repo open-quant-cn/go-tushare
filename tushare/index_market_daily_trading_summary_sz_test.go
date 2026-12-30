@@ -142,7 +142,7 @@ func TestIndexMarketDailyTradingSummarySZAllFields(t *testing.T) {
 
 	items, err := api.MarketDailyTradingSummarySZ(context.Background(), &IndexMarketDailyTradingSummarySZParams{
 		TradeDate: "20200320",
-		Fields:    indexMarketDailyTradingSummarySZFields,
+		Fields:    IndexMarketDailyTradingSummarySZFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

@@ -36,7 +36,7 @@ const (
 )
 
 // Values accepted by the bak_basic API.
-var stockHistoryFields = []string{
+var StockHistoryFields = []string{
 	StockHistoryFieldTradeDate,
 	StockHistoryFieldTSCode,
 	StockHistoryFieldName,
@@ -63,9 +63,9 @@ var stockHistoryFields = []string{
 	StockHistoryFieldHolderNum,
 }
 
-// stockHistoryAPIName is the name of the bak_basic API, it also keys the rate
+// StockHistoryAPIName is the name of the bak_basic API, it also keys the rate
 // limit declared by the API in apiRateLimits.
-const stockHistoryAPIName = "bak_basic"
+const StockHistoryAPIName = "bak_basic"
 
 // stockHistoryPageSize is the number of rows of a page, the API returns at
 // most 7000 rows per call.
@@ -89,7 +89,7 @@ type StockHistoryParams struct {
 // real date formatted as YYYYMMDD and not earlier than the first date the API
 // has data for.
 func validateHistoryDate(name, value string) error {
-	if err := validateDate(stockHistoryAPIName, name, value); err != nil {
+	if err := validateDate(StockHistoryAPIName, name, value); err != nil {
 		return err
 	}
 	if value != "" && value < stockHistoryMinDate {
@@ -108,7 +108,7 @@ func (p *StockHistoryParams) validate() error {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockHistoryFields, field) {
+		if !slices.Contains(StockHistoryFields, field) {
 			return fmt.Errorf("bak_basic: unknown field %q", field)
 		}
 	}
@@ -174,7 +174,7 @@ func (s *StockAPI) History(ctx context.Context, params *StockHistoryParams, opts
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName:  stockHistoryAPIName,
+		APIName:  StockHistoryAPIName,
 		Params:   &stockHistoryRequestParams{StockHistoryParams: params},
 		Fields:   strings.Join(params.Fields, ","),
 		Paginate: true,

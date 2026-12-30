@@ -17,7 +17,7 @@ const (
 )
 
 // Values accepted by the cn_schedule API.
-var cnEconomicReleaseScheduleFields = []string{
+var CnEconomicReleaseScheduleFields = []string{
 	CNEconomicReleaseScheduleFieldMonth,
 	CNEconomicReleaseScheduleFieldPublishDate,
 	CNEconomicReleaseScheduleFieldTitle,
@@ -25,9 +25,9 @@ var cnEconomicReleaseScheduleFields = []string{
 	CNEconomicReleaseScheduleFieldDataAPI,
 }
 
-// cnEconomicReleaseScheduleAPIName is the name of the cn_schedule API, it also keys the
+// CnEconomicReleaseScheduleAPIName is the name of the cn_schedule API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const cnEconomicReleaseScheduleAPIName = "cn_schedule"
+const CnEconomicReleaseScheduleAPIName = "cn_schedule"
 
 // CNEconomicReleaseScheduleParams holds the input parameters of the cn_schedule API.
 // Every parameter is optional.
@@ -43,7 +43,7 @@ type CNEconomicReleaseScheduleParams struct {
 // validate checks the parameters against the values accepted by the API.
 func (p *CNEconomicReleaseScheduleParams) validate() error {
 	for _, field := range p.Fields {
-		if !slices.Contains(cnEconomicReleaseScheduleFields, field) {
+		if !slices.Contains(CnEconomicReleaseScheduleFields, field) {
 			return fmt.Errorf("cn_schedule: unknown field %q", field)
 		}
 	}
@@ -82,7 +82,7 @@ func (s *MacroAPI) CNEconomicReleaseSchedule(ctx context.Context, params *CNEcon
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: cnEconomicReleaseScheduleAPIName,
+		APIName: CnEconomicReleaseScheduleAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

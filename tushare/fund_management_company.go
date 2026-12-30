@@ -30,7 +30,7 @@ const (
 )
 
 // Values accepted by the fund_company API.
-var fundManagementCompanyFields = []string{
+var FundManagementCompanyFields = []string{
 	FundManagementCompanyFieldName,
 	FundManagementCompanyFieldShortname,
 	FundManagementCompanyFieldShortEnname,
@@ -51,9 +51,9 @@ var fundManagementCompanyFields = []string{
 	FundManagementCompanyFieldCreditCode,
 }
 
-// fundManagementCompanyAPIName is the name of the fund_company API, it also keys the
+// FundManagementCompanyAPIName is the name of the fund_company API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const fundManagementCompanyAPIName = "fund_company"
+const FundManagementCompanyAPIName = "fund_company"
 
 // FundManagementCompanyParams holds the input parameters of the fund_company API.
 // The API accepts no input parameter.
@@ -65,7 +65,7 @@ type FundManagementCompanyParams struct {
 // validate checks the parameters against the values accepted by the API.
 func (p *FundManagementCompanyParams) validate() error {
 	for _, field := range p.Fields {
-		if !slices.Contains(fundManagementCompanyFields, field) {
+		if !slices.Contains(FundManagementCompanyFields, field) {
 			return fmt.Errorf("fund_company: unknown field %q", field)
 		}
 	}
@@ -116,7 +116,7 @@ func (s *FundAPI) ManagementCompany(ctx context.Context, params *FundManagementC
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: fundManagementCompanyAPIName,
+		APIName: FundManagementCompanyAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

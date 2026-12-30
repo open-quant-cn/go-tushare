@@ -106,7 +106,7 @@ const (
 )
 
 // Values accepted by the income API.
-var stockIncomeStatementFields = []string{
+var StockIncomeStatementFields = []string{
 	StockIncomeStatementFieldTSCode,
 	StockIncomeStatementFieldAnnDate,
 	StockIncomeStatementFieldFAnnDate,
@@ -203,9 +203,9 @@ var stockIncomeStatementFields = []string{
 	StockIncomeStatementFieldUpdateFlag,
 }
 
-// stockIncomeStatementAPIName is the name of the income API, it also keys the
+// StockIncomeStatementAPIName is the name of the income API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockIncomeStatementAPIName = "income"
+const StockIncomeStatementAPIName = "income"
 
 // StockIncomeStatementParams holds the input parameters of the income API.
 // TSCode is required.
@@ -238,29 +238,29 @@ func (p *StockIncomeStatementParams) validate() error {
 	if !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("income: invalid ts_code %q", p.TSCode)
 	}
-	if err := validateDate(stockIncomeStatementAPIName, "ann_date", p.AnnDate); err != nil {
+	if err := validateDate(StockIncomeStatementAPIName, "ann_date", p.AnnDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockIncomeStatementAPIName, "f_ann_date", p.FAnnDate); err != nil {
+	if err := validateDate(StockIncomeStatementAPIName, "f_ann_date", p.FAnnDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockIncomeStatementAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(StockIncomeStatementAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockIncomeStatementAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(StockIncomeStatementAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockIncomeStatementAPIName, "period", p.Period); err != nil {
+	if err := validateDate(StockIncomeStatementAPIName, "period", p.Period); err != nil {
 		return err
 	}
-	if p.ReportType != "" && !slices.Contains(stockFinancialReportTypes, p.ReportType) {
+	if p.ReportType != "" && !slices.Contains(StockFinancialReportTypes, p.ReportType) {
 		return fmt.Errorf("income: invalid report_type %q", p.ReportType)
 	}
-	if p.CompType != "" && !slices.Contains(stockFinancialCompanyTypes, p.CompType) {
+	if p.CompType != "" && !slices.Contains(StockFinancialCompanyTypes, p.CompType) {
 		return fmt.Errorf("income: invalid comp_type %q", p.CompType)
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockIncomeStatementFields, field) {
+		if !slices.Contains(StockIncomeStatementFields, field) {
 			return fmt.Errorf("income: unknown field %q", field)
 		}
 	}
@@ -390,7 +390,7 @@ func (s *StockAPI) IncomeStatement(ctx context.Context, params *StockIncomeState
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockIncomeStatementAPIName,
+		APIName: StockIncomeStatementAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

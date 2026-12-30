@@ -99,7 +99,7 @@ func TestStockTradingSuspensionAllFields(t *testing.T) {
 
 	items, err := api.TradingSuspension(context.Background(), &StockTradingSuspensionParams{
 		TSCode: "300819.SZ",
-		Fields: stockTradingSuspensionFields,
+		Fields: StockTradingSuspensionFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

@@ -26,7 +26,7 @@ const (
 )
 
 // Values accepted by the us_tycr API.
-var usTreasuryYieldCurveFields = []string{
+var UsTreasuryYieldCurveFields = []string{
 	USTreasuryYieldCurveFieldDate,
 	USTreasuryYieldCurveFieldM1,
 	USTreasuryYieldCurveFieldM2,
@@ -43,9 +43,9 @@ var usTreasuryYieldCurveFields = []string{
 	USTreasuryYieldCurveFieldY30,
 }
 
-// usTreasuryYieldCurveAPIName is the name of the us_tycr API, it also keys the
+// UsTreasuryYieldCurveAPIName is the name of the us_tycr API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const usTreasuryYieldCurveAPIName = "us_tycr"
+const UsTreasuryYieldCurveAPIName = "us_tycr"
 
 // USTreasuryYieldCurveParams holds the input parameters of the us_tycr API.
 // Every parameter is optional.
@@ -62,17 +62,17 @@ type USTreasuryYieldCurveParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *USTreasuryYieldCurveParams) validate() error {
-	if err := validateDate(usTreasuryYieldCurveAPIName, "date", p.Date); err != nil {
+	if err := validateDate(UsTreasuryYieldCurveAPIName, "date", p.Date); err != nil {
 		return err
 	}
-	if err := validateDate(usTreasuryYieldCurveAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(UsTreasuryYieldCurveAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(usTreasuryYieldCurveAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(UsTreasuryYieldCurveAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(usTreasuryYieldCurveFields, field) {
+		if !slices.Contains(UsTreasuryYieldCurveFields, field) {
 			return fmt.Errorf("us_tycr: unknown field %q", field)
 		}
 	}
@@ -119,7 +119,7 @@ func (s *MacroAPI) USTreasuryYieldCurve(ctx context.Context, params *USTreasuryY
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: usTreasuryYieldCurveAPIName,
+		APIName: UsTreasuryYieldCurveAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

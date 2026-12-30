@@ -88,7 +88,7 @@ func TestNewShareAllFields(t *testing.T) {
 	})
 
 	items, err := api.NewShare(context.Background(), &NewShareParams{
-		Fields: newShareFields,
+		Fields: NewShareFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

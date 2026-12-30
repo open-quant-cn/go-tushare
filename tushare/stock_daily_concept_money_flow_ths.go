@@ -24,7 +24,7 @@ const (
 )
 
 // Values accepted by the moneyflow_cnt_ths API.
-var stockDailyConceptMoneyFlowTHSFields = []string{
+var StockDailyConceptMoneyFlowTHSFields = []string{
 	StockDailyConceptMoneyFlowTHSFieldTradeDate,
 	StockDailyConceptMoneyFlowTHSFieldTSCode,
 	StockDailyConceptMoneyFlowTHSFieldName,
@@ -39,9 +39,9 @@ var stockDailyConceptMoneyFlowTHSFields = []string{
 	StockDailyConceptMoneyFlowTHSFieldNetAmount,
 }
 
-// stockDailyConceptMoneyFlowTHSAPIName is the name of the moneyflow_cnt_ths API, it also keys the
+// StockDailyConceptMoneyFlowTHSAPIName is the name of the moneyflow_cnt_ths API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockDailyConceptMoneyFlowTHSAPIName = "moneyflow_cnt_ths"
+const StockDailyConceptMoneyFlowTHSAPIName = "moneyflow_cnt_ths"
 
 // StockDailyConceptMoneyFlowTHSParams holds the input parameters of the moneyflow_cnt_ths API.
 // Every parameter is optional.
@@ -60,17 +60,17 @@ type StockDailyConceptMoneyFlowTHSParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *StockDailyConceptMoneyFlowTHSParams) validate() error {
-	if err := validateDate(stockDailyConceptMoneyFlowTHSAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(StockDailyConceptMoneyFlowTHSAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockDailyConceptMoneyFlowTHSAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(StockDailyConceptMoneyFlowTHSAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockDailyConceptMoneyFlowTHSAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(StockDailyConceptMoneyFlowTHSAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockDailyConceptMoneyFlowTHSFields, field) {
+		if !slices.Contains(StockDailyConceptMoneyFlowTHSFields, field) {
 			return fmt.Errorf("moneyflow_cnt_ths: unknown field %q", field)
 		}
 	}
@@ -116,7 +116,7 @@ func (s *StockAPI) DailyConceptMoneyFlowTHS(ctx context.Context, params *StockDa
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockDailyConceptMoneyFlowTHSAPIName,
+		APIName: StockDailyConceptMoneyFlowTHSAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

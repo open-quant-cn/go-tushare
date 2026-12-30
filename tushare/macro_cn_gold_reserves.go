@@ -18,7 +18,7 @@ const (
 )
 
 // Values accepted by the gold_reserves API.
-var cnGoldReservesFields = []string{
+var CnGoldReservesFields = []string{
 	CNGoldReservesFieldMonth,
 	CNGoldReservesFieldAnnDate,
 	CNGoldReservesFieldGoldUsd,
@@ -27,9 +27,9 @@ var cnGoldReservesFields = []string{
 	CNGoldReservesFieldGoldOz,
 }
 
-// cnGoldReservesAPIName is the name of the gold_reserves API, it also keys the
+// CnGoldReservesAPIName is the name of the gold_reserves API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const cnGoldReservesAPIName = "gold_reserves"
+const CnGoldReservesAPIName = "gold_reserves"
 
 // CNGoldReservesParams holds the input parameters of the gold_reserves API.
 // Every parameter is optional.
@@ -47,7 +47,7 @@ type CNGoldReservesParams struct {
 // validate checks the parameters against the values accepted by the API.
 func (p *CNGoldReservesParams) validate() error {
 	for _, field := range p.Fields {
-		if !slices.Contains(cnGoldReservesFields, field) {
+		if !slices.Contains(CnGoldReservesFields, field) {
 			return fmt.Errorf("gold_reserves: unknown field %q", field)
 		}
 	}
@@ -87,7 +87,7 @@ func (s *MacroAPI) CNGoldReserves(ctx context.Context, params *CNGoldReservesPar
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: cnGoldReservesAPIName,
+		APIName: CnGoldReservesAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

@@ -114,7 +114,7 @@ func TestStockDailyMarginTradingSummaryAllFields(t *testing.T) {
 
 	items, err := api.DailyMarginTradingSummary(context.Background(), &StockDailyMarginTradingSummaryParams{
 		TradeDate: "20180802",
-		Fields:    stockDailyMarginTradingSummaryFields,
+		Fields:    StockDailyMarginTradingSummaryFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

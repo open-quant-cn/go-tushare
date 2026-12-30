@@ -106,7 +106,7 @@ func TestUSTradingCalendarAllFields(t *testing.T) {
 	items, err := api.USTradingCalendar(context.Background(), &USTradingCalendarParams{
 		StartDate: "20200101",
 		EndDate:   "20200701",
-		Fields:    usTradingCalendarFields,
+		Fields:    UsTradingCalendarFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

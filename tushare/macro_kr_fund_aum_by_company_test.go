@@ -114,7 +114,7 @@ func TestKRFundAUMByCompanyAllFields(t *testing.T) {
 
 	items, err := api.KRFundAUMByCompany(context.Background(), &KRFundAUMByCompanyParams{
 		TradeDate: "20261104",
-		Fields:    krFundAUMByCompanyFields,
+		Fields:    KrFundAUMByCompanyFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

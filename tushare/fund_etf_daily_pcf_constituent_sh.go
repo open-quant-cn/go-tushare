@@ -22,7 +22,7 @@ const (
 )
 
 // Values accepted by the etf_sh_cons API.
-var fundETFDailyPCFConstituentSHFields = []string{
+var FundETFDailyPCFConstituentSHFields = []string{
 	FundETFDailyPCFConstituentSHFieldTradeDate,
 	FundETFDailyPCFConstituentSHFieldTSCode,
 	FundETFDailyPCFConstituentSHFieldConCode,
@@ -35,9 +35,9 @@ var fundETFDailyPCFConstituentSHFields = []string{
 	FundETFDailyPCFConstituentSHFieldExchange,
 }
 
-// fundETFDailyPCFConstituentSHAPIName is the name of the etf_sh_cons API, it also keys the
+// FundETFDailyPCFConstituentSHAPIName is the name of the etf_sh_cons API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const fundETFDailyPCFConstituentSHAPIName = "etf_sh_cons"
+const FundETFDailyPCFConstituentSHAPIName = "etf_sh_cons"
 
 // FundETFDailyPCFConstituentSHParams holds the input parameters of the etf_sh_cons API.
 // Every parameter is optional.
@@ -61,17 +61,17 @@ func (p *FundETFDailyPCFConstituentSHParams) validate() error {
 	if p.TSCode != "" && !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("etf_sh_cons: invalid ts_code %q", p.TSCode)
 	}
-	if err := validateDate(fundETFDailyPCFConstituentSHAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(FundETFDailyPCFConstituentSHAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(fundETFDailyPCFConstituentSHAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(FundETFDailyPCFConstituentSHAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(fundETFDailyPCFConstituentSHAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(FundETFDailyPCFConstituentSHAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(fundETFDailyPCFConstituentSHFields, field) {
+		if !slices.Contains(FundETFDailyPCFConstituentSHFields, field) {
 			return fmt.Errorf("etf_sh_cons: unknown field %q", field)
 		}
 	}
@@ -116,7 +116,7 @@ func (s *FundAPI) ETFDailyPCFConstituentSH(ctx context.Context, params *FundETFD
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: fundETFDailyPCFConstituentSHAPIName,
+		APIName: FundETFDailyPCFConstituentSHAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

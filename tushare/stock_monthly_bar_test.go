@@ -124,7 +124,7 @@ func TestStockMonthlyBarAllFields(t *testing.T) {
 
 	items, err := api.MonthlyBar(context.Background(), &StockMonthlyBarParams{
 		TradeDate: "20181031",
-		Fields:    stockMonthlyBarFields,
+		Fields:    StockMonthlyBarFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

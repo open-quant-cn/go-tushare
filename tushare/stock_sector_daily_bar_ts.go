@@ -45,7 +45,7 @@ const (
 )
 
 // Values accepted by the ts_daily API.
-var stockSectorDailyBarTSFields = []string{
+var StockSectorDailyBarTSFields = []string{
 	StockSectorDailyBarTSFieldTSCode,
 	StockSectorDailyBarTSFieldTradeDate,
 	StockSectorDailyBarTSFieldOpen,
@@ -81,9 +81,9 @@ var stockSectorDailyBarTSFields = []string{
 	StockSectorDailyBarTSFieldNewHighLow60,
 }
 
-// stockSectorDailyBarTSAPIName is the name of the ts_daily API, it also keys the
+// StockSectorDailyBarTSAPIName is the name of the ts_daily API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockSectorDailyBarTSAPIName = "ts_daily"
+const StockSectorDailyBarTSAPIName = "ts_daily"
 
 // StockSectorDailyBarTSParams holds the input parameters of the ts_daily API.
 // Every parameter is optional.
@@ -102,17 +102,17 @@ type StockSectorDailyBarTSParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *StockSectorDailyBarTSParams) validate() error {
-	if err := validateDate(stockSectorDailyBarTSAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(StockSectorDailyBarTSAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockSectorDailyBarTSAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(StockSectorDailyBarTSAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockSectorDailyBarTSAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(StockSectorDailyBarTSAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockSectorDailyBarTSFields, field) {
+		if !slices.Contains(StockSectorDailyBarTSFields, field) {
 			return fmt.Errorf("ts_daily: unknown field %q", field)
 		}
 	}
@@ -179,7 +179,7 @@ func (s *StockAPI) SectorDailyBarTS(ctx context.Context, params *StockSectorDail
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockSectorDailyBarTSAPIName,
+		APIName: StockSectorDailyBarTSAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

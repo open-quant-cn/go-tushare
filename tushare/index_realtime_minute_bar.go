@@ -21,7 +21,7 @@ const (
 
 // Values accepted by the rt_idx_min API.
 var (
-	indexRealtimeMinuteBarFields = []string{
+	IndexRealtimeMinuteBarFields = []string{
 		IndexRealtimeMinuteBarFieldTSCode,
 		IndexRealtimeMinuteBarFieldTime,
 		IndexRealtimeMinuteBarFieldOpen,
@@ -33,9 +33,9 @@ var (
 	}
 )
 
-// indexRealtimeMinuteBarAPIName is the name of the rt_idx_min API, it also keys the
+// IndexRealtimeMinuteBarAPIName is the name of the rt_idx_min API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const indexRealtimeMinuteBarAPIName = "rt_idx_min"
+const IndexRealtimeMinuteBarAPIName = "rt_idx_min"
 
 // IndexRealtimeMinuteBarParams holds the input parameters of the rt_idx_min
 // API. Freq and TSCode are required.
@@ -53,14 +53,14 @@ func (p *IndexRealtimeMinuteBarParams) validate() error {
 	if p.Freq == "" {
 		return fmt.Errorf("rt_idx_min: freq is required")
 	}
-	if !slices.Contains(realtimeMinuteBarFreqs, p.Freq) {
+	if !slices.Contains(RealtimeMinuteBarFreqs, p.Freq) {
 		return fmt.Errorf("rt_idx_min: invalid freq %q", p.Freq)
 	}
 	if p.TSCode == "" {
 		return fmt.Errorf("rt_idx_min: ts_code is required")
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(indexRealtimeMinuteBarFields, field) {
+		if !slices.Contains(IndexRealtimeMinuteBarFields, field) {
 			return fmt.Errorf("rt_idx_min: unknown field %q", field)
 		}
 	}
@@ -103,7 +103,7 @@ func (s *IndexAPI) RealtimeMinuteBar(ctx context.Context, params *IndexRealtimeM
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: indexRealtimeMinuteBarAPIName,
+		APIName: IndexRealtimeMinuteBarAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

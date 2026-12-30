@@ -19,7 +19,7 @@ const (
 )
 
 // Values accepted by the block_trade API.
-var stockBlockTradeFields = []string{
+var StockBlockTradeFields = []string{
 	StockBlockTradeFieldTSCode,
 	StockBlockTradeFieldTradeDate,
 	StockBlockTradeFieldPrice,
@@ -29,9 +29,9 @@ var stockBlockTradeFields = []string{
 	StockBlockTradeFieldSeller,
 }
 
-// stockBlockTradeAPIName is the name of the block_trade API, it also keys the
+// StockBlockTradeAPIName is the name of the block_trade API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockBlockTradeAPIName = "block_trade"
+const StockBlockTradeAPIName = "block_trade"
 
 // StockBlockTradeParams holds the input parameters of the block_trade API.
 // At least one of TSCode, TradeDate, StartDate and EndDate is required.
@@ -56,17 +56,17 @@ func (p *StockBlockTradeParams) validate() error {
 	if p.TSCode != "" && !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("block_trade: invalid ts_code %q", p.TSCode)
 	}
-	if err := validateDate(stockBlockTradeAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(StockBlockTradeAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockBlockTradeAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(StockBlockTradeAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockBlockTradeAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(StockBlockTradeAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockBlockTradeFields, field) {
+		if !slices.Contains(StockBlockTradeFields, field) {
 			return fmt.Errorf("block_trade: unknown field %q", field)
 		}
 	}
@@ -109,7 +109,7 @@ func (s *StockAPI) BlockTrade(ctx context.Context, params *StockBlockTradeParams
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockBlockTradeAPIName,
+		APIName: StockBlockTradeAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

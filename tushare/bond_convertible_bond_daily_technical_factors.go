@@ -101,7 +101,7 @@ const (
 )
 
 // Values accepted by the cb_factor_pro API.
-var convertibleBondDailyTechnicalFactorsFields = []string{
+var ConvertibleBondDailyTechnicalFactorsFields = []string{
 	ConvertibleBondDailyTechnicalFactorsFieldTSCode,
 	ConvertibleBondDailyTechnicalFactorsFieldTradeDate,
 	ConvertibleBondDailyTechnicalFactorsFieldOpen,
@@ -193,9 +193,9 @@ var convertibleBondDailyTechnicalFactorsFields = []string{
 	ConvertibleBondDailyTechnicalFactorsFieldXsiiTd4Bfq,
 }
 
-// convertibleBondDailyTechnicalFactorsAPIName is the name of the cb_factor_pro API, it also keys the
+// ConvertibleBondDailyTechnicalFactorsAPIName is the name of the cb_factor_pro API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const convertibleBondDailyTechnicalFactorsAPIName = "cb_factor_pro"
+const ConvertibleBondDailyTechnicalFactorsAPIName = "cb_factor_pro"
 
 // ConvertibleBondDailyTechnicalFactorsParams holds the input parameters of the cb_factor_pro API.
 // Every parameter is optional.
@@ -217,17 +217,17 @@ func (p *ConvertibleBondDailyTechnicalFactorsParams) validate() error {
 	if p.TSCode != "" && !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("cb_factor_pro: invalid ts_code %q", p.TSCode)
 	}
-	if err := validateDate(convertibleBondDailyTechnicalFactorsAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(ConvertibleBondDailyTechnicalFactorsAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(convertibleBondDailyTechnicalFactorsAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(ConvertibleBondDailyTechnicalFactorsAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
-	if err := validateDate(convertibleBondDailyTechnicalFactorsAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(ConvertibleBondDailyTechnicalFactorsAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(convertibleBondDailyTechnicalFactorsFields, field) {
+		if !slices.Contains(ConvertibleBondDailyTechnicalFactorsFields, field) {
 			return fmt.Errorf("cb_factor_pro: unknown field %q", field)
 		}
 	}
@@ -351,7 +351,7 @@ func (s *BondAPI) ConvertibleBondDailyTechnicalFactors(ctx context.Context, para
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: convertibleBondDailyTechnicalFactorsAPIName,
+		APIName: ConvertibleBondDailyTechnicalFactorsAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

@@ -93,7 +93,7 @@ func TestStockSTAllFields(t *testing.T) {
 
 	items, err := api.ST(context.Background(), &StockSTParams{
 		TradeDate: "20250813",
-		Fields:    stockSTFields,
+		Fields:    StockSTFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

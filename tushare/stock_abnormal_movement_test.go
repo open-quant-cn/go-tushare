@@ -108,7 +108,7 @@ func TestStockAbnormalMovementAllFields(t *testing.T) {
 	})
 
 	items, err := api.StockAbnormalMovement(context.Background(), &StockAbnormalMovementParams{
-		Fields: stockAbnormalMovementFields,
+		Fields: StockAbnormalMovementFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

@@ -17,7 +17,7 @@ const (
 )
 
 // Values accepted by the us_unemployment API.
-var usLaborMarketIndicatorsFields = []string{
+var UsLaborMarketIndicatorsFields = []string{
 	USLaborMarketIndicatorsFieldTradeDate,
 	USLaborMarketIndicatorsFieldCategory,
 	USLaborMarketIndicatorsFieldFrequency,
@@ -25,9 +25,9 @@ var usLaborMarketIndicatorsFields = []string{
 	USLaborMarketIndicatorsFieldValue,
 }
 
-// usLaborMarketIndicatorsAPIName is the name of the us_unemployment API, it also keys the
+// UsLaborMarketIndicatorsAPIName is the name of the us_unemployment API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const usLaborMarketIndicatorsAPIName = "us_unemployment"
+const UsLaborMarketIndicatorsAPIName = "us_unemployment"
 
 // USLaborMarketIndicatorsParams holds the input parameters of the us_unemployment API.
 // Every parameter is optional.
@@ -44,17 +44,17 @@ type USLaborMarketIndicatorsParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *USLaborMarketIndicatorsParams) validate() error {
-	if err := validateDate(usLaborMarketIndicatorsAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(UsLaborMarketIndicatorsAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(usLaborMarketIndicatorsAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(UsLaborMarketIndicatorsAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(usLaborMarketIndicatorsAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(UsLaborMarketIndicatorsAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(usLaborMarketIndicatorsFields, field) {
+		if !slices.Contains(UsLaborMarketIndicatorsFields, field) {
 			return fmt.Errorf("us_unemployment: unknown field %q", field)
 		}
 	}
@@ -93,7 +93,7 @@ func (s *MacroAPI) USLaborMarketIndicators(ctx context.Context, params *USLaborM
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: usLaborMarketIndicatorsAPIName,
+		APIName: UsLaborMarketIndicatorsAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

@@ -23,7 +23,7 @@ const (
 )
 
 // Values accepted by the index_weekly API.
-var indexWeeklyBarFields = []string{
+var IndexWeeklyBarFields = []string{
 	IndexWeeklyBarFieldTSCode,
 	IndexWeeklyBarFieldTradeDate,
 	IndexWeeklyBarFieldClose,
@@ -37,9 +37,9 @@ var indexWeeklyBarFields = []string{
 	IndexWeeklyBarFieldAmount,
 }
 
-// indexWeeklyBarAPIName is the name of the index_weekly API, it also keys the
+// IndexWeeklyBarAPIName is the name of the index_weekly API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const indexWeeklyBarAPIName = "index_weekly"
+const IndexWeeklyBarAPIName = "index_weekly"
 
 // IndexWeeklyBarParams holds the input parameters of the index_weekly API.
 // Every parameter is optional.
@@ -58,17 +58,17 @@ type IndexWeeklyBarParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *IndexWeeklyBarParams) validate() error {
-	if err := validateDate(indexWeeklyBarAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(IndexWeeklyBarAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(indexWeeklyBarAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(IndexWeeklyBarAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(indexWeeklyBarAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(IndexWeeklyBarAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(indexWeeklyBarFields, field) {
+		if !slices.Contains(IndexWeeklyBarFields, field) {
 			return fmt.Errorf("index_weekly: unknown field %q", field)
 		}
 	}
@@ -112,7 +112,7 @@ func (s *IndexAPI) WeeklyBar(ctx context.Context, params *IndexWeeklyBarParams, 
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: indexWeeklyBarAPIName,
+		APIName: IndexWeeklyBarAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

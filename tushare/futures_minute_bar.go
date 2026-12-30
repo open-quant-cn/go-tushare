@@ -22,7 +22,7 @@ const (
 
 // Values accepted by the ft_mins API.
 var (
-	futuresMinuteBarFields = []string{
+	FuturesMinuteBarFields = []string{
 		FuturesMinuteBarFieldTSCode,
 		FuturesMinuteBarFieldTradeTime,
 		FuturesMinuteBarFieldOpen,
@@ -35,9 +35,9 @@ var (
 	}
 )
 
-// futuresMinuteBarAPIName is the name of the ft_mins API, it also keys the
+// FuturesMinuteBarAPIName is the name of the ft_mins API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const futuresMinuteBarAPIName = "ft_mins"
+const FuturesMinuteBarAPIName = "ft_mins"
 
 // FuturesMinuteBarParams holds the input parameters of the ft_mins API.
 // TSCode and Freq are required.
@@ -63,17 +63,17 @@ func (p *FuturesMinuteBarParams) validate() error {
 	if p.Freq == "" {
 		return fmt.Errorf("ft_mins: freq is required")
 	}
-	if !slices.Contains(minuteBarFreqs, p.Freq) {
+	if !slices.Contains(MinuteBarFreqs, p.Freq) {
 		return fmt.Errorf("ft_mins: invalid freq %q", p.Freq)
 	}
-	if err := validateDateTime(futuresMinuteBarAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDateTime(FuturesMinuteBarAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDateTime(futuresMinuteBarAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDateTime(FuturesMinuteBarAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(futuresMinuteBarFields, field) {
+		if !slices.Contains(FuturesMinuteBarFields, field) {
 			return fmt.Errorf("ft_mins: unknown field %q", field)
 		}
 	}
@@ -119,7 +119,7 @@ func (s *FuturesAPI) FuturesMinuteBar(ctx context.Context, params *FuturesMinute
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: futuresMinuteBarAPIName,
+		APIName: FuturesMinuteBarAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

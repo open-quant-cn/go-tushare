@@ -18,7 +18,7 @@ const (
 
 // Values accepted by the hk_income API.
 var (
-	hkIncomeStatementFields = []string{
+	HkIncomeStatementFields = []string{
 		HKIncomeStatementFieldTSCode,
 		HKIncomeStatementFieldEndDate,
 		HKIncomeStatementFieldName,
@@ -27,9 +27,9 @@ var (
 	}
 )
 
-// hkIncomeStatementAPIName is the name of the hk_income API, it also keys the
+// HkIncomeStatementAPIName is the name of the hk_income API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const hkIncomeStatementAPIName = "hk_income"
+const HkIncomeStatementAPIName = "hk_income"
 
 // HKIncomeStatementParams holds the input parameters of the hk_income API.
 // TSCode is required.
@@ -53,17 +53,17 @@ func (p *HKIncomeStatementParams) validate() error {
 	if p.TSCode == "" {
 		return fmt.Errorf("hk_income: ts_code is required")
 	}
-	if err := validateDate(hkIncomeStatementAPIName, "period", p.Period); err != nil {
+	if err := validateDate(HkIncomeStatementAPIName, "period", p.Period); err != nil {
 		return err
 	}
-	if err := validateDate(hkIncomeStatementAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(HkIncomeStatementAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(hkIncomeStatementAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(HkIncomeStatementAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(hkIncomeStatementFields, field) {
+		if !slices.Contains(HkIncomeStatementFields, field) {
 			return fmt.Errorf("hk_income: unknown field %q", field)
 		}
 	}
@@ -102,7 +102,7 @@ func (s *StockAPI) HKIncomeStatement(ctx context.Context, params *HKIncomeStatem
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: hkIncomeStatementAPIName,
+		APIName: HkIncomeStatementAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

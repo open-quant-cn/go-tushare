@@ -19,7 +19,7 @@ const (
 )
 
 // Values accepted by the stk_funding_kofia API.
-var krStockMarketFundingFields = []string{
+var KrStockMarketFundingFields = []string{
 	KRStockMarketFundingFieldTradeDate,
 	KRStockMarketFundingFieldInvestorDeposits,
 	KRStockMarketFundingFieldInvestorDepositsDeriv,
@@ -29,9 +29,9 @@ var krStockMarketFundingFields = []string{
 	KRStockMarketFundingFieldLiqToRecvRatio,
 }
 
-// krStockMarketFundingAPIName is the name of the stk_funding_kofia API, it also keys the
+// KrStockMarketFundingAPIName is the name of the stk_funding_kofia API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const krStockMarketFundingAPIName = "stk_funding_kofia"
+const KrStockMarketFundingAPIName = "stk_funding_kofia"
 
 // KRStockMarketFundingParams holds the input parameters of the stk_funding_kofia API.
 // Every parameter is optional.
@@ -48,17 +48,17 @@ type KRStockMarketFundingParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *KRStockMarketFundingParams) validate() error {
-	if err := validateDate(krStockMarketFundingAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(KrStockMarketFundingAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(krStockMarketFundingAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(KrStockMarketFundingAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(krStockMarketFundingAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(KrStockMarketFundingAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(krStockMarketFundingFields, field) {
+		if !slices.Contains(KrStockMarketFundingFields, field) {
 			return fmt.Errorf("stk_funding_kofia: unknown field %q", field)
 		}
 	}
@@ -98,7 +98,7 @@ func (s *MacroAPI) KRStockMarketFunding(ctx context.Context, params *KRStockMark
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: krStockMarketFundingAPIName,
+		APIName: KrStockMarketFundingAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

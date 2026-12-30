@@ -23,7 +23,7 @@ const (
 )
 
 // Values accepted by the weekly API.
-var stockWeeklyBarFields = []string{
+var StockWeeklyBarFields = []string{
 	StockWeeklyBarFieldTSCode,
 	StockWeeklyBarFieldTradeDate,
 	StockWeeklyBarFieldClose,
@@ -37,9 +37,9 @@ var stockWeeklyBarFields = []string{
 	StockWeeklyBarFieldAmount,
 }
 
-// stockWeeklyBarAPIName is the name of the weekly API, it also keys the rate
+// StockWeeklyBarAPIName is the name of the weekly API, it also keys the rate
 // limit declared by the API in apiRateLimits.
-const stockWeeklyBarAPIName = "weekly"
+const StockWeeklyBarAPIName = "weekly"
 
 // StockWeeklyBarParams holds the input parameters of the weekly API. One of
 // TSCode and TradeDate is required.
@@ -64,17 +64,17 @@ func (p *StockWeeklyBarParams) validate() error {
 	if p.TSCode != "" && !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("weekly: invalid ts_code %q", p.TSCode)
 	}
-	if err := validateDate(stockWeeklyBarAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(StockWeeklyBarAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockWeeklyBarAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(StockWeeklyBarAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockWeeklyBarAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(StockWeeklyBarAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockWeeklyBarFields, field) {
+		if !slices.Contains(StockWeeklyBarFields, field) {
 			return fmt.Errorf("weekly: unknown field %q", field)
 		}
 	}
@@ -122,7 +122,7 @@ func (s *StockAPI) WeeklyBar(ctx context.Context, params *StockWeeklyBarParams, 
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockWeeklyBarAPIName,
+		APIName: StockWeeklyBarAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

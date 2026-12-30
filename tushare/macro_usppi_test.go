@@ -107,7 +107,7 @@ func TestUSPPIAllFields(t *testing.T) {
 
 	items, err := api.USPPI(context.Background(), &USPPIParams{
 		TradeDate: "20260901",
-		Fields:    usppiFields,
+		Fields:    UsppiFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

@@ -114,7 +114,7 @@ func TestStockDividendAllFields(t *testing.T) {
 
 	items, err := api.Dividend(context.Background(), &StockDividendParams{
 		TSCode: "600000.SH",
-		Fields: stockDividendFields,
+		Fields: StockDividendFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

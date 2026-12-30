@@ -24,7 +24,7 @@ const (
 )
 
 // Values accepted by the forecast API.
-var stockEarningsForecastFields = []string{
+var StockEarningsForecastFields = []string{
 	StockEarningsForecastFieldTSCode,
 	StockEarningsForecastFieldAnnDate,
 	StockEarningsForecastFieldEndDate,
@@ -39,9 +39,9 @@ var stockEarningsForecastFields = []string{
 	StockEarningsForecastFieldChangeReason,
 }
 
-// stockEarningsForecastAPIName is the name of the forecast API, it also keys the
+// StockEarningsForecastAPIName is the name of the forecast API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockEarningsForecastAPIName = "forecast"
+const StockEarningsForecastAPIName = "forecast"
 
 // StockEarningsForecastType is the type of an earnings forecast.
 type StockEarningsForecastType string
@@ -58,8 +58,8 @@ const (
 	StockEarningsForecastTypeSlightDecrease  StockEarningsForecastType = "略减"
 )
 
-// stockEarningsForecastTypes are the forecast types accepted by the forecast API.
-var stockEarningsForecastTypes = []StockEarningsForecastType{
+// StockEarningsForecastTypes are the forecast types accepted by the forecast API.
+var StockEarningsForecastTypes = []StockEarningsForecastType{
 	StockEarningsForecastTypePreIncrease,
 	StockEarningsForecastTypePreDecrease,
 	StockEarningsForecastTypeTurnProfit,
@@ -97,23 +97,23 @@ func (p *StockEarningsForecastParams) validate() error {
 	if p.TSCode != "" && !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("forecast: invalid ts_code %q", p.TSCode)
 	}
-	if err := validateDate(stockEarningsForecastAPIName, "ann_date", p.AnnDate); err != nil {
+	if err := validateDate(StockEarningsForecastAPIName, "ann_date", p.AnnDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockEarningsForecastAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(StockEarningsForecastAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockEarningsForecastAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(StockEarningsForecastAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockEarningsForecastAPIName, "period", p.Period); err != nil {
+	if err := validateDate(StockEarningsForecastAPIName, "period", p.Period); err != nil {
 		return err
 	}
-	if p.Type != "" && !slices.Contains(stockEarningsForecastTypes, p.Type) {
+	if p.Type != "" && !slices.Contains(StockEarningsForecastTypes, p.Type) {
 		return fmt.Errorf("forecast: invalid type %q", p.Type)
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockEarningsForecastFields, field) {
+		if !slices.Contains(StockEarningsForecastFields, field) {
 			return fmt.Errorf("forecast: unknown field %q", field)
 		}
 	}
@@ -163,7 +163,7 @@ func (s *StockAPI) EarningsForecast(ctx context.Context, params *StockEarningsFo
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockEarningsForecastAPIName,
+		APIName: StockEarningsForecastAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

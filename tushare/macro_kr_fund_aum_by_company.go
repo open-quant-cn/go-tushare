@@ -34,7 +34,7 @@ const (
 )
 
 // Values accepted by the fund_aum_amc_kofia API.
-var krFundAUMByCompanyFields = []string{
+var KrFundAUMByCompanyFields = []string{
 	KRFundAUMByCompanyFieldTradeDate,
 	KRFundAUMByCompanyFieldValueType,
 	KRFundAUMByCompanyFieldInvestmentRegion,
@@ -59,9 +59,9 @@ var krFundAUMByCompanyFields = []string{
 	KRFundAUMByCompanyFieldChangePrevYear,
 }
 
-// krFundAUMByCompanyAPIName is the name of the fund_aum_amc_kofia API, it also keys the
+// KrFundAUMByCompanyAPIName is the name of the fund_aum_amc_kofia API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const krFundAUMByCompanyAPIName = "fund_aum_amc_kofia"
+const KrFundAUMByCompanyAPIName = "fund_aum_amc_kofia"
 
 // KRFundAUMByCompanyParams holds the input parameters of the fund_aum_amc_kofia API.
 // Every parameter is optional.
@@ -78,17 +78,17 @@ type KRFundAUMByCompanyParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *KRFundAUMByCompanyParams) validate() error {
-	if err := validateDate(krFundAUMByCompanyAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(KrFundAUMByCompanyAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(krFundAUMByCompanyAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(KrFundAUMByCompanyAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(krFundAUMByCompanyAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(KrFundAUMByCompanyAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(krFundAUMByCompanyFields, field) {
+		if !slices.Contains(KrFundAUMByCompanyFields, field) {
 			return fmt.Errorf("fund_aum_amc_kofia: unknown field %q", field)
 		}
 	}
@@ -144,7 +144,7 @@ func (s *MacroAPI) KRFundAUMByCompany(ctx context.Context, params *KRFundAUMByCo
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: krFundAUMByCompanyAPIName,
+		APIName: KrFundAUMByCompanyAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

@@ -101,7 +101,7 @@ func TestStockShareholderCountAllFields(t *testing.T) {
 	})
 
 	items, err := api.ShareholderCount(context.Background(), &StockShareholderCountParams{
-		Fields: stockShareholderCountFields,
+		Fields: StockShareholderCountFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

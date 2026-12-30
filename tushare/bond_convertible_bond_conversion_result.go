@@ -27,7 +27,7 @@ const (
 )
 
 // Values accepted by the cb_share API.
-var convertibleBondConversionResultFields = []string{
+var ConvertibleBondConversionResultFields = []string{
 	ConvertibleBondConversionResultFieldTSCode,
 	ConvertibleBondConversionResultFieldBondShortName,
 	ConvertibleBondConversionResultFieldPublishDate,
@@ -45,9 +45,9 @@ var convertibleBondConversionResultFields = []string{
 	ConvertibleBondConversionResultFieldTotalShares,
 }
 
-// convertibleBondConversionResultAPIName is the name of the cb_share API, it also keys the
+// ConvertibleBondConversionResultAPIName is the name of the cb_share API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const convertibleBondConversionResultAPIName = "cb_share"
+const ConvertibleBondConversionResultAPIName = "cb_share"
 
 // ConvertibleBondConversionResultParams holds the input parameters of the cb_share API.
 // TSCode is required.
@@ -72,17 +72,17 @@ func (p *ConvertibleBondConversionResultParams) validate() error {
 	if !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("cb_share: invalid ts_code %q", p.TSCode)
 	}
-	if err := validateDate(convertibleBondConversionResultAPIName, "ann_date", p.AnnDate); err != nil {
+	if err := validateDate(ConvertibleBondConversionResultAPIName, "ann_date", p.AnnDate); err != nil {
 		return err
 	}
-	if err := validateDate(convertibleBondConversionResultAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(ConvertibleBondConversionResultAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(convertibleBondConversionResultAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(ConvertibleBondConversionResultAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(convertibleBondConversionResultFields, field) {
+		if !slices.Contains(ConvertibleBondConversionResultFields, field) {
 			return fmt.Errorf("cb_share: unknown field %q", field)
 		}
 	}
@@ -132,7 +132,7 @@ func (s *BondAPI) ConvertibleBondConversionResult(ctx context.Context, params *C
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: convertibleBondConversionResultAPIName,
+		APIName: ConvertibleBondConversionResultAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

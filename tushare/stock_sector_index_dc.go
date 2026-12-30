@@ -25,7 +25,7 @@ const (
 )
 
 // Values accepted by the dc_index API.
-var stockSectorIndexDCFields = []string{
+var StockSectorIndexDCFields = []string{
 	StockSectorIndexDCFieldTSCode,
 	StockSectorIndexDCFieldTradeDate,
 	StockSectorIndexDCFieldName,
@@ -41,9 +41,9 @@ var stockSectorIndexDCFields = []string{
 	StockSectorIndexDCFieldLevel,
 }
 
-// stockSectorIndexDCAPIName is the name of the dc_index API, it also keys the
+// StockSectorIndexDCAPIName is the name of the dc_index API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockSectorIndexDCAPIName = "dc_index"
+const StockSectorIndexDCAPIName = "dc_index"
 
 // StockSectorIndexDCIdxType is the type of the board of the dc_index API.
 type StockSectorIndexDCIdxType string
@@ -55,8 +55,8 @@ const (
 	StockSectorIndexDCIdxTypeRegion   StockSectorIndexDCIdxType = "地域板块"
 )
 
-// stockSectorIndexDCIdxTypes are the board types accepted by the dc_index API.
-var stockSectorIndexDCIdxTypes = []StockSectorIndexDCIdxType{
+// StockSectorIndexDCIdxTypes are the board types accepted by the dc_index API.
+var StockSectorIndexDCIdxTypes = []StockSectorIndexDCIdxType{
 	StockSectorIndexDCIdxTypeIndustry,
 	StockSectorIndexDCIdxTypeConcept,
 	StockSectorIndexDCIdxTypeRegion,
@@ -86,20 +86,20 @@ func (p *StockSectorIndexDCParams) validate() error {
 	if p.IdxType == "" {
 		return fmt.Errorf("dc_index: idx_type is required")
 	}
-	if err := validateDate(stockSectorIndexDCAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(StockSectorIndexDCAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockSectorIndexDCAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(StockSectorIndexDCAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockSectorIndexDCAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(StockSectorIndexDCAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
-	if p.IdxType != "" && !slices.Contains(stockSectorIndexDCIdxTypes, p.IdxType) {
+	if p.IdxType != "" && !slices.Contains(StockSectorIndexDCIdxTypes, p.IdxType) {
 		return fmt.Errorf("dc_index: invalid idx_type %q", p.IdxType)
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockSectorIndexDCFields, field) {
+		if !slices.Contains(StockSectorIndexDCFields, field) {
 			return fmt.Errorf("dc_index: unknown field %q", field)
 		}
 	}
@@ -146,7 +146,7 @@ func (s *StockAPI) SectorIndexDC(ctx context.Context, params *StockSectorIndexDC
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockSectorIndexDCAPIName,
+		APIName: StockSectorIndexDCAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

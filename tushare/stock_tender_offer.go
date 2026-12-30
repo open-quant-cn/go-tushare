@@ -30,7 +30,7 @@ const (
 )
 
 // Values accepted by the tender_offer API.
-var stockTenderOfferFields = []string{
+var StockTenderOfferFields = []string{
 	StockTenderOfferFieldTSCode,
 	StockTenderOfferFieldTradeDate,
 	StockTenderOfferFieldExchange,
@@ -51,12 +51,12 @@ var stockTenderOfferFields = []string{
 	StockTenderOfferFieldNetShare,
 }
 
-// stockTenderOfferAPIName is the name of the tender_offer API, it also keys the
+// StockTenderOfferAPIName is the name of the tender_offer API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockTenderOfferAPIName = "tender_offer"
+const StockTenderOfferAPIName = "tender_offer"
 
-// stockTenderOfferExchanges are the exchanges accepted by the tender_offer API.
-var stockTenderOfferExchanges = []Exchange{
+// StockTenderOfferExchanges are the exchanges accepted by the tender_offer API.
+var StockTenderOfferExchanges = []Exchange{
 	ExchangeSSE,
 	ExchangeSZSE,
 	ExchangeBSE,
@@ -84,20 +84,20 @@ func (p *StockTenderOfferParams) validate() error {
 	if p.TSCode != "" && !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("tender_offer: invalid ts_code %q", p.TSCode)
 	}
-	if p.Exchange != "" && !slices.Contains(stockTenderOfferExchanges, p.Exchange) {
+	if p.Exchange != "" && !slices.Contains(StockTenderOfferExchanges, p.Exchange) {
 		return fmt.Errorf("tender_offer: invalid exchange %q", p.Exchange)
 	}
-	if err := validateDate(stockTenderOfferAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(StockTenderOfferAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockTenderOfferAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(StockTenderOfferAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockTenderOfferAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(StockTenderOfferAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockTenderOfferFields, field) {
+		if !slices.Contains(StockTenderOfferFields, field) {
 			return fmt.Errorf("tender_offer: unknown field %q", field)
 		}
 	}
@@ -152,7 +152,7 @@ func (s *StockAPI) TenderOffer(ctx context.Context, params *StockTenderOfferPara
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockTenderOfferAPIName,
+		APIName: StockTenderOfferAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

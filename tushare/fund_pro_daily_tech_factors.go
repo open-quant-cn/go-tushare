@@ -102,7 +102,7 @@ const (
 )
 
 // Values accepted by the fund_factor_pro API.
-var fundProDailyTechFactorsFields = []string{
+var FundProDailyTechFactorsFields = []string{
 	FundProDailyTechFactorsFieldTSCode,
 	FundProDailyTechFactorsFieldTradeDate,
 	FundProDailyTechFactorsFieldTradeDateDoris,
@@ -195,9 +195,9 @@ var fundProDailyTechFactorsFields = []string{
 	FundProDailyTechFactorsFieldXsiiTd4Bfq,
 }
 
-// fundProDailyTechFactorsAPIName is the name of the fund_factor_pro API, it also keys the
+// FundProDailyTechFactorsAPIName is the name of the fund_factor_pro API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const fundProDailyTechFactorsAPIName = "fund_factor_pro"
+const FundProDailyTechFactorsAPIName = "fund_factor_pro"
 
 // FundProDailyTechFactorsParams holds the input parameters of the fund_factor_pro API.
 // Every parameter is optional.
@@ -219,17 +219,17 @@ func (p *FundProDailyTechFactorsParams) validate() error {
 	if p.TSCode != "" && !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("fund_factor_pro: invalid ts_code %q", p.TSCode)
 	}
-	if err := validateDate(fundProDailyTechFactorsAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(FundProDailyTechFactorsAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(fundProDailyTechFactorsAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(FundProDailyTechFactorsAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
-	if err := validateDate(fundProDailyTechFactorsAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(FundProDailyTechFactorsAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(fundProDailyTechFactorsFields, field) {
+		if !slices.Contains(FundProDailyTechFactorsFields, field) {
 			return fmt.Errorf("fund_factor_pro: unknown field %q", field)
 		}
 	}
@@ -354,7 +354,7 @@ func (s *FundAPI) ProDailyTechFactors(ctx context.Context, params *FundProDailyT
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: fundProDailyTechFactorsAPIName,
+		APIName: FundProDailyTechFactorsAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

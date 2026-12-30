@@ -31,8 +31,8 @@ const (
 
 // Values accepted by the stock_company API.
 var (
-	stockCompanyExchanges = []Exchange{ExchangeSSE, ExchangeSZSE, ExchangeBSE}
-	stockCompanyFields    = []string{
+	StockCompanyExchanges = []Exchange{ExchangeSSE, ExchangeSZSE, ExchangeBSE}
+	StockCompanyFields    = []string{
 		StockCompanyFieldTSCode,
 		StockCompanyFieldComName,
 		StockCompanyFieldComID,
@@ -54,9 +54,9 @@ var (
 	}
 )
 
-// stockCompanyAPIName is the name of the stock_company API, it also keys the
+// StockCompanyAPIName is the name of the stock_company API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockCompanyAPIName = "stock_company"
+const StockCompanyAPIName = "stock_company"
 
 // stockCompanyPageSize is the number of rows of a page, the API returns at
 // most 4500 rows per call.
@@ -77,11 +77,11 @@ func (p *StockCompanyParams) validate() error {
 	if p.TSCode != "" && !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("stock_company: invalid ts_code %q", p.TSCode)
 	}
-	if p.Exchange != "" && !slices.Contains(stockCompanyExchanges, p.Exchange) {
+	if p.Exchange != "" && !slices.Contains(StockCompanyExchanges, p.Exchange) {
 		return fmt.Errorf("stock_company: invalid exchange %q", p.Exchange)
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockCompanyFields, field) {
+		if !slices.Contains(StockCompanyFields, field) {
 			return fmt.Errorf("stock_company: unknown field %q", field)
 		}
 	}
@@ -141,7 +141,7 @@ func (s *StockAPI) Company(ctx context.Context, params *StockCompanyParams, opts
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName:  stockCompanyAPIName,
+		APIName:  StockCompanyAPIName,
 		Params:   &stockCompanyRequestParams{StockCompanyParams: params},
 		Fields:   strings.Join(params.Fields, ","),
 		Paginate: true,

@@ -109,7 +109,7 @@ const (
 )
 
 // Values accepted by the cashflow API.
-var stockCashFlowStatementFields = []string{
+var StockCashFlowStatementFields = []string{
 	StockCashFlowStatementFieldTSCode,
 	StockCashFlowStatementFieldAnnDate,
 	StockCashFlowStatementFieldFAnnDate,
@@ -209,9 +209,9 @@ var stockCashFlowStatementFields = []string{
 	StockCashFlowStatementFieldUpdateFlag,
 }
 
-// stockCashFlowStatementAPIName is the name of the cashflow API, it also keys the
+// StockCashFlowStatementAPIName is the name of the cashflow API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockCashFlowStatementAPIName = "cashflow"
+const StockCashFlowStatementAPIName = "cashflow"
 
 // StockCashFlowStatementParams holds the input parameters of the cashflow API.
 // TSCode is required.
@@ -246,29 +246,29 @@ func (p *StockCashFlowStatementParams) validate() error {
 	if !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("cashflow: invalid ts_code %q", p.TSCode)
 	}
-	if err := validateDate(stockCashFlowStatementAPIName, "ann_date", p.AnnDate); err != nil {
+	if err := validateDate(StockCashFlowStatementAPIName, "ann_date", p.AnnDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockCashFlowStatementAPIName, "f_ann_date", p.FAnnDate); err != nil {
+	if err := validateDate(StockCashFlowStatementAPIName, "f_ann_date", p.FAnnDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockCashFlowStatementAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(StockCashFlowStatementAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockCashFlowStatementAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(StockCashFlowStatementAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockCashFlowStatementAPIName, "period", p.Period); err != nil {
+	if err := validateDate(StockCashFlowStatementAPIName, "period", p.Period); err != nil {
 		return err
 	}
-	if p.ReportType != "" && !slices.Contains(stockFinancialReportTypes, p.ReportType) {
+	if p.ReportType != "" && !slices.Contains(StockFinancialReportTypes, p.ReportType) {
 		return fmt.Errorf("cashflow: invalid report_type %q", p.ReportType)
 	}
-	if p.CompType != "" && !slices.Contains(stockFinancialCompanyTypes, p.CompType) {
+	if p.CompType != "" && !slices.Contains(StockFinancialCompanyTypes, p.CompType) {
 		return fmt.Errorf("cashflow: invalid comp_type %q", p.CompType)
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockCashFlowStatementFields, field) {
+		if !slices.Contains(StockCashFlowStatementFields, field) {
 			return fmt.Errorf("cashflow: unknown field %q", field)
 		}
 	}
@@ -401,7 +401,7 @@ func (s *StockAPI) CashFlowStatement(ctx context.Context, params *StockCashFlowS
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockCashFlowStatementAPIName,
+		APIName: StockCashFlowStatementAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

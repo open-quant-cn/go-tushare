@@ -27,8 +27,8 @@ const (
 
 // Values accepted by the opt_mkt_d API.
 var (
-	optionDailyTradingReportExchanges = []Exchange{ExchangeSSE, ExchangeSZSE}
-	optionDailyTradingReportFields    = []string{
+	OptionDailyTradingReportExchanges = []Exchange{ExchangeSSE, ExchangeSZSE}
+	OptionDailyTradingReportFields    = []string{
 		OptionDailyTradingReportFieldTSCode,
 		OptionDailyTradingReportFieldTradeDate,
 		OptionDailyTradingReportFieldUnderlyingName,
@@ -46,9 +46,9 @@ var (
 	}
 )
 
-// optionDailyTradingReportAPIName is the name of the opt_mkt_d API, it also keys the
+// OptionDailyTradingReportAPIName is the name of the opt_mkt_d API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const optionDailyTradingReportAPIName = "opt_mkt_d"
+const OptionDailyTradingReportAPIName = "opt_mkt_d"
 
 // OptionDailyTradingReportParams holds the input parameters of the opt_mkt_d
 // API. Every parameter is optional.
@@ -69,20 +69,20 @@ type OptionDailyTradingReportParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *OptionDailyTradingReportParams) validate() error {
-	if err := validateDate(optionDailyTradingReportAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(OptionDailyTradingReportAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if p.Exchange != "" && !slices.Contains(optionDailyTradingReportExchanges, p.Exchange) {
+	if p.Exchange != "" && !slices.Contains(OptionDailyTradingReportExchanges, p.Exchange) {
 		return fmt.Errorf("opt_mkt_d: invalid exchange %q", p.Exchange)
 	}
-	if err := validateDate(optionDailyTradingReportAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(OptionDailyTradingReportAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(optionDailyTradingReportAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(OptionDailyTradingReportAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(optionDailyTradingReportFields, field) {
+		if !slices.Contains(OptionDailyTradingReportFields, field) {
 			return fmt.Errorf("opt_mkt_d: unknown field %q", field)
 		}
 	}
@@ -131,7 +131,7 @@ func (s *OptionsAPI) OptionDailyTradingReport(ctx context.Context, params *Optio
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: optionDailyTradingReportAPIName,
+		APIName: OptionDailyTradingReportAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

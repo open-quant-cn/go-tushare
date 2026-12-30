@@ -135,7 +135,7 @@ func TestIndexDailyBarSWAllFields(t *testing.T) {
 
 	items, err := api.DailyBarSW(context.Background(), &IndexDailyBarSWParams{
 		TradeDate: "20230705",
-		Fields:    indexDailyBarSWFields,
+		Fields:    IndexDailyBarSWFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

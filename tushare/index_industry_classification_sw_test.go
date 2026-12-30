@@ -134,7 +134,7 @@ func TestIndexIndustryClassificationSWAllFields(t *testing.T) {
 	items, err := api.IndustryClassificationSW(context.Background(), &IndexIndustryClassificationSWParams{
 		Level:  IndexIndustryClassificationSWLevelL1,
 		Src:    IndexIndustryClassificationSWSrcSW2021,
-		Fields: indexIndustryClassificationSWFields,
+		Fields: IndexIndustryClassificationSWFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

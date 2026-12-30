@@ -19,7 +19,7 @@ const (
 )
 
 // Values accepted by the share_float API.
-var stockShareUnlockFields = []string{
+var StockShareUnlockFields = []string{
 	StockShareUnlockFieldTSCode,
 	StockShareUnlockFieldAnnDate,
 	StockShareUnlockFieldFloatDate,
@@ -29,9 +29,9 @@ var stockShareUnlockFields = []string{
 	StockShareUnlockFieldShareType,
 }
 
-// stockShareUnlockAPIName is the name of the share_float API, it also keys the
+// StockShareUnlockAPIName is the name of the share_float API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockShareUnlockAPIName = "share_float"
+const StockShareUnlockAPIName = "share_float"
 
 // StockShareUnlockParams holds the input parameters of the share_float API.
 // TSCode or AnnDate is required.
@@ -58,20 +58,20 @@ func (p *StockShareUnlockParams) validate() error {
 	if p.TSCode != "" && !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("share_float: invalid ts_code %q", p.TSCode)
 	}
-	if err := validateDate(stockShareUnlockAPIName, "ann_date", p.AnnDate); err != nil {
+	if err := validateDate(StockShareUnlockAPIName, "ann_date", p.AnnDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockShareUnlockAPIName, "float_date", p.FloatDate); err != nil {
+	if err := validateDate(StockShareUnlockAPIName, "float_date", p.FloatDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockShareUnlockAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(StockShareUnlockAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockShareUnlockAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(StockShareUnlockAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockShareUnlockFields, field) {
+		if !slices.Contains(StockShareUnlockFields, field) {
 			return fmt.Errorf("share_float: unknown field %q", field)
 		}
 	}
@@ -114,7 +114,7 @@ func (s *StockAPI) ShareUnlock(ctx context.Context, params *StockShareUnlockPara
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockShareUnlockAPIName,
+		APIName: StockShareUnlockAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

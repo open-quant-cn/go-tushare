@@ -16,16 +16,16 @@ const (
 )
 
 // Values accepted by the us_bp API.
-var usBuildingPermitsFields = []string{
+var UsBuildingPermitsFields = []string{
 	USBuildingPermitsFieldTradeDate,
 	USBuildingPermitsFieldCategory,
 	USBuildingPermitsFieldUnit,
 	USBuildingPermitsFieldValue,
 }
 
-// usBuildingPermitsAPIName is the name of the us_bp API, it also keys the
+// UsBuildingPermitsAPIName is the name of the us_bp API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const usBuildingPermitsAPIName = "us_bp"
+const UsBuildingPermitsAPIName = "us_bp"
 
 // USBuildingPermitsParams holds the input parameters of the us_bp API.
 // Every parameter is optional.
@@ -42,17 +42,17 @@ type USBuildingPermitsParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *USBuildingPermitsParams) validate() error {
-	if err := validateDate(usBuildingPermitsAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(UsBuildingPermitsAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(usBuildingPermitsAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(UsBuildingPermitsAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(usBuildingPermitsAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(UsBuildingPermitsAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(usBuildingPermitsFields, field) {
+		if !slices.Contains(UsBuildingPermitsFields, field) {
 			return fmt.Errorf("us_bp: unknown field %q", field)
 		}
 	}
@@ -90,7 +90,7 @@ func (s *MacroAPI) USBuildingPermits(ctx context.Context, params *USBuildingPerm
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: usBuildingPermitsAPIName,
+		APIName: UsBuildingPermitsAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

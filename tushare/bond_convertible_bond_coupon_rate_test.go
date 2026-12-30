@@ -110,7 +110,7 @@ func TestConvertibleBondCouponRateAllFields(t *testing.T) {
 
 	items, err := api.ConvertibleBondCouponRate(context.Background(), &ConvertibleBondCouponRateParams{
 		TSCode: "123046.SZ",
-		Fields: convertibleBondCouponRateFields,
+		Fields: ConvertibleBondCouponRateFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

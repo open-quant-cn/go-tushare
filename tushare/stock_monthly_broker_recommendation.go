@@ -17,16 +17,16 @@ const (
 )
 
 // Values accepted by the broker_recommend API.
-var stockMonthlyBrokerRecommendationFields = []string{
+var StockMonthlyBrokerRecommendationFields = []string{
 	StockMonthlyBrokerRecommendationFieldMonth,
 	StockMonthlyBrokerRecommendationFieldBroker,
 	StockMonthlyBrokerRecommendationFieldTSCode,
 	StockMonthlyBrokerRecommendationFieldName,
 }
 
-// stockMonthlyBrokerRecommendationAPIName is the name of the broker_recommend API, it also keys the
+// StockMonthlyBrokerRecommendationAPIName is the name of the broker_recommend API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockMonthlyBrokerRecommendationAPIName = "broker_recommend"
+const StockMonthlyBrokerRecommendationAPIName = "broker_recommend"
 
 // stockMonthlyBrokerRecommendationMonthPattern matches a month formatted as
 // YYYYMM with a month between 01 and 12.
@@ -50,7 +50,7 @@ func (p *StockMonthlyBrokerRecommendationParams) validate() error {
 		return fmt.Errorf("broker_recommend: invalid month %q, expected YYYYMM", p.Month)
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockMonthlyBrokerRecommendationFields, field) {
+		if !slices.Contains(StockMonthlyBrokerRecommendationFields, field) {
 			return fmt.Errorf("broker_recommend: unknown field %q", field)
 		}
 	}
@@ -89,7 +89,7 @@ func (s *StockAPI) MonthlyBrokerRecommendation(ctx context.Context, params *Stoc
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockMonthlyBrokerRecommendationAPIName,
+		APIName: StockMonthlyBrokerRecommendationAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

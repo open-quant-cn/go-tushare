@@ -107,7 +107,7 @@ func TestStockSectorMemberTDXAllFields(t *testing.T) {
 
 	items, err := api.SectorMemberTDX(context.Background(), &StockSectorMemberTDXParams{
 		TradeDate: "20250513",
-		Fields:    stockSectorMemberTDXFields,
+		Fields:    StockSectorMemberTDXFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

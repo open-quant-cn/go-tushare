@@ -21,7 +21,7 @@ const (
 )
 
 // Values accepted by the csrc_fund_new API.
-var fundRegistrationApplicationFields = []string{
+var FundRegistrationApplicationFields = []string{
 	FundRegistrationApplicationFieldTitle,
 	FundRegistrationApplicationFieldCompany,
 	FundRegistrationApplicationFieldFundName,
@@ -33,9 +33,9 @@ var fundRegistrationApplicationFields = []string{
 	FundRegistrationApplicationFieldHasLicense,
 }
 
-// fundRegistrationApplicationAPIName is the name of the csrc_fund_new API, it also keys the
+// FundRegistrationApplicationAPIName is the name of the csrc_fund_new API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const fundRegistrationApplicationAPIName = "csrc_fund_new"
+const FundRegistrationApplicationAPIName = "csrc_fund_new"
 
 // FundRegistrationApplicationParams holds the input parameters of the csrc_fund_new API.
 // Every parameter is optional.
@@ -54,17 +54,17 @@ type FundRegistrationApplicationParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *FundRegistrationApplicationParams) validate() error {
-	if err := validateDate(fundRegistrationApplicationAPIName, "report_date", p.ReportDate); err != nil {
+	if err := validateDate(FundRegistrationApplicationAPIName, "report_date", p.ReportDate); err != nil {
 		return err
 	}
-	if err := validateDate(fundRegistrationApplicationAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(FundRegistrationApplicationAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(fundRegistrationApplicationAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(FundRegistrationApplicationAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(fundRegistrationApplicationFields, field) {
+		if !slices.Contains(FundRegistrationApplicationFields, field) {
 			return fmt.Errorf("csrc_fund_new: unknown field %q", field)
 		}
 	}
@@ -108,7 +108,7 @@ func (s *FundAPI) RegistrationApplication(ctx context.Context, params *FundRegis
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: fundRegistrationApplicationAPIName,
+		APIName: FundRegistrationApplicationAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

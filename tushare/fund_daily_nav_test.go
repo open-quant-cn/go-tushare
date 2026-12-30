@@ -121,7 +121,7 @@ func TestFundDailyNAVAllFields(t *testing.T) {
 
 	items, err := api.DailyNAV(context.Background(), &FundDailyNAVParams{
 		TSCode: "165509.SZ",
-		Fields: fundDailyNAVFields,
+		Fields: FundDailyNAVFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

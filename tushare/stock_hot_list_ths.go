@@ -23,7 +23,7 @@ const (
 )
 
 // Values accepted by the ths_hot API.
-var stockHotListTHSFields = []string{
+var StockHotListTHSFields = []string{
 	StockHotListTHSFieldTradeDate,
 	StockHotListTHSFieldDataType,
 	StockHotListTHSFieldTSCode,
@@ -37,9 +37,9 @@ var stockHotListTHSFields = []string{
 	StockHotListTHSFieldRankTime,
 }
 
-// stockHotListTHSAPIName is the name of the ths_hot API, it also keys the
+// StockHotListTHSAPIName is the name of the ths_hot API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockHotListTHSAPIName = "ths_hot"
+const StockHotListTHSAPIName = "ths_hot"
 
 // StockHotListTHSMarket is the market of the hot list of the ths_hot API.
 type StockHotListTHSMarket string
@@ -57,8 +57,8 @@ const (
 	StockHotListTHSMarketUS              StockHotListTHSMarket = "美股"
 )
 
-// stockHotListTHSMarkets are the markets accepted by the ths_hot API.
-var stockHotListTHSMarkets = []StockHotListTHSMarket{
+// StockHotListTHSMarkets are the markets accepted by the ths_hot API.
+var StockHotListTHSMarkets = []StockHotListTHSMarket{
 	StockHotListTHSMarketHotStock,
 	StockHotListTHSMarketETF,
 	StockHotListTHSMarketConvertibleBond,
@@ -79,8 +79,8 @@ const (
 	StockHotListTHSIsNewNo  StockHotListTHSIsNew = "N"
 )
 
-// stockHotListTHSIsNews are the values accepted by the is_new parameter of the ths_hot API.
-var stockHotListTHSIsNews = []StockHotListTHSIsNew{
+// StockHotListTHSIsNews are the values accepted by the is_new parameter of the ths_hot API.
+var StockHotListTHSIsNews = []StockHotListTHSIsNew{
 	StockHotListTHSIsNewYes,
 	StockHotListTHSIsNewNo,
 }
@@ -102,17 +102,17 @@ type StockHotListTHSParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *StockHotListTHSParams) validate() error {
-	if err := validateDate(stockHotListTHSAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(StockHotListTHSAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if p.Market != "" && !slices.Contains(stockHotListTHSMarkets, p.Market) {
+	if p.Market != "" && !slices.Contains(StockHotListTHSMarkets, p.Market) {
 		return fmt.Errorf("ths_hot: invalid market %q", p.Market)
 	}
-	if p.IsNew != "" && !slices.Contains(stockHotListTHSIsNews, p.IsNew) {
+	if p.IsNew != "" && !slices.Contains(StockHotListTHSIsNews, p.IsNew) {
 		return fmt.Errorf("ths_hot: invalid is_new %q", p.IsNew)
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockHotListTHSFields, field) {
+		if !slices.Contains(StockHotListTHSFields, field) {
 			return fmt.Errorf("ths_hot: unknown field %q", field)
 		}
 	}
@@ -159,7 +159,7 @@ func (s *StockAPI) HotListTHS(ctx context.Context, params *StockHotListTHSParams
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockHotListTHSAPIName,
+		APIName: StockHotListTHSAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

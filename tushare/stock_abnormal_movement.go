@@ -18,7 +18,7 @@ const (
 )
 
 // Values accepted by the stk_shock API.
-var stockAbnormalMovementFields = []string{
+var StockAbnormalMovementFields = []string{
 	StockAbnormalMovementFieldTSCode,
 	StockAbnormalMovementFieldTradeDate,
 	StockAbnormalMovementFieldName,
@@ -27,9 +27,9 @@ var stockAbnormalMovementFields = []string{
 	StockAbnormalMovementFieldPeriod,
 }
 
-// stockAbnormalMovementAPIName is the name of the stk_shock API, it also keys the
+// StockAbnormalMovementAPIName is the name of the stk_shock API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockAbnormalMovementAPIName = "stk_shock"
+const StockAbnormalMovementAPIName = "stk_shock"
 
 // StockAbnormalMovementParams holds the input parameters of the stk_shock API.
 // Every parameter is optional.
@@ -51,17 +51,17 @@ func (p *StockAbnormalMovementParams) validate() error {
 	if p.TSCode != "" && !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("stk_shock: invalid ts_code %q", p.TSCode)
 	}
-	if err := validateDate(stockAbnormalMovementAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(StockAbnormalMovementAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockAbnormalMovementAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(StockAbnormalMovementAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockAbnormalMovementAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(StockAbnormalMovementAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockAbnormalMovementFields, field) {
+		if !slices.Contains(StockAbnormalMovementFields, field) {
 			return fmt.Errorf("stk_shock: unknown field %q", field)
 		}
 	}
@@ -102,7 +102,7 @@ func (s *StockAPI) StockAbnormalMovement(ctx context.Context, params *StockAbnor
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockAbnormalMovementAPIName,
+		APIName: StockAbnormalMovementAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

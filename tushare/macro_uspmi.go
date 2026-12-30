@@ -16,16 +16,16 @@ const (
 )
 
 // Values accepted by the us_pmi API.
-var uspmiFields = []string{
+var UspmiFields = []string{
 	USPMIFieldTradeDate,
 	USPMIFieldCategory,
 	USPMIFieldUnit,
 	USPMIFieldValue,
 }
 
-// uspmiAPIName is the name of the us_pmi API, it also keys the
+// UspmiAPIName is the name of the us_pmi API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const uspmiAPIName = "us_pmi"
+const UspmiAPIName = "us_pmi"
 
 // USPMIParams holds the input parameters of the us_pmi API.
 // Every parameter is optional.
@@ -42,17 +42,17 @@ type USPMIParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *USPMIParams) validate() error {
-	if err := validateDate(uspmiAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(UspmiAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(uspmiAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(UspmiAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(uspmiAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(UspmiAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(uspmiFields, field) {
+		if !slices.Contains(UspmiFields, field) {
 			return fmt.Errorf("us_pmi: unknown field %q", field)
 		}
 	}
@@ -90,7 +90,7 @@ func (s *MacroAPI) USPMI(ctx context.Context, params *USPMIParams, opts ...*Requ
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: uspmiAPIName,
+		APIName: UspmiAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

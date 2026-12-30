@@ -17,8 +17,8 @@ const (
 
 // Values accepted by the news API.
 var (
-	newsFlashSrcs   = []NewsFlashSrc{NewsFlashSrcSina, NewsFlashSrcWallstreetcn, NewsFlashSrc10JQKA, NewsFlashSrcEastmoney, NewsFlashSrcYuncaijing, NewsFlashSrcFenghuang, NewsFlashSrcJinrongjie, NewsFlashSrcCLS, NewsFlashSrcYicai}
-	newsFlashFields = []string{
+	NewsFlashSrcs   = []NewsFlashSrc{NewsFlashSrcSina, NewsFlashSrcWallstreetcn, NewsFlashSrc10JQKA, NewsFlashSrcEastmoney, NewsFlashSrcYuncaijing, NewsFlashSrcFenghuang, NewsFlashSrcJinrongjie, NewsFlashSrcCLS, NewsFlashSrcYicai}
+	NewsFlashFields = []string{
 		NewsFlashFieldDatetime,
 		NewsFlashFieldContent,
 		NewsFlashFieldTitle,
@@ -26,9 +26,9 @@ var (
 	}
 )
 
-// newsFlashAPIName is the name of the news API, it also keys the
+// NewsFlashAPIName is the name of the news API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const newsFlashAPIName = "news"
+const NewsFlashAPIName = "news"
 
 // NewsFlashSrc is the source of a news flash.
 type NewsFlashSrc string
@@ -74,23 +74,23 @@ func (p *NewsFlashParams) validate() error {
 	if p.StartDate == "" {
 		return fmt.Errorf("news: start_date is required")
 	}
-	if err := validateDateTime(newsFlashAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDateTime(NewsFlashAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
 	if p.EndDate == "" {
 		return fmt.Errorf("news: end_date is required")
 	}
-	if err := validateDateTime(newsFlashAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDateTime(NewsFlashAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	if p.Src == "" {
 		return fmt.Errorf("news: src is required")
 	}
-	if !slices.Contains(newsFlashSrcs, p.Src) {
+	if !slices.Contains(NewsFlashSrcs, p.Src) {
 		return fmt.Errorf("news: invalid src %q", p.Src)
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(newsFlashFields, field) {
+		if !slices.Contains(NewsFlashFields, field) {
 			return fmt.Errorf("news: unknown field %q", field)
 		}
 	}
@@ -128,7 +128,7 @@ func (s *CorpusAPI) NewsFlash(ctx context.Context, params *NewsFlashParams, opts
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: newsFlashAPIName,
+		APIName: NewsFlashAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

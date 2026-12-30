@@ -31,7 +31,7 @@ const (
 )
 
 // Values accepted by the margin_mkt_d API.
-var stockDailyMarginMarketStatisticsFields = []string{
+var StockDailyMarginMarketStatisticsFields = []string{
 	StockDailyMarginMarketStatisticsFieldTradeDate,
 	StockDailyMarginMarketStatisticsFieldFinBalance,
 	StockDailyMarginMarketStatisticsFieldSecBalance,
@@ -53,9 +53,9 @@ var stockDailyMarginMarketStatisticsFields = []string{
 	StockDailyMarginMarketStatisticsFieldMaintenanceRatio,
 }
 
-// stockDailyMarginMarketStatisticsAPIName is the name of the margin_mkt_d API, it also keys the
+// StockDailyMarginMarketStatisticsAPIName is the name of the margin_mkt_d API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockDailyMarginMarketStatisticsAPIName = "margin_mkt_d"
+const StockDailyMarginMarketStatisticsAPIName = "margin_mkt_d"
 
 // StockDailyMarginMarketStatisticsParams holds the input parameters of the margin_mkt_d API.
 // Every parameter is optional.
@@ -72,17 +72,17 @@ type StockDailyMarginMarketStatisticsParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *StockDailyMarginMarketStatisticsParams) validate() error {
-	if err := validateDate(stockDailyMarginMarketStatisticsAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(StockDailyMarginMarketStatisticsAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockDailyMarginMarketStatisticsAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(StockDailyMarginMarketStatisticsAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockDailyMarginMarketStatisticsAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(StockDailyMarginMarketStatisticsAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockDailyMarginMarketStatisticsFields, field) {
+		if !slices.Contains(StockDailyMarginMarketStatisticsFields, field) {
 			return fmt.Errorf("margin_mkt_d: unknown field %q", field)
 		}
 	}
@@ -136,7 +136,7 @@ func (s *StockAPI) DailyMarginMarketStatistics(ctx context.Context, params *Stoc
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockDailyMarginMarketStatisticsAPIName,
+		APIName: StockDailyMarginMarketStatisticsAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

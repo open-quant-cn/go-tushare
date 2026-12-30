@@ -20,7 +20,7 @@ const (
 )
 
 // Values accepted by the eco_cal API.
-var globalEconomicEventFields = []string{
+var GlobalEconomicEventFields = []string{
 	GlobalEconomicEventFieldDate,
 	GlobalEconomicEventFieldTime,
 	GlobalEconomicEventFieldCurrency,
@@ -31,9 +31,9 @@ var globalEconomicEventFields = []string{
 	GlobalEconomicEventFieldForeValue,
 }
 
-// globalEconomicEventAPIName is the name of the eco_cal API, it also keys the
+// GlobalEconomicEventAPIName is the name of the eco_cal API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const globalEconomicEventAPIName = "eco_cal"
+const GlobalEconomicEventAPIName = "eco_cal"
 
 // GlobalEconomicEventParams holds the input parameters of the eco_cal API.
 // Every parameter is optional.
@@ -56,17 +56,17 @@ type GlobalEconomicEventParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *GlobalEconomicEventParams) validate() error {
-	if err := validateDate(globalEconomicEventAPIName, "date", p.Date); err != nil {
+	if err := validateDate(GlobalEconomicEventAPIName, "date", p.Date); err != nil {
 		return err
 	}
-	if err := validateDate(globalEconomicEventAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(GlobalEconomicEventAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(globalEconomicEventAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(GlobalEconomicEventAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(globalEconomicEventFields, field) {
+		if !slices.Contains(GlobalEconomicEventFields, field) {
 			return fmt.Errorf("eco_cal: unknown field %q", field)
 		}
 	}
@@ -108,7 +108,7 @@ func (s *MacroAPI) GlobalEconomicEvent(ctx context.Context, params *GlobalEconom
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: globalEconomicEventAPIName,
+		APIName: GlobalEconomicEventAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

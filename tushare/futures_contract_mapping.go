@@ -16,16 +16,16 @@ const (
 
 // Values accepted by the fut_mapping API.
 var (
-	futuresContractMappingFields = []string{
+	FuturesContractMappingFields = []string{
 		FuturesContractMappingFieldTSCode,
 		FuturesContractMappingFieldTradeDate,
 		FuturesContractMappingFieldMappingTSCode,
 	}
 )
 
-// futuresContractMappingAPIName is the name of the fut_mapping API, it also keys the
+// FuturesContractMappingAPIName is the name of the fut_mapping API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const futuresContractMappingAPIName = "fut_mapping"
+const FuturesContractMappingAPIName = "fut_mapping"
 
 // FuturesContractMappingParams holds the input parameters of the fut_mapping
 // API. Every parameter is optional.
@@ -44,17 +44,17 @@ type FuturesContractMappingParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *FuturesContractMappingParams) validate() error {
-	if err := validateDate(futuresContractMappingAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(FuturesContractMappingAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(futuresContractMappingAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(FuturesContractMappingAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(futuresContractMappingAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(FuturesContractMappingAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(futuresContractMappingFields, field) {
+		if !slices.Contains(FuturesContractMappingFields, field) {
 			return fmt.Errorf("fut_mapping: unknown field %q", field)
 		}
 	}
@@ -91,7 +91,7 @@ func (s *FuturesAPI) FuturesContractMapping(ctx context.Context, params *Futures
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: futuresContractMappingAPIName,
+		APIName: FuturesContractMappingAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

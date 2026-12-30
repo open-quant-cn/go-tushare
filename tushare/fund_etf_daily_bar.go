@@ -23,7 +23,7 @@ const (
 )
 
 // Values accepted by the fund_daily API.
-var fundETFDailyBarFields = []string{
+var FundETFDailyBarFields = []string{
 	FundETFDailyBarFieldTSCode,
 	FundETFDailyBarFieldTradeDate,
 	FundETFDailyBarFieldOpen,
@@ -37,9 +37,9 @@ var fundETFDailyBarFields = []string{
 	FundETFDailyBarFieldAmount,
 }
 
-// fundETFDailyBarAPIName is the name of the fund_daily API, it also keys the
+// FundETFDailyBarAPIName is the name of the fund_daily API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const fundETFDailyBarAPIName = "fund_daily"
+const FundETFDailyBarAPIName = "fund_daily"
 
 // FundETFDailyBarParams holds the input parameters of the fund_daily API.
 // Every parameter is optional.
@@ -61,17 +61,17 @@ func (p *FundETFDailyBarParams) validate() error {
 	if p.TSCode != "" && !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("fund_daily: invalid ts_code %q", p.TSCode)
 	}
-	if err := validateDate(fundETFDailyBarAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(FundETFDailyBarAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(fundETFDailyBarAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(FundETFDailyBarAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(fundETFDailyBarAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(FundETFDailyBarAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(fundETFDailyBarFields, field) {
+		if !slices.Contains(FundETFDailyBarFields, field) {
 			return fmt.Errorf("fund_daily: unknown field %q", field)
 		}
 	}
@@ -117,7 +117,7 @@ func (s *FundAPI) ETFDailyBar(ctx context.Context, params *FundETFDailyBarParams
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: fundETFDailyBarAPIName,
+		APIName: FundETFDailyBarAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

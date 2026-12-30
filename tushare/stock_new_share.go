@@ -24,7 +24,7 @@ const (
 )
 
 // Values accepted by the new_share API.
-var newShareFields = []string{
+var NewShareFields = []string{
 	NewShareFieldTSCode,
 	NewShareFieldSubCode,
 	NewShareFieldName,
@@ -39,9 +39,9 @@ var newShareFields = []string{
 	NewShareFieldBallot,
 }
 
-// newShareAPIName is the name of the new_share API, it also keys the rate
+// NewShareAPIName is the name of the new_share API, it also keys the rate
 // limit declared by the API in apiRateLimits.
-const newShareAPIName = "new_share"
+const NewShareAPIName = "new_share"
 
 // newSharePageSize is the number of rows of a page, the API returns at most
 // 2000 rows per call.
@@ -59,14 +59,14 @@ type NewShareParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *NewShareParams) validate() error {
-	if err := validateDate(newShareAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(NewShareAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(newShareAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(NewShareAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(newShareFields, field) {
+		if !slices.Contains(NewShareFields, field) {
 			return fmt.Errorf("new_share: unknown field %q", field)
 		}
 	}
@@ -120,7 +120,7 @@ func (s *StockAPI) NewShare(ctx context.Context, params *NewShareParams, opts ..
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName:  newShareAPIName,
+		APIName:  NewShareAPIName,
 		Params:   &newShareRequestParams{NewShareParams: params},
 		Fields:   strings.Join(params.Fields, ","),
 		Paginate: true,

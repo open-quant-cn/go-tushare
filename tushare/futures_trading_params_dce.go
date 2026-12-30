@@ -31,7 +31,7 @@ const (
 
 // Values accepted by the fut_trade_param_dce API.
 var (
-	futuresTradingParamsDCEFields = []string{
+	FuturesTradingParamsDCEFields = []string{
 		FuturesTradingParamsDCEFieldTSCode,
 		FuturesTradingParamsDCEFieldTradeDate,
 		FuturesTradingParamsDCEFieldExchange,
@@ -53,9 +53,9 @@ var (
 	}
 )
 
-// futuresTradingParamsDCEAPIName is the name of the fut_trade_param_dce API, it also keys the
+// FuturesTradingParamsDCEAPIName is the name of the fut_trade_param_dce API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const futuresTradingParamsDCEAPIName = "fut_trade_param_dce"
+const FuturesTradingParamsDCEAPIName = "fut_trade_param_dce"
 
 // FuturesTradingParamsDCEParams holds the input parameters of the
 // fut_trade_param_dce API. Every parameter is optional.
@@ -74,17 +74,17 @@ type FuturesTradingParamsDCEParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *FuturesTradingParamsDCEParams) validate() error {
-	if err := validateDate(futuresTradingParamsDCEAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(FuturesTradingParamsDCEAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(futuresTradingParamsDCEAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(FuturesTradingParamsDCEAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(futuresTradingParamsDCEAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(FuturesTradingParamsDCEAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(futuresTradingParamsDCEFields, field) {
+		if !slices.Contains(FuturesTradingParamsDCEFields, field) {
 			return fmt.Errorf("fut_trade_param_dce: unknown field %q", field)
 		}
 	}
@@ -136,7 +136,7 @@ func (s *FuturesAPI) FuturesTradingParamsDCE(ctx context.Context, params *Future
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: futuresTradingParamsDCEAPIName,
+		APIName: FuturesTradingParamsDCEAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

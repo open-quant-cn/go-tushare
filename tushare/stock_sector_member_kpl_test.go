@@ -107,7 +107,7 @@ func TestStockSectorMemberKPLAllFields(t *testing.T) {
 
 	items, err := api.SectorMemberKPL(context.Background(), &StockSectorMemberKPLParams{
 		TradeDate: "20261225",
-		Fields:    stockSectorMemberKPLFields,
+		Fields:    StockSectorMemberKPLFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

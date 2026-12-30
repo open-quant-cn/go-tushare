@@ -32,8 +32,8 @@ const (
 
 // Values accepted by the us_daily_adj API.
 var (
-	usAdjustedDailyBarExchanges = []USAdjustedDailyBarExchange{USAdjustedDailyBarExchangeNASDAQ, USAdjustedDailyBarExchangeNYSE, USAdjustedDailyBarExchangeOTC}
-	usAdjustedDailyBarFields    = []string{
+	UsAdjustedDailyBarExchanges = []USAdjustedDailyBarExchange{USAdjustedDailyBarExchangeNASDAQ, USAdjustedDailyBarExchangeNYSE, USAdjustedDailyBarExchangeOTC}
+	UsAdjustedDailyBarFields    = []string{
 		USAdjustedDailyBarFieldTSCode,
 		USAdjustedDailyBarFieldTradeDate,
 		USAdjustedDailyBarFieldClose,
@@ -56,9 +56,9 @@ var (
 	}
 )
 
-// usAdjustedDailyBarAPIName is the name of the us_daily_adj API, it also keys the
+// UsAdjustedDailyBarAPIName is the name of the us_daily_adj API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const usAdjustedDailyBarAPIName = "us_daily_adj"
+const UsAdjustedDailyBarAPIName = "us_daily_adj"
 
 // usAdjustedDailyBarPageSize is the number of rows of a page, the API returns at
 // most 8000 rows per call.
@@ -96,20 +96,20 @@ type USAdjustedDailyBarParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *USAdjustedDailyBarParams) validate() error {
-	if err := validateDate(usAdjustedDailyBarAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(UsAdjustedDailyBarAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(usAdjustedDailyBarAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(UsAdjustedDailyBarAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(usAdjustedDailyBarAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(UsAdjustedDailyBarAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
-	if p.Exchange != "" && !slices.Contains(usAdjustedDailyBarExchanges, p.Exchange) {
+	if p.Exchange != "" && !slices.Contains(UsAdjustedDailyBarExchanges, p.Exchange) {
 		return fmt.Errorf("us_daily_adj: invalid exchange %q", p.Exchange)
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(usAdjustedDailyBarFields, field) {
+		if !slices.Contains(UsAdjustedDailyBarFields, field) {
 			return fmt.Errorf("us_daily_adj: unknown field %q", field)
 		}
 	}
@@ -169,7 +169,7 @@ func (s *StockAPI) USAdjustedDailyBar(ctx context.Context, params *USAdjustedDai
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName:  usAdjustedDailyBarAPIName,
+		APIName:  UsAdjustedDailyBarAPIName,
 		Params:   &usAdjustedDailyBarRequestParams{USAdjustedDailyBarParams: params},
 		Fields:   strings.Join(params.Fields, ","),
 		Paginate: true,

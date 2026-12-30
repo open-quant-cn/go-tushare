@@ -142,7 +142,7 @@ func TestIndexGlobalIndexDailyBarAllFields(t *testing.T) {
 
 	items, err := api.GlobalIndexDailyBar(context.Background(), &IndexGlobalIndexDailyBarParams{
 		TSCode: "XIN9",
-		Fields: indexGlobalIndexDailyBarFields,
+		Fields: IndexGlobalIndexDailyBarFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

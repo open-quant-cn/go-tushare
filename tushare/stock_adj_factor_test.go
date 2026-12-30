@@ -101,7 +101,7 @@ func TestStockAdjFactorAllFields(t *testing.T) {
 
 	items, err := api.AdjustmentFactor(context.Background(), &StockAdjFactorParams{
 		TradeDate: "20180718",
-		Fields:    stockAdjFactorFields,
+		Fields:    StockAdjFactorFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

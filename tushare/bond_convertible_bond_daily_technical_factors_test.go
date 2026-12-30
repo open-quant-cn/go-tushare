@@ -142,7 +142,7 @@ func TestConvertibleBondDailyTechnicalFactorsAllFields(t *testing.T) {
 
 	items, err := api.ConvertibleBondDailyTechnicalFactors(context.Background(), &ConvertibleBondDailyTechnicalFactorsParams{
 		TSCode: "113632.SH",
-		Fields: convertibleBondDailyTechnicalFactorsFields,
+		Fields: ConvertibleBondDailyTechnicalFactorsFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

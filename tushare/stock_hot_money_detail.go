@@ -21,7 +21,7 @@ const (
 )
 
 // Values accepted by the hm_detail API.
-var stockHotMoneyDetailFields = []string{
+var StockHotMoneyDetailFields = []string{
 	StockHotMoneyDetailFieldTradeDate,
 	StockHotMoneyDetailFieldTSCode,
 	StockHotMoneyDetailFieldTSName,
@@ -33,9 +33,9 @@ var stockHotMoneyDetailFields = []string{
 	StockHotMoneyDetailFieldTag,
 }
 
-// stockHotMoneyDetailAPIName is the name of the hm_detail API, it also keys the
+// StockHotMoneyDetailAPIName is the name of the hm_detail API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockHotMoneyDetailAPIName = "hm_detail"
+const StockHotMoneyDetailAPIName = "hm_detail"
 
 // StockHotMoneyDetailParams holds the input parameters of the hm_detail API.
 // Every parameter is optional.
@@ -56,20 +56,20 @@ type StockHotMoneyDetailParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *StockHotMoneyDetailParams) validate() error {
-	if err := validateDate(stockHotMoneyDetailAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(StockHotMoneyDetailAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
 	if p.TSCode != "" && !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("hm_detail: invalid ts_code %q", p.TSCode)
 	}
-	if err := validateDate(stockHotMoneyDetailAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(StockHotMoneyDetailAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockHotMoneyDetailAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(StockHotMoneyDetailAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockHotMoneyDetailFields, field) {
+		if !slices.Contains(StockHotMoneyDetailFields, field) {
 			return fmt.Errorf("hm_detail: unknown field %q", field)
 		}
 	}
@@ -112,7 +112,7 @@ func (s *StockAPI) HotMoneyDetail(ctx context.Context, params *StockHotMoneyDeta
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockHotMoneyDetailAPIName,
+		APIName: StockHotMoneyDetailAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

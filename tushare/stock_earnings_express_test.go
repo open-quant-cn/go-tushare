@@ -114,7 +114,7 @@ func TestStockEarningsExpressAllFields(t *testing.T) {
 
 	items, err := api.EarningsExpress(context.Background(), &StockEarningsExpressParams{
 		TSCode: "600000.SH",
-		Fields: stockEarningsExpressFields,
+		Fields: StockEarningsExpressFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

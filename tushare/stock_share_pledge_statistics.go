@@ -19,7 +19,7 @@ const (
 )
 
 // Values accepted by the pledge_stat API.
-var stockSharePledgeStatisticsFields = []string{
+var StockSharePledgeStatisticsFields = []string{
 	StockSharePledgeStatisticsFieldTSCode,
 	StockSharePledgeStatisticsFieldEndDate,
 	StockSharePledgeStatisticsFieldPledgeCount,
@@ -29,9 +29,9 @@ var stockSharePledgeStatisticsFields = []string{
 	StockSharePledgeStatisticsFieldPledgeRatio,
 }
 
-// stockSharePledgeStatisticsAPIName is the name of the pledge_stat API, it also keys the
+// StockSharePledgeStatisticsAPIName is the name of the pledge_stat API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockSharePledgeStatisticsAPIName = "pledge_stat"
+const StockSharePledgeStatisticsAPIName = "pledge_stat"
 
 // StockSharePledgeStatisticsParams holds the input parameters of the pledge_stat API.
 // Every parameter is optional.
@@ -49,11 +49,11 @@ func (p *StockSharePledgeStatisticsParams) validate() error {
 	if p.TSCode != "" && !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("pledge_stat: invalid ts_code %q", p.TSCode)
 	}
-	if err := validateDate(stockSharePledgeStatisticsAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(StockSharePledgeStatisticsAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockSharePledgeStatisticsFields, field) {
+		if !slices.Contains(StockSharePledgeStatisticsFields, field) {
 			return fmt.Errorf("pledge_stat: unknown field %q", field)
 		}
 	}
@@ -95,7 +95,7 @@ func (s *StockAPI) SharePledgeStatistics(ctx context.Context, params *StockShare
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockSharePledgeStatisticsAPIName,
+		APIName: StockSharePledgeStatisticsAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

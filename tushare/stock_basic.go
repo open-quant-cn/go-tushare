@@ -76,11 +76,11 @@ const (
 
 // Values accepted by the stock_basic API.
 var (
-	stockBasicMarkets      = []StockBasicMarket{StockBasicMarketMain, StockBasicMarketGEM, StockBasicMarketSTAR, StockBasicMarketCDR, StockBasicMarketBSE}
-	stockBasicListStatuses = []StockBasicListStatus{StockBasicListStatusListed, StockBasicListStatusDelisted, StockBasicListStatusSuspended, StockBasicListStatusNotTraded, StockBasicListStatusUnlisted}
-	stockBasicExchanges    = []Exchange{ExchangeSSE, ExchangeSZSE, ExchangeBSE}
-	stockBasicIsHS         = []StockBasicIsHS{StockBasicIsHSNo, StockBasicIsHSShanghai, StockBasicIsHSShenzhen}
-	stockBasicFields       = []string{
+	StockBasicMarkets      = []StockBasicMarket{StockBasicMarketMain, StockBasicMarketGEM, StockBasicMarketSTAR, StockBasicMarketCDR, StockBasicMarketBSE}
+	StockBasicListStatuses = []StockBasicListStatus{StockBasicListStatusListed, StockBasicListStatusDelisted, StockBasicListStatusSuspended, StockBasicListStatusNotTraded, StockBasicListStatusUnlisted}
+	StockBasicExchanges    = []Exchange{ExchangeSSE, ExchangeSZSE, ExchangeBSE}
+	StockBasicIsHSValues   = []StockBasicIsHS{StockBasicIsHSNo, StockBasicIsHSShanghai, StockBasicIsHSShenzhen}
+	StockBasicFields       = []string{
 		StockBasicFieldTSCode,
 		StockBasicFieldSymbol,
 		StockBasicFieldName,
@@ -105,9 +105,9 @@ var (
 	tsCodePattern = regexp.MustCompile(`^\d{6}\.(SH|SZ|BJ)(,\d{6}\.(SH|SZ|BJ))*$`)
 )
 
-// stockBasicAPIName is the name of the stock_basic API, it also keys the rate
+// StockBasicAPIName is the name of the stock_basic API, it also keys the rate
 // limit declared by the API in apiRateLimits.
-const stockBasicAPIName = "stock_basic"
+const StockBasicAPIName = "stock_basic"
 
 // StockBasicParams holds the input parameters of the stock_basic API.
 type StockBasicParams struct {
@@ -132,20 +132,20 @@ func (p *StockBasicParams) validate() error {
 	if p.TSCode != "" && !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("stock_basic: invalid ts_code %q", p.TSCode)
 	}
-	if p.Market != "" && !slices.Contains(stockBasicMarkets, p.Market) {
+	if p.Market != "" && !slices.Contains(StockBasicMarkets, p.Market) {
 		return fmt.Errorf("stock_basic: invalid market %q", p.Market)
 	}
-	if p.ListStatus != "" && !slices.Contains(stockBasicListStatuses, p.ListStatus) {
+	if p.ListStatus != "" && !slices.Contains(StockBasicListStatuses, p.ListStatus) {
 		return fmt.Errorf("stock_basic: invalid list_status %q", p.ListStatus)
 	}
-	if p.Exchange != "" && !slices.Contains(stockBasicExchanges, p.Exchange) {
+	if p.Exchange != "" && !slices.Contains(StockBasicExchanges, p.Exchange) {
 		return fmt.Errorf("stock_basic: invalid exchange %q", p.Exchange)
 	}
-	if p.IsHS != "" && !slices.Contains(stockBasicIsHS, p.IsHS) {
+	if p.IsHS != "" && !slices.Contains(StockBasicIsHSValues, p.IsHS) {
 		return fmt.Errorf("stock_basic: invalid is_hs %q", p.IsHS)
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockBasicFields, field) {
+		if !slices.Contains(StockBasicFields, field) {
 			return fmt.Errorf("stock_basic: unknown field %q", field)
 		}
 	}
@@ -196,7 +196,7 @@ func (s *StockAPI) StockBasic(ctx context.Context, params *StockBasicParams, opt
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockBasicAPIName,
+		APIName: StockBasicAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

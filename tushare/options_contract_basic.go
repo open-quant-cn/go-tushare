@@ -33,8 +33,8 @@ const (
 
 // Values accepted by the opt_basic API.
 var (
-	optionContractBasicExchanges = []Exchange{ExchangeSSE, ExchangeSZSE, ExchangeCFFEX, ExchangeDCE, ExchangeSHFE, ExchangeCZCE}
-	optionContractBasicFields    = []string{
+	OptionContractBasicExchanges = []Exchange{ExchangeSSE, ExchangeSZSE, ExchangeCFFEX, ExchangeDCE, ExchangeSHFE, ExchangeCZCE}
+	OptionContractBasicFields    = []string{
 		OptionContractBasicFieldTSCode,
 		OptionContractBasicFieldSymbol,
 		OptionContractBasicFieldExchange,
@@ -58,9 +58,9 @@ var (
 	}
 )
 
-// optionContractBasicAPIName is the name of the opt_basic API, it also keys the
+// OptionContractBasicAPIName is the name of the opt_basic API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const optionContractBasicAPIName = "opt_basic"
+const OptionContractBasicAPIName = "opt_basic"
 
 // OptionContractBasicParams holds the input parameters of the opt_basic API.
 // Every parameter is optional.
@@ -82,14 +82,14 @@ type OptionContractBasicParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *OptionContractBasicParams) validate() error {
-	if p.Exchange != "" && !slices.Contains(optionContractBasicExchanges, p.Exchange) {
+	if p.Exchange != "" && !slices.Contains(OptionContractBasicExchanges, p.Exchange) {
 		return fmt.Errorf("opt_basic: invalid exchange %q", p.Exchange)
 	}
-	if err := validateDate(optionContractBasicAPIName, "list_date", p.ListDate); err != nil {
+	if err := validateDate(OptionContractBasicAPIName, "list_date", p.ListDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(optionContractBasicFields, field) {
+		if !slices.Contains(OptionContractBasicFields, field) {
 			return fmt.Errorf("opt_basic: unknown field %q", field)
 		}
 	}
@@ -142,7 +142,7 @@ func (s *OptionsAPI) OptionContractBasic(ctx context.Context, params *OptionCont
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: optionContractBasicAPIName,
+		APIName: OptionContractBasicAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

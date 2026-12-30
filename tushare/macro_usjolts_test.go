@@ -107,7 +107,7 @@ func TestUSJOLTSAllFields(t *testing.T) {
 
 	items, err := api.USJOLTS(context.Background(), &USJOLTSParams{
 		TradeDate: "20260901",
-		Fields:    usjoltsFields,
+		Fields:    UsjoltsFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

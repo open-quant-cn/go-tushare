@@ -72,7 +72,7 @@ const (
 )
 
 // Values accepted by the cn_pmi API.
-var cnpmiFields = []string{
+var CnpmiFields = []string{
 	CNPMIFieldMonth,
 	CNPMIFieldPmi010000,
 	CNPMIFieldPmi010100,
@@ -135,9 +135,9 @@ var cnpmiFields = []string{
 	CNPMIFieldPmi030000,
 }
 
-// cnpmiAPIName is the name of the cn_pmi API, it also keys the
+// CnpmiAPIName is the name of the cn_pmi API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const cnpmiAPIName = "cn_pmi"
+const CnpmiAPIName = "cn_pmi"
 
 // CNPMIParams holds the input parameters of the cn_pmi API.
 // Every parameter is optional.
@@ -155,7 +155,7 @@ type CNPMIParams struct {
 // validate checks the parameters against the values accepted by the API.
 func (p *CNPMIParams) validate() error {
 	for _, field := range p.Fields {
-		if !slices.Contains(cnpmiFields, field) {
+		if !slices.Contains(CnpmiFields, field) {
 			return fmt.Errorf("cn_pmi: unknown field %q", field)
 		}
 	}
@@ -249,7 +249,7 @@ func (s *MacroAPI) CNPMI(ctx context.Context, params *CNPMIParams, opts ...*Requ
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: cnpmiAPIName,
+		APIName: CnpmiAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

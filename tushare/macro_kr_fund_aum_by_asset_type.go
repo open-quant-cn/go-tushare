@@ -24,7 +24,7 @@ const (
 )
 
 // Values accepted by the fund_aum_type_kofia API.
-var krFundAUMByAssetTypeFields = []string{
+var KrFundAUMByAssetTypeFields = []string{
 	KRFundAUMByAssetTypeFieldTradeDate,
 	KRFundAUMByAssetTypeFieldEquity,
 	KRFundAUMByAssetTypeFieldHybridEquity,
@@ -39,9 +39,9 @@ var krFundAUMByAssetTypeFields = []string{
 	KRFundAUMByAssetTypeFieldTotal,
 }
 
-// krFundAUMByAssetTypeAPIName is the name of the fund_aum_type_kofia API, it also keys the
+// KrFundAUMByAssetTypeAPIName is the name of the fund_aum_type_kofia API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const krFundAUMByAssetTypeAPIName = "fund_aum_type_kofia"
+const KrFundAUMByAssetTypeAPIName = "fund_aum_type_kofia"
 
 // KRFundAUMByAssetTypeParams holds the input parameters of the fund_aum_type_kofia API.
 // Every parameter is optional.
@@ -58,17 +58,17 @@ type KRFundAUMByAssetTypeParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *KRFundAUMByAssetTypeParams) validate() error {
-	if err := validateDate(krFundAUMByAssetTypeAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(KrFundAUMByAssetTypeAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(krFundAUMByAssetTypeAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(KrFundAUMByAssetTypeAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(krFundAUMByAssetTypeAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(KrFundAUMByAssetTypeAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(krFundAUMByAssetTypeFields, field) {
+		if !slices.Contains(KrFundAUMByAssetTypeFields, field) {
 			return fmt.Errorf("fund_aum_type_kofia: unknown field %q", field)
 		}
 	}
@@ -114,7 +114,7 @@ func (s *MacroAPI) KRFundAUMByAssetType(ctx context.Context, params *KRFundAUMBy
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: krFundAUMByAssetTypeAPIName,
+		APIName: KrFundAUMByAssetTypeAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

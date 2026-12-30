@@ -114,7 +114,7 @@ func TestKRFundSalesByChannelAllFields(t *testing.T) {
 
 	items, err := api.KRFundSalesByChannel(context.Background(), &KRFundSalesByChannelParams{
 		TradeDate: "20260930",
-		Fields:    krFundSalesByChannelFields,
+		Fields:    KrFundSalesByChannelFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

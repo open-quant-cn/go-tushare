@@ -19,7 +19,7 @@ const (
 
 // Values accepted by the irm_qa_sh API.
 var (
-	investorQASSEFields = []string{
+	InvestorQASSEFields = []string{
 		InvestorQASSEFieldTSCode,
 		InvestorQASSEFieldName,
 		InvestorQASSEFieldTradeDate,
@@ -29,9 +29,9 @@ var (
 	}
 )
 
-// investorQASSEAPIName is the name of the irm_qa_sh API, it also keys the
+// InvestorQASSEAPIName is the name of the irm_qa_sh API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const investorQASSEAPIName = "irm_qa_sh"
+const InvestorQASSEAPIName = "irm_qa_sh"
 
 // InvestorQASSEParams holds the input parameters of the irm_qa_sh API. Every
 // parameter is optional.
@@ -56,17 +56,17 @@ type InvestorQASSEParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *InvestorQASSEParams) validate() error {
-	if err := validateDate(investorQASSEAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(InvestorQASSEAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(investorQASSEAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(InvestorQASSEAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(investorQASSEAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(InvestorQASSEAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(investorQASSEFields, field) {
+		if !slices.Contains(InvestorQASSEFields, field) {
 			return fmt.Errorf("irm_qa_sh: unknown field %q", field)
 		}
 	}
@@ -108,7 +108,7 @@ func (s *CorpusAPI) InvestorQASSE(ctx context.Context, params *InvestorQASSEPara
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: investorQASSEAPIName,
+		APIName: InvestorQASSEAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

@@ -100,7 +100,7 @@ func TestFundETFAdjustmentFactorAllFields(t *testing.T) {
 
 	items, err := api.ETFAdjustmentFactor(context.Background(), &FundETFAdjustmentFactorParams{
 		TSCode: "513100.SH",
-		Fields: fundETFAdjustmentFactorFields,
+		Fields: FundETFAdjustmentFactorFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

@@ -21,7 +21,7 @@ const (
 )
 
 // Values accepted by the top10_floatholders API.
-var stockTop10FloatShareholderFields = []string{
+var StockTop10FloatShareholderFields = []string{
 	StockTop10FloatShareholderFieldTSCode,
 	StockTop10FloatShareholderFieldAnnDate,
 	StockTop10FloatShareholderFieldEndDate,
@@ -33,9 +33,9 @@ var stockTop10FloatShareholderFields = []string{
 	StockTop10FloatShareholderFieldHolderType,
 }
 
-// stockTop10FloatShareholderAPIName is the name of the top10_floatholders API, it also keys the
+// StockTop10FloatShareholderAPIName is the name of the top10_floatholders API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockTop10FloatShareholderAPIName = "top10_floatholders"
+const StockTop10FloatShareholderAPIName = "top10_floatholders"
 
 // StockTop10FloatShareholderParams holds the input parameters of the top10_floatholders API.
 // TSCode is required.
@@ -62,20 +62,20 @@ func (p *StockTop10FloatShareholderParams) validate() error {
 	if !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("top10_floatholders: invalid ts_code %q", p.TSCode)
 	}
-	if err := validateDate(stockTop10FloatShareholderAPIName, "period", p.Period); err != nil {
+	if err := validateDate(StockTop10FloatShareholderAPIName, "period", p.Period); err != nil {
 		return err
 	}
-	if err := validateDate(stockTop10FloatShareholderAPIName, "ann_date", p.AnnDate); err != nil {
+	if err := validateDate(StockTop10FloatShareholderAPIName, "ann_date", p.AnnDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockTop10FloatShareholderAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(StockTop10FloatShareholderAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockTop10FloatShareholderAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(StockTop10FloatShareholderAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockTop10FloatShareholderFields, field) {
+		if !slices.Contains(StockTop10FloatShareholderFields, field) {
 			return fmt.Errorf("top10_floatholders: unknown field %q", field)
 		}
 	}
@@ -120,7 +120,7 @@ func (s *StockAPI) Top10FloatShareholder(ctx context.Context, params *StockTop10
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockTop10FloatShareholderAPIName,
+		APIName: StockTop10FloatShareholderAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

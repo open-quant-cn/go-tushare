@@ -37,7 +37,7 @@ const (
 )
 
 // Values accepted by the fund_basic API.
-var fundBasicFields = []string{
+var FundBasicFields = []string{
 	FundBasicFieldTSCode,
 	FundBasicFieldName,
 	FundBasicFieldManagement,
@@ -65,9 +65,9 @@ var fundBasicFields = []string{
 	FundBasicFieldMarket,
 }
 
-// fundBasicAPIName is the name of the fund_basic API, it also keys the
+// FundBasicAPIName is the name of the fund_basic API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const fundBasicAPIName = "fund_basic"
+const FundBasicAPIName = "fund_basic"
 
 // FundBasicMarket is the market a fund is traded on.
 type FundBasicMarket string
@@ -78,8 +78,8 @@ const (
 	FundBasicMarketOTC      FundBasicMarket = "O"
 )
 
-// fundBasicMarkets are the markets accepted by the fund_basic API.
-var fundBasicMarkets = []FundBasicMarket{
+// FundBasicMarkets are the markets accepted by the fund_basic API.
+var FundBasicMarkets = []FundBasicMarket{
 	FundBasicMarketExchange,
 	FundBasicMarketOTC,
 }
@@ -94,8 +94,8 @@ const (
 	FundBasicStatusListed   FundBasicStatus = "L"
 )
 
-// fundBasicStatuses are the statuses accepted by the fund_basic API.
-var fundBasicStatuses = []FundBasicStatus{
+// FundBasicStatuses are the statuses accepted by the fund_basic API.
+var FundBasicStatuses = []FundBasicStatus{
 	FundBasicStatusDelisted,
 	FundBasicStatusIssuing,
 	FundBasicStatusListed,
@@ -116,14 +116,14 @@ type FundBasicParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *FundBasicParams) validate() error {
-	if p.Market != "" && !slices.Contains(fundBasicMarkets, p.Market) {
+	if p.Market != "" && !slices.Contains(FundBasicMarkets, p.Market) {
 		return fmt.Errorf("fund_basic: invalid market %q", p.Market)
 	}
-	if p.Status != "" && !slices.Contains(fundBasicStatuses, p.Status) {
+	if p.Status != "" && !slices.Contains(FundBasicStatuses, p.Status) {
 		return fmt.Errorf("fund_basic: invalid status %q", p.Status)
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(fundBasicFields, field) {
+		if !slices.Contains(FundBasicFields, field) {
 			return fmt.Errorf("fund_basic: unknown field %q", field)
 		}
 	}
@@ -182,7 +182,7 @@ func (s *FundAPI) Basic(ctx context.Context, params *FundBasicParams, opts ...*R
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: fundBasicAPIName,
+		APIName: FundBasicAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

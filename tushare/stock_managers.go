@@ -24,7 +24,7 @@ const (
 )
 
 // Values accepted by the stk_managers API.
-var stockManagersFields = []string{
+var StockManagersFields = []string{
 	StockManagersFieldTSCode,
 	StockManagersFieldAnnDate,
 	StockManagersFieldName,
@@ -39,9 +39,9 @@ var stockManagersFields = []string{
 	StockManagersFieldResume,
 }
 
-// stockManagersAPIName is the name of the stk_managers API, it also keys the
+// StockManagersAPIName is the name of the stk_managers API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockManagersAPIName = "stk_managers"
+const StockManagersAPIName = "stk_managers"
 
 // StockManagersParams holds the input parameters of the stk_managers API.
 type StockManagersParams struct {
@@ -62,17 +62,17 @@ func (p *StockManagersParams) validate() error {
 	if p.TSCode != "" && !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("stk_managers: invalid ts_code %q", p.TSCode)
 	}
-	if err := validateDate(stockManagersAPIName, "ann_date", p.AnnDate); err != nil {
+	if err := validateDate(StockManagersAPIName, "ann_date", p.AnnDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockManagersAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(StockManagersAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockManagersAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(StockManagersAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockManagersFields, field) {
+		if !slices.Contains(StockManagersFields, field) {
 			return fmt.Errorf("stk_managers: unknown field %q", field)
 		}
 	}
@@ -119,7 +119,7 @@ func (s *StockAPI) Managers(ctx context.Context, params *StockManagersParams, op
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockManagersAPIName,
+		APIName: StockManagersAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

@@ -120,7 +120,7 @@ func TestStockDailyMarginRefinancingSummaryAllFields(t *testing.T) {
 	items, err := api.DailyMarginRefinancingSummary(context.Background(), &StockDailyMarginRefinancingSummaryParams{
 		StartDate: "20240601",
 		EndDate:   "20240620",
-		Fields:    stockDailyMarginRefinancingSummaryFields,
+		Fields:    StockDailyMarginRefinancingSummaryFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

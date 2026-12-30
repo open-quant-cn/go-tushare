@@ -21,7 +21,7 @@ const (
 )
 
 // Values accepted by the repurchase API.
-var stockShareRepurchaseFields = []string{
+var StockShareRepurchaseFields = []string{
 	StockShareRepurchaseFieldTSCode,
 	StockShareRepurchaseFieldAnnDate,
 	StockShareRepurchaseFieldEndDate,
@@ -33,9 +33,9 @@ var stockShareRepurchaseFields = []string{
 	StockShareRepurchaseFieldLowLimit,
 }
 
-// stockShareRepurchaseAPIName is the name of the repurchase API, it also keys the
+// StockShareRepurchaseAPIName is the name of the repurchase API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockShareRepurchaseAPIName = "repurchase"
+const StockShareRepurchaseAPIName = "repurchase"
 
 // StockShareRepurchaseParams holds the input parameters of the repurchase API.
 // Every parameter is optional.
@@ -52,17 +52,17 @@ type StockShareRepurchaseParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *StockShareRepurchaseParams) validate() error {
-	if err := validateDate(stockShareRepurchaseAPIName, "ann_date", p.AnnDate); err != nil {
+	if err := validateDate(StockShareRepurchaseAPIName, "ann_date", p.AnnDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockShareRepurchaseAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(StockShareRepurchaseAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockShareRepurchaseAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(StockShareRepurchaseAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockShareRepurchaseFields, field) {
+		if !slices.Contains(StockShareRepurchaseFields, field) {
 			return fmt.Errorf("repurchase: unknown field %q", field)
 		}
 	}
@@ -105,7 +105,7 @@ func (s *StockAPI) ShareRepurchase(ctx context.Context, params *StockShareRepurc
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockShareRepurchaseAPIName,
+		APIName: StockShareRepurchaseAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

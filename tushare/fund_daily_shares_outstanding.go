@@ -15,15 +15,15 @@ const (
 )
 
 // Values accepted by the fund_share API.
-var fundDailySharesOutstandingFields = []string{
+var FundDailySharesOutstandingFields = []string{
 	FundDailySharesOutstandingFieldTSCode,
 	FundDailySharesOutstandingFieldTradeDate,
 	FundDailySharesOutstandingFieldFdShare,
 }
 
-// fundDailySharesOutstandingAPIName is the name of the fund_share API, it also keys the
+// FundDailySharesOutstandingAPIName is the name of the fund_share API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const fundDailySharesOutstandingAPIName = "fund_share"
+const FundDailySharesOutstandingAPIName = "fund_share"
 
 // FundDailySharesOutstandingMarket is the market a fund is traded on.
 type FundDailySharesOutstandingMarket string
@@ -35,8 +35,8 @@ const (
 	FundDailySharesOutstandingMarketOTC FundDailySharesOutstandingMarket = "O"
 )
 
-// fundDailySharesOutstandingMarkets are the markets accepted by the fund_share API.
-var fundDailySharesOutstandingMarkets = []FundDailySharesOutstandingMarket{
+// FundDailySharesOutstandingMarkets are the markets accepted by the fund_share API.
+var FundDailySharesOutstandingMarkets = []FundDailySharesOutstandingMarket{
 	FundDailySharesOutstandingMarketSH,
 	FundDailySharesOutstandingMarketSZ,
 	FundDailySharesOutstandingMarketOTC,
@@ -61,20 +61,20 @@ type FundDailySharesOutstandingParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *FundDailySharesOutstandingParams) validate() error {
-	if err := validateDate(fundDailySharesOutstandingAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(FundDailySharesOutstandingAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(fundDailySharesOutstandingAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(FundDailySharesOutstandingAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(fundDailySharesOutstandingAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(FundDailySharesOutstandingAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
-	if p.Market != "" && !slices.Contains(fundDailySharesOutstandingMarkets, p.Market) {
+	if p.Market != "" && !slices.Contains(FundDailySharesOutstandingMarkets, p.Market) {
 		return fmt.Errorf("fund_share: invalid market %q", p.Market)
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(fundDailySharesOutstandingFields, field) {
+		if !slices.Contains(FundDailySharesOutstandingFields, field) {
 			return fmt.Errorf("fund_share: unknown field %q", field)
 		}
 	}
@@ -111,7 +111,7 @@ func (s *FundAPI) DailySharesOutstanding(ctx context.Context, params *FundDailyS
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: fundDailySharesOutstandingAPIName,
+		APIName: FundDailySharesOutstandingAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

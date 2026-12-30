@@ -36,7 +36,7 @@ const (
 )
 
 // Values accepted by the limit_list_ths API.
-var stockDailyPriceLimitListTHSFields = []string{
+var StockDailyPriceLimitListTHSFields = []string{
 	StockDailyPriceLimitListTHSFieldTradeDate,
 	StockDailyPriceLimitListTHSFieldTSCode,
 	StockDailyPriceLimitListTHSFieldName,
@@ -63,9 +63,9 @@ var stockDailyPriceLimitListTHSFields = []string{
 	StockDailyPriceLimitListTHSFieldMarketType,
 }
 
-// stockDailyPriceLimitListTHSAPIName is the name of the limit_list_ths API, it also keys the
+// StockDailyPriceLimitListTHSAPIName is the name of the limit_list_ths API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockDailyPriceLimitListTHSAPIName = "limit_list_ths"
+const StockDailyPriceLimitListTHSAPIName = "limit_list_ths"
 
 // StockDailyPriceLimitListTHSLimitType is the pool of the list of the limit_list_ths API.
 type StockDailyPriceLimitListTHSLimitType string
@@ -79,8 +79,8 @@ const (
 	StockDailyPriceLimitListTHSLimitTypeLimitDownPool   StockDailyPriceLimitListTHSLimitType = "跌停池"
 )
 
-// stockDailyPriceLimitListTHSLimitTypes are the pools accepted by the limit_list_ths API.
-var stockDailyPriceLimitListTHSLimitTypes = []StockDailyPriceLimitListTHSLimitType{
+// StockDailyPriceLimitListTHSLimitTypes are the pools accepted by the limit_list_ths API.
+var StockDailyPriceLimitListTHSLimitTypes = []StockDailyPriceLimitListTHSLimitType{
 	StockDailyPriceLimitListTHSLimitTypeLimitUpPool,
 	StockDailyPriceLimitListTHSLimitTypeConsecutivePool,
 	StockDailyPriceLimitListTHSLimitTypeRushLimitUpPool,
@@ -98,8 +98,8 @@ const (
 	StockDailyPriceLimitListTHSMarketSTAR StockDailyPriceLimitListTHSMarket = "STAR"
 )
 
-// stockDailyPriceLimitListTHSMarkets are the boards accepted by the limit_list_ths API.
-var stockDailyPriceLimitListTHSMarkets = []StockDailyPriceLimitListTHSMarket{
+// StockDailyPriceLimitListTHSMarkets are the boards accepted by the limit_list_ths API.
+var StockDailyPriceLimitListTHSMarkets = []StockDailyPriceLimitListTHSMarket{
 	StockDailyPriceLimitListTHSMarketHS,
 	StockDailyPriceLimitListTHSMarketGEM,
 	StockDailyPriceLimitListTHSMarketSTAR,
@@ -126,26 +126,26 @@ type StockDailyPriceLimitListTHSParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *StockDailyPriceLimitListTHSParams) validate() error {
-	if err := validateDate(stockDailyPriceLimitListTHSAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(StockDailyPriceLimitListTHSAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
 	if p.TSCode != "" && !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("limit_list_ths: invalid ts_code %q", p.TSCode)
 	}
-	if p.LimitType != "" && !slices.Contains(stockDailyPriceLimitListTHSLimitTypes, p.LimitType) {
+	if p.LimitType != "" && !slices.Contains(StockDailyPriceLimitListTHSLimitTypes, p.LimitType) {
 		return fmt.Errorf("limit_list_ths: invalid limit_type %q", p.LimitType)
 	}
-	if p.Market != "" && !slices.Contains(stockDailyPriceLimitListTHSMarkets, p.Market) {
+	if p.Market != "" && !slices.Contains(StockDailyPriceLimitListTHSMarkets, p.Market) {
 		return fmt.Errorf("limit_list_ths: invalid market %q", p.Market)
 	}
-	if err := validateDate(stockDailyPriceLimitListTHSAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(StockDailyPriceLimitListTHSAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockDailyPriceLimitListTHSAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(StockDailyPriceLimitListTHSAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockDailyPriceLimitListTHSFields, field) {
+		if !slices.Contains(StockDailyPriceLimitListTHSFields, field) {
 			return fmt.Errorf("limit_list_ths: unknown field %q", field)
 		}
 	}
@@ -204,7 +204,7 @@ func (s *StockAPI) DailyPriceLimitListTHS(ctx context.Context, params *StockDail
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockDailyPriceLimitListTHSAPIName,
+		APIName: StockDailyPriceLimitListTHSAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

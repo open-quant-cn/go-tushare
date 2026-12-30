@@ -100,7 +100,7 @@ func TestFinTechAwardAllFields(t *testing.T) {
 
 	items, err := api.FinTechAward(context.Background(), &FinTechAwardParams{
 		Year:   "2025",
-		Fields: finTechAwardFields,
+		Fields: FinTechAwardFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

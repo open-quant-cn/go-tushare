@@ -18,7 +18,7 @@ const (
 )
 
 // Values accepted by the vix_index API.
-var indexVIXDailyBarFields = []string{
+var IndexVIXDailyBarFields = []string{
 	IndexVIXDailyBarFieldTradeDate,
 	IndexVIXDailyBarFieldHigh,
 	IndexVIXDailyBarFieldLow,
@@ -27,9 +27,9 @@ var indexVIXDailyBarFields = []string{
 	IndexVIXDailyBarFieldPctChange,
 }
 
-// indexVIXDailyBarAPIName is the name of the vix_index API, it also keys the
+// IndexVIXDailyBarAPIName is the name of the vix_index API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const indexVIXDailyBarAPIName = "vix_index"
+const IndexVIXDailyBarAPIName = "vix_index"
 
 // IndexVIXDailyBarParams holds the input parameters of the vix_index API.
 // Every parameter is optional.
@@ -46,17 +46,17 @@ type IndexVIXDailyBarParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *IndexVIXDailyBarParams) validate() error {
-	if err := validateDate(indexVIXDailyBarAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(IndexVIXDailyBarAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(indexVIXDailyBarAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(IndexVIXDailyBarAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(indexVIXDailyBarAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(IndexVIXDailyBarAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(indexVIXDailyBarFields, field) {
+		if !slices.Contains(IndexVIXDailyBarFields, field) {
 			return fmt.Errorf("vix_index: unknown field %q", field)
 		}
 	}
@@ -96,7 +96,7 @@ func (s *IndexAPI) VIXDailyBar(ctx context.Context, params *IndexVIXDailyBarPara
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: indexVIXDailyBarAPIName,
+		APIName: IndexVIXDailyBarAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

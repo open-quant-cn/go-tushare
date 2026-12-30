@@ -32,7 +32,7 @@ const (
 )
 
 // Values accepted by the moneyflow API.
-var stockDailyStockMoneyFlowFields = []string{
+var StockDailyStockMoneyFlowFields = []string{
 	StockDailyStockMoneyFlowFieldTSCode,
 	StockDailyStockMoneyFlowFieldTradeDate,
 	StockDailyStockMoneyFlowFieldBuySmVol,
@@ -55,9 +55,9 @@ var stockDailyStockMoneyFlowFields = []string{
 	StockDailyStockMoneyFlowFieldNetMfAmount,
 }
 
-// stockDailyStockMoneyFlowAPIName is the name of the moneyflow API, it also keys the
+// StockDailyStockMoneyFlowAPIName is the name of the moneyflow API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockDailyStockMoneyFlowAPIName = "moneyflow"
+const StockDailyStockMoneyFlowAPIName = "moneyflow"
 
 // StockDailyStockMoneyFlowParams holds the input parameters of the moneyflow API.
 // At least one of TSCode, TradeDate, StartDate and EndDate is required.
@@ -82,17 +82,17 @@ func (p *StockDailyStockMoneyFlowParams) validate() error {
 	if p.TSCode != "" && !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("moneyflow: invalid ts_code %q", p.TSCode)
 	}
-	if err := validateDate(stockDailyStockMoneyFlowAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(StockDailyStockMoneyFlowAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockDailyStockMoneyFlowAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(StockDailyStockMoneyFlowAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockDailyStockMoneyFlowAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(StockDailyStockMoneyFlowAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockDailyStockMoneyFlowFields, field) {
+		if !slices.Contains(StockDailyStockMoneyFlowFields, field) {
 			return fmt.Errorf("moneyflow: unknown field %q", field)
 		}
 	}
@@ -148,7 +148,7 @@ func (s *StockAPI) DailyStockMoneyFlow(ctx context.Context, params *StockDailySt
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockDailyStockMoneyFlowAPIName,
+		APIName: StockDailyStockMoneyFlowAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

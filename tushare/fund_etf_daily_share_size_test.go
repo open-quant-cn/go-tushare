@@ -114,7 +114,7 @@ func TestFundETFDailyShareSizeAllFields(t *testing.T) {
 
 	items, err := api.ETFDailyShareSize(context.Background(), &FundETFDailyShareSizeParams{
 		TSCode: "510330.SH",
-		Fields: fundETFDailyShareSizeFields,
+		Fields: FundETFDailyShareSizeFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

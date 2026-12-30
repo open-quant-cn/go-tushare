@@ -25,7 +25,7 @@ const (
 )
 
 // Values accepted by the dc_daily API.
-var stockSectorDailyBarDCFields = []string{
+var StockSectorDailyBarDCFields = []string{
 	StockSectorDailyBarDCFieldTSCode,
 	StockSectorDailyBarDCFieldTradeDate,
 	StockSectorDailyBarDCFieldClose,
@@ -41,9 +41,9 @@ var stockSectorDailyBarDCFields = []string{
 	StockSectorDailyBarDCFieldCategory,
 }
 
-// stockSectorDailyBarDCAPIName is the name of the dc_daily API, it also keys the
+// StockSectorDailyBarDCAPIName is the name of the dc_daily API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockSectorDailyBarDCAPIName = "dc_daily"
+const StockSectorDailyBarDCAPIName = "dc_daily"
 
 // StockSectorDailyBarDCIdxType is the type of the board of the dc_daily API.
 type StockSectorDailyBarDCIdxType string
@@ -55,8 +55,8 @@ const (
 	StockSectorDailyBarDCIdxTypeRegion   StockSectorDailyBarDCIdxType = "地域板块"
 )
 
-// stockSectorDailyBarDCIdxTypes are the board types accepted by the dc_daily API.
-var stockSectorDailyBarDCIdxTypes = []StockSectorDailyBarDCIdxType{
+// StockSectorDailyBarDCIdxTypes are the board types accepted by the dc_daily API.
+var StockSectorDailyBarDCIdxTypes = []StockSectorDailyBarDCIdxType{
 	StockSectorDailyBarDCIdxTypeConcept,
 	StockSectorDailyBarDCIdxTypeIndustry,
 	StockSectorDailyBarDCIdxTypeRegion,
@@ -81,20 +81,20 @@ type StockSectorDailyBarDCParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *StockSectorDailyBarDCParams) validate() error {
-	if err := validateDate(stockSectorDailyBarDCAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(StockSectorDailyBarDCAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockSectorDailyBarDCAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(StockSectorDailyBarDCAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockSectorDailyBarDCAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(StockSectorDailyBarDCAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
-	if p.IdxType != "" && !slices.Contains(stockSectorDailyBarDCIdxTypes, p.IdxType) {
+	if p.IdxType != "" && !slices.Contains(StockSectorDailyBarDCIdxTypes, p.IdxType) {
 		return fmt.Errorf("dc_daily: invalid idx_type %q", p.IdxType)
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockSectorDailyBarDCFields, field) {
+		if !slices.Contains(StockSectorDailyBarDCFields, field) {
 			return fmt.Errorf("dc_daily: unknown field %q", field)
 		}
 	}
@@ -141,7 +141,7 @@ func (s *StockAPI) SectorDailyBarDC(ctx context.Context, params *StockSectorDail
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockSectorDailyBarDCAPIName,
+		APIName: StockSectorDailyBarDCAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

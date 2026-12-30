@@ -107,7 +107,7 @@ func TestUSHousingStartsAllFields(t *testing.T) {
 
 	items, err := api.USHousingStarts(context.Background(), &USHousingStartsParams{
 		TradeDate: "20260901",
-		Fields:    usHousingStartsFields,
+		Fields:    UsHousingStartsFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

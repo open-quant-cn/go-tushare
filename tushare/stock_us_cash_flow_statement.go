@@ -20,8 +20,8 @@ const (
 
 // Values accepted by the us_cashflow API.
 var (
-	usCashFlowStatementReportTypes = []USCashFlowStatementReportType{USCashFlowStatementReportTypeQ1, USCashFlowStatementReportTypeQ2, USCashFlowStatementReportTypeQ3, USCashFlowStatementReportTypeQ4}
-	usCashFlowStatementFields      = []string{
+	UsCashFlowStatementReportTypes = []USCashFlowStatementReportType{USCashFlowStatementReportTypeQ1, USCashFlowStatementReportTypeQ2, USCashFlowStatementReportTypeQ3, USCashFlowStatementReportTypeQ4}
+	UsCashFlowStatementFields      = []string{
 		USCashFlowStatementFieldTSCode,
 		USCashFlowStatementFieldEndDate,
 		USCashFlowStatementFieldIndType,
@@ -32,9 +32,9 @@ var (
 	}
 )
 
-// usCashFlowStatementAPIName is the name of the us_cashflow API, it also keys the
+// UsCashFlowStatementAPIName is the name of the us_cashflow API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const usCashFlowStatementAPIName = "us_cashflow"
+const UsCashFlowStatementAPIName = "us_cashflow"
 
 // USCashFlowStatementReportType is the type of the report period.
 type USCashFlowStatementReportType string
@@ -75,20 +75,20 @@ func (p *USCashFlowStatementParams) validate() error {
 	if p.TSCode == "" {
 		return fmt.Errorf("us_cashflow: ts_code is required")
 	}
-	if err := validateDate(usCashFlowStatementAPIName, "period", p.Period); err != nil {
+	if err := validateDate(UsCashFlowStatementAPIName, "period", p.Period); err != nil {
 		return err
 	}
-	if p.ReportType != "" && !slices.Contains(usCashFlowStatementReportTypes, p.ReportType) {
+	if p.ReportType != "" && !slices.Contains(UsCashFlowStatementReportTypes, p.ReportType) {
 		return fmt.Errorf("us_cashflow: invalid report_type %q", p.ReportType)
 	}
-	if err := validateDate(usCashFlowStatementAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(UsCashFlowStatementAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(usCashFlowStatementAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(UsCashFlowStatementAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(usCashFlowStatementFields, field) {
+		if !slices.Contains(UsCashFlowStatementFields, field) {
 			return fmt.Errorf("us_cashflow: unknown field %q", field)
 		}
 	}
@@ -129,7 +129,7 @@ func (s *StockAPI) USCashFlowStatement(ctx context.Context, params *USCashFlowSt
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: usCashFlowStatementAPIName,
+		APIName: UsCashFlowStatementAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

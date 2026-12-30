@@ -105,7 +105,7 @@ func TestStockDailyBarExtendedAllFields(t *testing.T) {
 
 	items, err := api.DailyBarExtended(context.Background(), &StockDailyBarExtendedParams{
 		TSCode: "300605.SZ",
-		Fields: stockDailyBarExtendedFields,
+		Fields: StockDailyBarExtendedFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

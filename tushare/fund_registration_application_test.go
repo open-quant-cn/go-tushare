@@ -142,7 +142,7 @@ func TestFundRegistrationApplicationAllFields(t *testing.T) {
 
 	items, err := api.RegistrationApplication(context.Background(), &FundRegistrationApplicationParams{
 		Company: "易方达",
-		Fields:  fundRegistrationApplicationFields,
+		Fields:  FundRegistrationApplicationFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

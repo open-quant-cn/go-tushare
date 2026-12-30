@@ -20,7 +20,7 @@ const (
 )
 
 // Values accepted by the fintech_award API.
-var finTechAwardFields = []string{
+var FinTechAwardFields = []string{
 	FinTechAwardFieldYear,
 	FinTechAwardFieldSeqNo,
 	FinTechAwardFieldProjectName,
@@ -30,9 +30,9 @@ var finTechAwardFields = []string{
 	FinTechAwardFieldAwardGrade,
 }
 
-// finTechAwardAPIName is the name of the fintech_award API, it also keys the
+// FinTechAwardAPIName is the name of the fintech_award API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const finTechAwardAPIName = "fintech_award"
+const FinTechAwardAPIName = "fintech_award"
 
 // finTechAwardYearLayout is the layout of the year parameters of the
 // fintech_award API.
@@ -45,7 +45,7 @@ func validateFinTechAwardYear(name, value string) error {
 		return nil
 	}
 	if _, err := time.Parse(finTechAwardYearLayout, value); err != nil {
-		return fmt.Errorf("%s: invalid %s %q, expected YYYY", finTechAwardAPIName, name, value)
+		return fmt.Errorf("%s: invalid %s %q, expected YYYY", FinTechAwardAPIName, name, value)
 	}
 
 	return nil
@@ -78,7 +78,7 @@ func (p *FinTechAwardParams) validate() error {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(finTechAwardFields, field) {
+		if !slices.Contains(FinTechAwardFields, field) {
 			return fmt.Errorf("fintech_award: unknown field %q", field)
 		}
 	}
@@ -119,7 +119,7 @@ func (s *CorpusAPI) FinTechAward(ctx context.Context, params *FinTechAwardParams
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: finTechAwardAPIName,
+		APIName: FinTechAwardAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

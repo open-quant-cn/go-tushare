@@ -24,7 +24,7 @@ const (
 )
 
 // Values accepted by the fx_obasic API.
-var fxBasicFields = []string{
+var FxBasicFields = []string{
 	FXBasicFieldTSCode,
 	FXBasicFieldName,
 	FXBasicFieldClassify,
@@ -39,9 +39,9 @@ var fxBasicFields = []string{
 	FXBasicFieldBreakTime,
 }
 
-// fxBasicAPIName is the name of the fx_obasic API, it also keys the
+// FxBasicAPIName is the name of the fx_obasic API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const fxBasicAPIName = "fx_obasic"
+const FxBasicAPIName = "fx_obasic"
 
 // FXBasicClassify is the class of the foreign exchange instruments.
 type FXBasicClassify string
@@ -57,8 +57,8 @@ const (
 	FXBasicClassifyFXBasket  FXBasicClassify = "FX_BASKET"
 )
 
-// fxBasicClassifies are the classes accepted by the fx_obasic API.
-var fxBasicClassifies = []FXBasicClassify{
+// FxBasicClassifies are the classes accepted by the fx_obasic API.
+var FxBasicClassifies = []FXBasicClassify{
 	FXBasicClassifyFX,
 	FXBasicClassifyIndex,
 	FXBasicClassifyCommodity,
@@ -83,11 +83,11 @@ type FXBasicParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *FXBasicParams) validate() error {
-	if p.Classify != "" && !slices.Contains(fxBasicClassifies, p.Classify) {
+	if p.Classify != "" && !slices.Contains(FxBasicClassifies, p.Classify) {
 		return fmt.Errorf("fx_obasic: invalid classify %q", p.Classify)
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(fxBasicFields, field) {
+		if !slices.Contains(FxBasicFields, field) {
 			return fmt.Errorf("fx_obasic: unknown field %q", field)
 		}
 	}
@@ -133,7 +133,7 @@ func (s *ForexAPI) FXBasic(ctx context.Context, params *FXBasicParams, opts ...*
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: fxBasicAPIName,
+		APIName: FxBasicAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

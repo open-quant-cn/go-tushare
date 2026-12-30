@@ -105,7 +105,7 @@ func TestStockBalanceSheetAllFields(t *testing.T) {
 
 	items, err := api.BalanceSheet(context.Background(), &StockBalanceSheetParams{
 		TSCode: "600000.SH",
-		Fields: stockBalanceSheetFields,
+		Fields: StockBalanceSheetFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

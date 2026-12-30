@@ -43,7 +43,7 @@ const (
 )
 
 // Values accepted by the bak_daily API.
-var stockDailyBarExtendedFields = []string{
+var StockDailyBarExtendedFields = []string{
 	StockDailyBarExtendedFieldTSCode,
 	StockDailyBarExtendedFieldTradeDate,
 	StockDailyBarExtendedFieldName,
@@ -77,9 +77,9 @@ var stockDailyBarExtendedFields = []string{
 	StockDailyBarExtendedFieldInterval6,
 }
 
-// stockDailyBarExtendedAPIName is the name of the bak_daily API, it also keys
+// StockDailyBarExtendedAPIName is the name of the bak_daily API, it also keys
 // the rate limit declared by the API in apiRateLimits.
-const stockDailyBarExtendedAPIName = "bak_daily"
+const StockDailyBarExtendedAPIName = "bak_daily"
 
 // stockDailyBarExtendedPageSize is the number of rows of a page, the API
 // returns at most 7000 rows per call.
@@ -108,7 +108,7 @@ type StockDailyBarExtendedParams struct {
 // empty, a real date formatted as YYYYMMDD and not earlier than the first
 // date the API has data for.
 func validateDailyBarExtendedDate(name, value string) error {
-	if err := validateDate(stockDailyBarExtendedAPIName, name, value); err != nil {
+	if err := validateDate(StockDailyBarExtendedAPIName, name, value); err != nil {
 		return err
 	}
 	if value != "" && value < stockDailyBarExtendedMinDate {
@@ -133,7 +133,7 @@ func (p *StockDailyBarExtendedParams) validate() error {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockDailyBarExtendedFields, field) {
+		if !slices.Contains(StockDailyBarExtendedFields, field) {
 			return fmt.Errorf("bak_daily: unknown field %q", field)
 		}
 	}
@@ -209,7 +209,7 @@ func (s *StockAPI) DailyBarExtended(ctx context.Context, params *StockDailyBarEx
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName:  stockDailyBarExtendedAPIName,
+		APIName:  StockDailyBarExtendedAPIName,
 		Params:   &stockDailyBarExtendedRequestParams{StockDailyBarExtendedParams: params},
 		Fields:   strings.Join(params.Fields, ","),
 		Paginate: true,

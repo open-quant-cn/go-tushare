@@ -24,7 +24,7 @@ const (
 )
 
 // Values accepted by the repo_daily API.
-var bondRepoDailyBarFields = []string{
+var BondRepoDailyBarFields = []string{
 	BondRepoDailyBarFieldTSCode,
 	BondRepoDailyBarFieldTradeDate,
 	BondRepoDailyBarFieldRepoMaturity,
@@ -39,9 +39,9 @@ var bondRepoDailyBarFields = []string{
 	BondRepoDailyBarFieldNum,
 }
 
-// bondRepoDailyBarAPIName is the name of the repo_daily API, it also keys the
+// BondRepoDailyBarAPIName is the name of the repo_daily API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const bondRepoDailyBarAPIName = "repo_daily"
+const BondRepoDailyBarAPIName = "repo_daily"
 
 // BondRepoDailyBarParams holds the input parameters of the repo_daily API.
 // Every parameter is optional.
@@ -63,17 +63,17 @@ func (p *BondRepoDailyBarParams) validate() error {
 	if p.TSCode != "" && !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("repo_daily: invalid ts_code %q", p.TSCode)
 	}
-	if err := validateDate(bondRepoDailyBarAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(BondRepoDailyBarAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(bondRepoDailyBarAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(BondRepoDailyBarAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(bondRepoDailyBarAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(BondRepoDailyBarAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(bondRepoDailyBarFields, field) {
+		if !slices.Contains(BondRepoDailyBarFields, field) {
 			return fmt.Errorf("repo_daily: unknown field %q", field)
 		}
 	}
@@ -118,7 +118,7 @@ func (s *BondAPI) BondRepoDailyBar(ctx context.Context, params *BondRepoDailyBar
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: bondRepoDailyBarAPIName,
+		APIName: BondRepoDailyBarAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

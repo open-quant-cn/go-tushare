@@ -18,7 +18,7 @@ const (
 )
 
 // Values accepted by the ths_index API.
-var stockSectorIndexTHSFields = []string{
+var StockSectorIndexTHSFields = []string{
 	StockSectorIndexTHSFieldTSCode,
 	StockSectorIndexTHSFieldName,
 	StockSectorIndexTHSFieldCount,
@@ -27,9 +27,9 @@ var stockSectorIndexTHSFields = []string{
 	StockSectorIndexTHSFieldType,
 }
 
-// stockSectorIndexTHSAPIName is the name of the ths_index API, it also keys the
+// StockSectorIndexTHSAPIName is the name of the ths_index API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockSectorIndexTHSAPIName = "ths_index"
+const StockSectorIndexTHSAPIName = "ths_index"
 
 // StockSectorIndexTHSExchange is the market of the index of the ths_index API.
 type StockSectorIndexTHSExchange string
@@ -41,8 +41,8 @@ const (
 	StockSectorIndexTHSExchangeUS StockSectorIndexTHSExchange = "US"
 )
 
-// stockSectorIndexTHSExchanges are the markets accepted by the ths_index API.
-var stockSectorIndexTHSExchanges = []StockSectorIndexTHSExchange{
+// StockSectorIndexTHSExchanges are the markets accepted by the ths_index API.
+var StockSectorIndexTHSExchanges = []StockSectorIndexTHSExchange{
 	StockSectorIndexTHSExchangeA,
 	StockSectorIndexTHSExchangeHK,
 	StockSectorIndexTHSExchangeUS,
@@ -62,8 +62,8 @@ const (
 	StockSectorIndexTHSTypeBroadBase StockSectorIndexTHSType = "BB"
 )
 
-// stockSectorIndexTHSTypes are the index types accepted by the ths_index API.
-var stockSectorIndexTHSTypes = []StockSectorIndexTHSType{
+// StockSectorIndexTHSTypes are the index types accepted by the ths_index API.
+var StockSectorIndexTHSTypes = []StockSectorIndexTHSType{
 	StockSectorIndexTHSTypeConcept,
 	StockSectorIndexTHSTypeIndustry,
 	StockSectorIndexTHSTypeRegion,
@@ -88,14 +88,14 @@ type StockSectorIndexTHSParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *StockSectorIndexTHSParams) validate() error {
-	if p.Exchange != "" && !slices.Contains(stockSectorIndexTHSExchanges, p.Exchange) {
+	if p.Exchange != "" && !slices.Contains(StockSectorIndexTHSExchanges, p.Exchange) {
 		return fmt.Errorf("ths_index: invalid exchange %q", p.Exchange)
 	}
-	if p.Type != "" && !slices.Contains(stockSectorIndexTHSTypes, p.Type) {
+	if p.Type != "" && !slices.Contains(StockSectorIndexTHSTypes, p.Type) {
 		return fmt.Errorf("ths_index: invalid type %q", p.Type)
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockSectorIndexTHSFields, field) {
+		if !slices.Contains(StockSectorIndexTHSFields, field) {
 			return fmt.Errorf("ths_index: unknown field %q", field)
 		}
 	}
@@ -136,7 +136,7 @@ func (s *StockAPI) SectorIndexTHS(ctx context.Context, params *StockSectorIndexT
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockSectorIndexTHSAPIName,
+		APIName: StockSectorIndexTHSAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

@@ -17,7 +17,7 @@ const (
 )
 
 // Values accepted by the sdr_reserves API.
-var cnsdrReservesFields = []string{
+var CnsdrReservesFields = []string{
 	CNSDRReservesFieldMonth,
 	CNSDRReservesFieldAnnDate,
 	CNSDRReservesFieldSdrUsd,
@@ -25,9 +25,9 @@ var cnsdrReservesFields = []string{
 	CNSDRReservesFieldUsdSdr,
 }
 
-// cnsdrReservesAPIName is the name of the sdr_reserves API, it also keys the
+// CnsdrReservesAPIName is the name of the sdr_reserves API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const cnsdrReservesAPIName = "sdr_reserves"
+const CnsdrReservesAPIName = "sdr_reserves"
 
 // CNSDRReservesParams holds the input parameters of the sdr_reserves API.
 // Every parameter is optional.
@@ -45,7 +45,7 @@ type CNSDRReservesParams struct {
 // validate checks the parameters against the values accepted by the API.
 func (p *CNSDRReservesParams) validate() error {
 	for _, field := range p.Fields {
-		if !slices.Contains(cnsdrReservesFields, field) {
+		if !slices.Contains(CnsdrReservesFields, field) {
 			return fmt.Errorf("sdr_reserves: unknown field %q", field)
 		}
 	}
@@ -84,7 +84,7 @@ func (s *MacroAPI) CNSDRReserves(ctx context.Context, params *CNSDRReservesParam
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: cnsdrReservesAPIName,
+		APIName: CnsdrReservesAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

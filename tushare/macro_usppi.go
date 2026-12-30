@@ -16,16 +16,16 @@ const (
 )
 
 // Values accepted by the us_ppi API.
-var usppiFields = []string{
+var UsppiFields = []string{
 	USPPIFieldTradeDate,
 	USPPIFieldCategory,
 	USPPIFieldUnit,
 	USPPIFieldValue,
 }
 
-// usppiAPIName is the name of the us_ppi API, it also keys the
+// UsppiAPIName is the name of the us_ppi API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const usppiAPIName = "us_ppi"
+const UsppiAPIName = "us_ppi"
 
 // USPPIParams holds the input parameters of the us_ppi API.
 // Every parameter is optional.
@@ -42,17 +42,17 @@ type USPPIParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *USPPIParams) validate() error {
-	if err := validateDate(usppiAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(UsppiAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(usppiAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(UsppiAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(usppiAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(UsppiAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(usppiFields, field) {
+		if !slices.Contains(UsppiFields, field) {
 			return fmt.Errorf("us_ppi: unknown field %q", field)
 		}
 	}
@@ -90,7 +90,7 @@ func (s *MacroAPI) USPPI(ctx context.Context, params *USPPIParams, opts ...*Requ
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: usppiAPIName,
+		APIName: UsppiAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

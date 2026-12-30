@@ -16,16 +16,16 @@ const (
 )
 
 // Values accepted by the us_hs API.
-var usHousingStartsFields = []string{
+var UsHousingStartsFields = []string{
 	USHousingStartsFieldTradeDate,
 	USHousingStartsFieldCategory,
 	USHousingStartsFieldUnit,
 	USHousingStartsFieldValue,
 }
 
-// usHousingStartsAPIName is the name of the us_hs API, it also keys the
+// UsHousingStartsAPIName is the name of the us_hs API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const usHousingStartsAPIName = "us_hs"
+const UsHousingStartsAPIName = "us_hs"
 
 // USHousingStartsParams holds the input parameters of the us_hs API.
 // Every parameter is optional.
@@ -42,17 +42,17 @@ type USHousingStartsParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *USHousingStartsParams) validate() error {
-	if err := validateDate(usHousingStartsAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(UsHousingStartsAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(usHousingStartsAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(UsHousingStartsAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(usHousingStartsAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(UsHousingStartsAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(usHousingStartsFields, field) {
+		if !slices.Contains(UsHousingStartsFields, field) {
 			return fmt.Errorf("us_hs: unknown field %q", field)
 		}
 	}
@@ -89,7 +89,7 @@ func (s *MacroAPI) USHousingStarts(ctx context.Context, params *USHousingStartsP
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: usHousingStartsAPIName,
+		APIName: UsHousingStartsAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

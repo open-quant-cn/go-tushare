@@ -23,7 +23,7 @@ const (
 )
 
 // Values accepted by the ci_index_member API.
-var indexIndustryMemberCIFields = []string{
+var IndexIndustryMemberCIFields = []string{
 	IndexIndustryMemberCIFieldL1Code,
 	IndexIndustryMemberCIFieldL1Name,
 	IndexIndustryMemberCIFieldL2Code,
@@ -37,9 +37,9 @@ var indexIndustryMemberCIFields = []string{
 	IndexIndustryMemberCIFieldIsNew,
 }
 
-// indexIndustryMemberCIAPIName is the name of the ci_index_member API, it also keys the
+// IndexIndustryMemberCIAPIName is the name of the ci_index_member API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const indexIndustryMemberCIAPIName = "ci_index_member"
+const IndexIndustryMemberCIAPIName = "ci_index_member"
 
 // IndexIndustryMemberCIIsNew reports whether a stock is still a member of an industry.
 type IndexIndustryMemberCIIsNew string
@@ -50,8 +50,8 @@ const (
 	IndexIndustryMemberCIIsNewNo  IndexIndustryMemberCIIsNew = "N"
 )
 
-// indexIndustryMemberCIIsNews are the values accepted by the ci_index_member API.
-var indexIndustryMemberCIIsNews = []IndexIndustryMemberCIIsNew{
+// IndexIndustryMemberCIIsNews are the values accepted by the ci_index_member API.
+var IndexIndustryMemberCIIsNews = []IndexIndustryMemberCIIsNew{
 	IndexIndustryMemberCIIsNewYes,
 	IndexIndustryMemberCIIsNewNo,
 }
@@ -78,11 +78,11 @@ func (p *IndexIndustryMemberCIParams) validate() error {
 	if p.TSCode != "" && !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("ci_index_member: invalid ts_code %q", p.TSCode)
 	}
-	if p.IsNew != "" && !slices.Contains(indexIndustryMemberCIIsNews, p.IsNew) {
+	if p.IsNew != "" && !slices.Contains(IndexIndustryMemberCIIsNews, p.IsNew) {
 		return fmt.Errorf("ci_index_member: invalid is_new %q", p.IsNew)
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(indexIndustryMemberCIFields, field) {
+		if !slices.Contains(IndexIndustryMemberCIFields, field) {
 			return fmt.Errorf("ci_index_member: unknown field %q", field)
 		}
 	}
@@ -128,7 +128,7 @@ func (s *IndexAPI) IndustryMemberCI(ctx context.Context, params *IndexIndustryMe
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: indexIndustryMemberCIAPIName,
+		APIName: IndexIndustryMemberCIAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

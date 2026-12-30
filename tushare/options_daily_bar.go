@@ -26,8 +26,8 @@ const (
 
 // Values accepted by the opt_daily API.
 var (
-	optionDailyBarExchanges = []Exchange{ExchangeSSE, ExchangeSZSE, ExchangeCFFEX, ExchangeDCE, ExchangeSHFE, ExchangeCZCE}
-	optionDailyBarFields    = []string{
+	OptionDailyBarExchanges = []Exchange{ExchangeSSE, ExchangeSZSE, ExchangeCFFEX, ExchangeDCE, ExchangeSHFE, ExchangeCZCE}
+	OptionDailyBarFields    = []string{
 		OptionDailyBarFieldTSCode,
 		OptionDailyBarFieldTradeDate,
 		OptionDailyBarFieldExchange,
@@ -44,9 +44,9 @@ var (
 	}
 )
 
-// optionDailyBarAPIName is the name of the opt_daily API, it also keys the
+// OptionDailyBarAPIName is the name of the opt_daily API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const optionDailyBarAPIName = "opt_daily"
+const OptionDailyBarAPIName = "opt_daily"
 
 // OptionDailyBarParams holds the input parameters of the opt_daily API. One
 // of TSCode, TradeDate, StartDate and EndDate is required.
@@ -70,20 +70,20 @@ func (p *OptionDailyBarParams) validate() error {
 	if p.TSCode == "" && p.TradeDate == "" && p.StartDate == "" && p.EndDate == "" {
 		return fmt.Errorf("opt_daily: ts_code, trade_date, start_date or end_date is required")
 	}
-	if err := validateDate(optionDailyBarAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(OptionDailyBarAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(optionDailyBarAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(OptionDailyBarAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(optionDailyBarAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(OptionDailyBarAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
-	if p.Exchange != "" && !slices.Contains(optionDailyBarExchanges, p.Exchange) {
+	if p.Exchange != "" && !slices.Contains(OptionDailyBarExchanges, p.Exchange) {
 		return fmt.Errorf("opt_daily: invalid exchange %q", p.Exchange)
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(optionDailyBarFields, field) {
+		if !slices.Contains(OptionDailyBarFields, field) {
 			return fmt.Errorf("opt_daily: unknown field %q", field)
 		}
 	}
@@ -129,7 +129,7 @@ func (s *OptionsAPI) OptionDailyBar(ctx context.Context, params *OptionDailyBarP
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: optionDailyBarAPIName,
+		APIName: OptionDailyBarAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

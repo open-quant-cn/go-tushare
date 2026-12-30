@@ -17,7 +17,7 @@ const (
 )
 
 // Values accepted by the cb_rate API.
-var convertibleBondCouponRateFields = []string{
+var ConvertibleBondCouponRateFields = []string{
 	ConvertibleBondCouponRateFieldTSCode,
 	ConvertibleBondCouponRateFieldRateFreq,
 	ConvertibleBondCouponRateFieldRateStartDate,
@@ -25,9 +25,9 @@ var convertibleBondCouponRateFields = []string{
 	ConvertibleBondCouponRateFieldCouponRate,
 }
 
-// convertibleBondCouponRateAPIName is the name of the cb_rate API, it also keys the
+// ConvertibleBondCouponRateAPIName is the name of the cb_rate API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const convertibleBondCouponRateAPIName = "cb_rate"
+const ConvertibleBondCouponRateAPIName = "cb_rate"
 
 // ConvertibleBondCouponRateParams holds the input parameters of the cb_rate API.
 // TSCode is required.
@@ -47,7 +47,7 @@ func (p *ConvertibleBondCouponRateParams) validate() error {
 		return fmt.Errorf("cb_rate: invalid ts_code %q", p.TSCode)
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(convertibleBondCouponRateFields, field) {
+		if !slices.Contains(ConvertibleBondCouponRateFields, field) {
 			return fmt.Errorf("cb_rate: unknown field %q", field)
 		}
 	}
@@ -86,7 +86,7 @@ func (s *BondAPI) ConvertibleBondCouponRate(ctx context.Context, params *Convert
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: convertibleBondCouponRateAPIName,
+		APIName: ConvertibleBondCouponRateAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

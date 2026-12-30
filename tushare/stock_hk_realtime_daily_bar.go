@@ -21,7 +21,7 @@ const (
 
 // Values accepted by the rt_hk_k API.
 var (
-	hkRealtimeDailyBarFields = []string{
+	HkRealtimeDailyBarFields = []string{
 		HKRealtimeDailyBarFieldTSCode,
 		HKRealtimeDailyBarFieldPreClose,
 		HKRealtimeDailyBarFieldClose,
@@ -33,9 +33,9 @@ var (
 	}
 )
 
-// hkRealtimeDailyBarAPIName is the name of the rt_hk_k API, it also keys the
+// HkRealtimeDailyBarAPIName is the name of the rt_hk_k API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const hkRealtimeDailyBarAPIName = "rt_hk_k"
+const HkRealtimeDailyBarAPIName = "rt_hk_k"
 
 // HKRealtimeDailyBarParams holds the input parameters of the rt_hk_k API.
 // TSCode is required.
@@ -53,7 +53,7 @@ func (p *HKRealtimeDailyBarParams) validate() error {
 		return fmt.Errorf("rt_hk_k: ts_code is required")
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(hkRealtimeDailyBarFields, field) {
+		if !slices.Contains(HkRealtimeDailyBarFields, field) {
 			return fmt.Errorf("rt_hk_k: unknown field %q", field)
 		}
 	}
@@ -95,7 +95,7 @@ func (s *StockAPI) HKRealtimeDailyBar(ctx context.Context, params *HKRealtimeDai
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: hkRealtimeDailyBarAPIName,
+		APIName: HkRealtimeDailyBarAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

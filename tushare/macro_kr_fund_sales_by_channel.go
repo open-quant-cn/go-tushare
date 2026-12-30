@@ -27,7 +27,7 @@ const (
 )
 
 // Values accepted by the fund_sales_kofia API.
-var krFundSalesByChannelFields = []string{
+var KrFundSalesByChannelFields = []string{
 	KRFundSalesByChannelFieldTradeDate,
 	KRFundSalesByChannelFieldValueType,
 	KRFundSalesByChannelFieldInvestmentRegion,
@@ -45,9 +45,9 @@ var krFundSalesByChannelFields = []string{
 	KRFundSalesByChannelFieldTotal,
 }
 
-// krFundSalesByChannelAPIName is the name of the fund_sales_kofia API, it also keys the
+// KrFundSalesByChannelAPIName is the name of the fund_sales_kofia API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const krFundSalesByChannelAPIName = "fund_sales_kofia"
+const KrFundSalesByChannelAPIName = "fund_sales_kofia"
 
 // KRFundSalesByChannelParams holds the input parameters of the fund_sales_kofia API.
 // Every parameter is optional.
@@ -64,17 +64,17 @@ type KRFundSalesByChannelParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *KRFundSalesByChannelParams) validate() error {
-	if err := validateDate(krFundSalesByChannelAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(KrFundSalesByChannelAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(krFundSalesByChannelAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(KrFundSalesByChannelAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(krFundSalesByChannelAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(KrFundSalesByChannelAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(krFundSalesByChannelFields, field) {
+		if !slices.Contains(KrFundSalesByChannelFields, field) {
 			return fmt.Errorf("fund_sales_kofia: unknown field %q", field)
 		}
 	}
@@ -123,7 +123,7 @@ func (s *MacroAPI) KRFundSalesByChannel(ctx context.Context, params *KRFundSales
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: krFundSalesByChannelAPIName,
+		APIName: KrFundSalesByChannelAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

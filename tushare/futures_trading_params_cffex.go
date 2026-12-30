@@ -27,7 +27,7 @@ const (
 
 // Values accepted by the fut_trade_param_cfx API.
 var (
-	futuresTradingParamsCFFEXFields = []string{
+	FuturesTradingParamsCFFEXFields = []string{
 		FuturesTradingParamsCFFEXFieldTSCode,
 		FuturesTradingParamsCFFEXFieldTradeDate,
 		FuturesTradingParamsCFFEXFieldExchange,
@@ -45,9 +45,9 @@ var (
 	}
 )
 
-// futuresTradingParamsCFFEXAPIName is the name of the fut_trade_param_cfx API, it also keys the
+// FuturesTradingParamsCFFEXAPIName is the name of the fut_trade_param_cfx API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const futuresTradingParamsCFFEXAPIName = "fut_trade_param_cfx"
+const FuturesTradingParamsCFFEXAPIName = "fut_trade_param_cfx"
 
 // FuturesTradingParamsCFFEXParams holds the input parameters of the
 // fut_trade_param_cfx API. Every parameter is optional.
@@ -66,17 +66,17 @@ type FuturesTradingParamsCFFEXParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *FuturesTradingParamsCFFEXParams) validate() error {
-	if err := validateDate(futuresTradingParamsCFFEXAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(FuturesTradingParamsCFFEXAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(futuresTradingParamsCFFEXAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(FuturesTradingParamsCFFEXAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(futuresTradingParamsCFFEXAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(FuturesTradingParamsCFFEXAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(futuresTradingParamsCFFEXFields, field) {
+		if !slices.Contains(FuturesTradingParamsCFFEXFields, field) {
 			return fmt.Errorf("fut_trade_param_cfx: unknown field %q", field)
 		}
 	}
@@ -127,7 +127,7 @@ func (s *FuturesAPI) FuturesTradingParamsCFFEX(ctx context.Context, params *Futu
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: futuresTradingParamsCFFEXAPIName,
+		APIName: FuturesTradingParamsCFFEXAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

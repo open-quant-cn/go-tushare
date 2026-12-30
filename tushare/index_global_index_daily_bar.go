@@ -24,7 +24,7 @@ const (
 )
 
 // Values accepted by the index_global API.
-var indexGlobalIndexDailyBarFields = []string{
+var IndexGlobalIndexDailyBarFields = []string{
 	IndexGlobalIndexDailyBarFieldTSCode,
 	IndexGlobalIndexDailyBarFieldTradeDate,
 	IndexGlobalIndexDailyBarFieldOpen,
@@ -39,9 +39,9 @@ var indexGlobalIndexDailyBarFields = []string{
 	IndexGlobalIndexDailyBarFieldAmount,
 }
 
-// indexGlobalIndexDailyBarAPIName is the name of the index_global API, it also keys the
+// IndexGlobalIndexDailyBarAPIName is the name of the index_global API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const indexGlobalIndexDailyBarAPIName = "index_global"
+const IndexGlobalIndexDailyBarAPIName = "index_global"
 
 // IndexGlobalIndexDailyBarParams holds the input parameters of the index_global API.
 // Every parameter is optional.
@@ -60,17 +60,17 @@ type IndexGlobalIndexDailyBarParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *IndexGlobalIndexDailyBarParams) validate() error {
-	if err := validateDate(indexGlobalIndexDailyBarAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(IndexGlobalIndexDailyBarAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(indexGlobalIndexDailyBarAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(IndexGlobalIndexDailyBarAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(indexGlobalIndexDailyBarAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(IndexGlobalIndexDailyBarAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(indexGlobalIndexDailyBarFields, field) {
+		if !slices.Contains(IndexGlobalIndexDailyBarFields, field) {
 			return fmt.Errorf("index_global: unknown field %q", field)
 		}
 	}
@@ -116,7 +116,7 @@ func (s *IndexAPI) GlobalIndexDailyBar(ctx context.Context, params *IndexGlobalI
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: indexGlobalIndexDailyBarAPIName,
+		APIName: IndexGlobalIndexDailyBarAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

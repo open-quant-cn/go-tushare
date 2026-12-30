@@ -34,13 +34,13 @@ const (
 
 // Values accepted by the stock_hsgt API.
 var (
-	stockHSGTTypes = []StockHSGTType{
+	StockHSGTTypes = []StockHSGTType{
 		StockHSGTTypeHKSZ,
 		StockHSGTTypeSZHK,
 		StockHSGTTypeHKSH,
 		StockHSGTTypeSHHK,
 	}
-	stockHSGTFields = []string{
+	StockHSGTFields = []string{
 		StockHSGTFieldTSCode,
 		StockHSGTFieldTradeDate,
 		StockHSGTFieldType,
@@ -55,9 +55,9 @@ var (
 	stockHSGTTsCodePattern = regexp.MustCompile(`^\d{4,6}\.(SH|SZ|BJ|HK)(,\d{4,6}\.(SH|SZ|BJ|HK))*$`)
 )
 
-// stockHSGTAPIName is the name of the stock_hsgt API, it also keys the rate
+// StockHSGTAPIName is the name of the stock_hsgt API, it also keys the rate
 // limit declared by the API in apiRateLimits.
-const stockHSGTAPIName = "stock_hsgt"
+const StockHSGTAPIName = "stock_hsgt"
 
 // stockHSGTPageSize is the number of rows of a page, the API returns at most
 // 2000 rows per call.
@@ -87,7 +87,7 @@ type StockHSGTParams struct {
 // date formatted as YYYYMMDD and not earlier than the first date the API has
 // data for.
 func validateHSGTDate(name, value string) error {
-	if err := validateDate(stockHSGTAPIName, name, value); err != nil {
+	if err := validateDate(StockHSGTAPIName, name, value); err != nil {
 		return err
 	}
 	if value != "" && value < stockHSGTMinDate {
@@ -105,7 +105,7 @@ func (p *StockHSGTParams) validate() error {
 	if p.Type == "" {
 		return fmt.Errorf("stock_hsgt: type is required")
 	}
-	if !slices.Contains(stockHSGTTypes, p.Type) {
+	if !slices.Contains(StockHSGTTypes, p.Type) {
 		return fmt.Errorf("stock_hsgt: invalid type %q", p.Type)
 	}
 	if err := validateHSGTDate("trade_date", p.TradeDate); err != nil {
@@ -118,7 +118,7 @@ func (p *StockHSGTParams) validate() error {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockHSGTFields, field) {
+		if !slices.Contains(StockHSGTFields, field) {
 			return fmt.Errorf("stock_hsgt: unknown field %q", field)
 		}
 	}
@@ -164,7 +164,7 @@ func (s *StockAPI) HSGT(ctx context.Context, params *StockHSGTParams, opts ...*R
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName:  stockHSGTAPIName,
+		APIName:  StockHSGTAPIName,
 		Params:   &stockHSGTRequestParams{StockHSGTParams: params},
 		Fields:   strings.Join(params.Fields, ","),
 		Paginate: true,

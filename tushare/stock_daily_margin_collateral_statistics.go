@@ -22,7 +22,7 @@ const (
 )
 
 // Values accepted by the margin_coll API.
-var stockDailyMarginCollateralStatisticsFields = []string{
+var StockDailyMarginCollateralStatisticsFields = []string{
 	StockDailyMarginCollateralStatisticsFieldTradeDate,
 	StockDailyMarginCollateralStatisticsFieldTSCode,
 	StockDailyMarginCollateralStatisticsFieldSeqNo,
@@ -35,9 +35,9 @@ var stockDailyMarginCollateralStatisticsFields = []string{
 	StockDailyMarginCollateralStatisticsFieldGuarRatio,
 }
 
-// stockDailyMarginCollateralStatisticsAPIName is the name of the margin_coll API, it also keys the
+// StockDailyMarginCollateralStatisticsAPIName is the name of the margin_coll API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockDailyMarginCollateralStatisticsAPIName = "margin_coll"
+const StockDailyMarginCollateralStatisticsAPIName = "margin_coll"
 
 // StockDailyMarginCollateralStatisticsParams holds the input parameters of the margin_coll API.
 // TSCode is required.
@@ -56,7 +56,7 @@ type StockDailyMarginCollateralStatisticsParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *StockDailyMarginCollateralStatisticsParams) validate() error {
-	if err := validateDate(stockDailyMarginCollateralStatisticsAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(StockDailyMarginCollateralStatisticsAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
 	if p.TSCode == "" {
@@ -65,14 +65,14 @@ func (p *StockDailyMarginCollateralStatisticsParams) validate() error {
 	if !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("margin_coll: invalid ts_code %q", p.TSCode)
 	}
-	if err := validateDate(stockDailyMarginCollateralStatisticsAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(StockDailyMarginCollateralStatisticsAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockDailyMarginCollateralStatisticsAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(StockDailyMarginCollateralStatisticsAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockDailyMarginCollateralStatisticsFields, field) {
+		if !slices.Contains(StockDailyMarginCollateralStatisticsFields, field) {
 			return fmt.Errorf("margin_coll: unknown field %q", field)
 		}
 	}
@@ -116,7 +116,7 @@ func (s *StockAPI) DailyMarginCollateralStatistics(ctx context.Context, params *
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockDailyMarginCollateralStatisticsAPIName,
+		APIName: StockDailyMarginCollateralStatisticsAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

@@ -17,7 +17,7 @@ const (
 )
 
 // Values accepted by the fx_reserves API.
-var cnfxReservesFields = []string{
+var CnfxReservesFields = []string{
 	CNFXReservesFieldMonth,
 	CNFXReservesFieldAnnDate,
 	CNFXReservesFieldFcResUsd,
@@ -25,9 +25,9 @@ var cnfxReservesFields = []string{
 	CNFXReservesFieldUsdSdr,
 }
 
-// cnfxReservesAPIName is the name of the fx_reserves API, it also keys the
+// CnfxReservesAPIName is the name of the fx_reserves API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const cnfxReservesAPIName = "fx_reserves"
+const CnfxReservesAPIName = "fx_reserves"
 
 // CNFXReservesParams holds the input parameters of the fx_reserves API.
 // Every parameter is optional.
@@ -45,7 +45,7 @@ type CNFXReservesParams struct {
 // validate checks the parameters against the values accepted by the API.
 func (p *CNFXReservesParams) validate() error {
 	for _, field := range p.Fields {
-		if !slices.Contains(cnfxReservesFields, field) {
+		if !slices.Contains(CnfxReservesFields, field) {
 			return fmt.Errorf("fx_reserves: unknown field %q", field)
 		}
 	}
@@ -84,7 +84,7 @@ func (s *MacroAPI) CNFXReserves(ctx context.Context, params *CNFXReservesParams,
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: cnfxReservesAPIName,
+		APIName: CnfxReservesAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

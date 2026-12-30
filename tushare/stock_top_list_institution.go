@@ -22,7 +22,7 @@ const (
 )
 
 // Values accepted by the top_inst API.
-var stockTopListInstitutionFields = []string{
+var StockTopListInstitutionFields = []string{
 	StockTopListInstitutionFieldTradeDate,
 	StockTopListInstitutionFieldTSCode,
 	StockTopListInstitutionFieldExalter,
@@ -35,9 +35,9 @@ var stockTopListInstitutionFields = []string{
 	StockTopListInstitutionFieldReason,
 }
 
-// stockTopListInstitutionAPIName is the name of the top_inst API, it also keys the
+// StockTopListInstitutionAPIName is the name of the top_inst API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockTopListInstitutionAPIName = "top_inst"
+const StockTopListInstitutionAPIName = "top_inst"
 
 // StockTopListInstitutionParams holds the input parameters of the top_inst API.
 // TradeDate is required.
@@ -55,14 +55,14 @@ func (p *StockTopListInstitutionParams) validate() error {
 	if p.TradeDate == "" {
 		return fmt.Errorf("top_inst: trade_date is required")
 	}
-	if err := validateDate(stockTopListInstitutionAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(StockTopListInstitutionAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
 	if p.TSCode != "" && !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("top_inst: invalid ts_code %q", p.TSCode)
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockTopListInstitutionFields, field) {
+		if !slices.Contains(StockTopListInstitutionFields, field) {
 			return fmt.Errorf("top_inst: unknown field %q", field)
 		}
 	}
@@ -106,7 +106,7 @@ func (s *StockAPI) TopListInstitution(ctx context.Context, params *StockTopListI
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockTopListInstitutionAPIName,
+		APIName: StockTopListInstitutionAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

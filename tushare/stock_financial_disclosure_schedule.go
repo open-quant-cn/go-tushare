@@ -18,7 +18,7 @@ const (
 )
 
 // Values accepted by the disclosure_date API.
-var stockFinancialDisclosureScheduleFields = []string{
+var StockFinancialDisclosureScheduleFields = []string{
 	StockFinancialDisclosureScheduleFieldTSCode,
 	StockFinancialDisclosureScheduleFieldAnnDate,
 	StockFinancialDisclosureScheduleFieldEndDate,
@@ -27,9 +27,9 @@ var stockFinancialDisclosureScheduleFields = []string{
 	StockFinancialDisclosureScheduleFieldModifyDate,
 }
 
-// stockFinancialDisclosureScheduleAPIName is the name of the disclosure_date API, it also keys the
+// StockFinancialDisclosureScheduleAPIName is the name of the disclosure_date API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const stockFinancialDisclosureScheduleAPIName = "disclosure_date"
+const StockFinancialDisclosureScheduleAPIName = "disclosure_date"
 
 // StockFinancialDisclosureScheduleParams holds the input parameters of the disclosure_date API.
 // Every parameter is optional.
@@ -53,20 +53,20 @@ func (p *StockFinancialDisclosureScheduleParams) validate() error {
 	if p.TSCode != "" && !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("disclosure_date: invalid ts_code %q", p.TSCode)
 	}
-	if err := validateDate(stockFinancialDisclosureScheduleAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(StockFinancialDisclosureScheduleAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockFinancialDisclosureScheduleAPIName, "pre_date", p.PreDate); err != nil {
+	if err := validateDate(StockFinancialDisclosureScheduleAPIName, "pre_date", p.PreDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockFinancialDisclosureScheduleAPIName, "ann_date", p.AnnDate); err != nil {
+	if err := validateDate(StockFinancialDisclosureScheduleAPIName, "ann_date", p.AnnDate); err != nil {
 		return err
 	}
-	if err := validateDate(stockFinancialDisclosureScheduleAPIName, "actual_date", p.ActualDate); err != nil {
+	if err := validateDate(StockFinancialDisclosureScheduleAPIName, "actual_date", p.ActualDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(stockFinancialDisclosureScheduleFields, field) {
+		if !slices.Contains(StockFinancialDisclosureScheduleFields, field) {
 			return fmt.Errorf("disclosure_date: unknown field %q", field)
 		}
 	}
@@ -108,7 +108,7 @@ func (s *StockAPI) FinancialDisclosureSchedule(ctx context.Context, params *Stoc
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: stockFinancialDisclosureScheduleAPIName,
+		APIName: StockFinancialDisclosureScheduleAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

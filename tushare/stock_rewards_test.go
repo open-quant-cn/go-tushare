@@ -105,7 +105,7 @@ func TestStockRewardsAllFields(t *testing.T) {
 
 	items, err := api.Rewards(context.Background(), &StockRewardsParams{
 		TSCode: "600000.SH",
-		Fields: stockRewardsFields,
+		Fields: StockRewardsFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

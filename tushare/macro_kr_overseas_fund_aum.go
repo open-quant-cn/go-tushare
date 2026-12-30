@@ -22,7 +22,7 @@ const (
 )
 
 // Values accepted by the fund_overseas_kofia API.
-var krOverseasFundAUMFields = []string{
+var KrOverseasFundAUMFields = []string{
 	KROverseasFundAUMFieldTradeDate,
 	KROverseasFundAUMFieldCisType,
 	KROverseasFundAUMFieldPublicPrivate,
@@ -35,9 +35,9 @@ var krOverseasFundAUMFields = []string{
 	KROverseasFundAUMFieldMixedNav,
 }
 
-// krOverseasFundAUMAPIName is the name of the fund_overseas_kofia API, it also keys the
+// KrOverseasFundAUMAPIName is the name of the fund_overseas_kofia API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const krOverseasFundAUMAPIName = "fund_overseas_kofia"
+const KrOverseasFundAUMAPIName = "fund_overseas_kofia"
 
 // KROverseasFundAUMParams holds the input parameters of the fund_overseas_kofia API.
 // Every parameter is optional.
@@ -54,17 +54,17 @@ type KROverseasFundAUMParams struct {
 
 // validate checks the parameters against the values accepted by the API.
 func (p *KROverseasFundAUMParams) validate() error {
-	if err := validateDate(krOverseasFundAUMAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(KrOverseasFundAUMAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(krOverseasFundAUMAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(KrOverseasFundAUMAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(krOverseasFundAUMAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(KrOverseasFundAUMAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(krOverseasFundAUMFields, field) {
+		if !slices.Contains(KrOverseasFundAUMFields, field) {
 			return fmt.Errorf("fund_overseas_kofia: unknown field %q", field)
 		}
 	}
@@ -107,7 +107,7 @@ func (s *MacroAPI) KROverseasFundAUM(ctx context.Context, params *KROverseasFund
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: krOverseasFundAUMAPIName,
+		APIName: KrOverseasFundAUMAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

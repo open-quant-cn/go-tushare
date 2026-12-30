@@ -43,7 +43,7 @@ const (
 )
 
 // Values accepted by the cn_ppi API.
-var cnppiFields = []string{
+var CnppiFields = []string{
 	CNPPIFieldMonth,
 	CNPPIFieldPpiYoy,
 	CNPPIFieldPpiMpYoy,
@@ -77,9 +77,9 @@ var cnppiFields = []string{
 	CNPPIFieldPpiCgDcgAccu,
 }
 
-// cnppiAPIName is the name of the cn_ppi API, it also keys the
+// CnppiAPIName is the name of the cn_ppi API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const cnppiAPIName = "cn_ppi"
+const CnppiAPIName = "cn_ppi"
 
 // CNPPIParams holds the input parameters of the cn_ppi API.
 // Every parameter is optional.
@@ -97,7 +97,7 @@ type CNPPIParams struct {
 // validate checks the parameters against the values accepted by the API.
 func (p *CNPPIParams) validate() error {
 	for _, field := range p.Fields {
-		if !slices.Contains(cnppiFields, field) {
+		if !slices.Contains(CnppiFields, field) {
 			return fmt.Errorf("cn_ppi: unknown field %q", field)
 		}
 	}
@@ -161,7 +161,7 @@ func (s *MacroAPI) CNPPI(ctx context.Context, params *CNPPIParams, opts ...*Requ
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: cnppiAPIName,
+		APIName: CnppiAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)

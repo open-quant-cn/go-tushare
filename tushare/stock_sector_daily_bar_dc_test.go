@@ -128,7 +128,7 @@ func TestStockSectorDailyBarDCAllFields(t *testing.T) {
 
 	items, err := api.SectorDailyBarDC(context.Background(), &StockSectorDailyBarDCParams{
 		TradeDate: "20250513",
-		Fields:    stockSectorDailyBarDCFields,
+		Fields:    StockSectorDailyBarDCFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

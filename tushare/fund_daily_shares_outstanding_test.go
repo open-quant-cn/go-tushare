@@ -100,7 +100,7 @@ func TestFundDailySharesOutstandingAllFields(t *testing.T) {
 
 	items, err := api.DailySharesOutstanding(context.Background(), &FundDailySharesOutstandingParams{
 		TSCode: "150018.SZ",
-		Fields: fundDailySharesOutstandingFields,
+		Fields: FundDailySharesOutstandingFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

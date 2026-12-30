@@ -121,7 +121,7 @@ func TestStockSectorIndexTHSAllFields(t *testing.T) {
 
 	items, err := api.SectorIndexTHS(context.Background(), &StockSectorIndexTHSParams{
 		Exchange: StockSectorIndexTHSExchangeA,
-		Fields:   stockSectorIndexTHSFields,
+		Fields:   StockSectorIndexTHSFields,
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

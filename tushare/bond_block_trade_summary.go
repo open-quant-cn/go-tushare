@@ -18,7 +18,7 @@ const (
 )
 
 // Values accepted by the bond_blk API.
-var bondBlockTradeSummaryFields = []string{
+var BondBlockTradeSummaryFields = []string{
 	BondBlockTradeSummaryFieldTradeDate,
 	BondBlockTradeSummaryFieldTSCode,
 	BondBlockTradeSummaryFieldName,
@@ -27,9 +27,9 @@ var bondBlockTradeSummaryFields = []string{
 	BondBlockTradeSummaryFieldAmount,
 }
 
-// bondBlockTradeSummaryAPIName is the name of the bond_blk API, it also keys the
+// BondBlockTradeSummaryAPIName is the name of the bond_blk API, it also keys the
 // rate limit declared by the API in apiRateLimits.
-const bondBlockTradeSummaryAPIName = "bond_blk"
+const BondBlockTradeSummaryAPIName = "bond_blk"
 
 // BondBlockTradeSummaryParams holds the input parameters of the bond_blk API.
 // Every parameter is optional.
@@ -51,17 +51,17 @@ func (p *BondBlockTradeSummaryParams) validate() error {
 	if p.TSCode != "" && !tsCodePattern.MatchString(p.TSCode) {
 		return fmt.Errorf("bond_blk: invalid ts_code %q", p.TSCode)
 	}
-	if err := validateDate(bondBlockTradeSummaryAPIName, "trade_date", p.TradeDate); err != nil {
+	if err := validateDate(BondBlockTradeSummaryAPIName, "trade_date", p.TradeDate); err != nil {
 		return err
 	}
-	if err := validateDate(bondBlockTradeSummaryAPIName, "start_date", p.StartDate); err != nil {
+	if err := validateDate(BondBlockTradeSummaryAPIName, "start_date", p.StartDate); err != nil {
 		return err
 	}
-	if err := validateDate(bondBlockTradeSummaryAPIName, "end_date", p.EndDate); err != nil {
+	if err := validateDate(BondBlockTradeSummaryAPIName, "end_date", p.EndDate); err != nil {
 		return err
 	}
 	for _, field := range p.Fields {
-		if !slices.Contains(bondBlockTradeSummaryFields, field) {
+		if !slices.Contains(BondBlockTradeSummaryFields, field) {
 			return fmt.Errorf("bond_blk: unknown field %q", field)
 		}
 	}
@@ -101,7 +101,7 @@ func (s *BondAPI) BondBlockTradeSummary(ctx context.Context, params *BondBlockTr
 	}
 
 	res, err := s.c.query(ctx, Request{
-		APIName: bondBlockTradeSummaryAPIName,
+		APIName: BondBlockTradeSummaryAPIName,
 		Params:  params,
 		Fields:  strings.Join(params.Fields, ","),
 	}, opts...)
