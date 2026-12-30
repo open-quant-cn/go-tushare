@@ -2,6 +2,7 @@ package tushare
 
 import (
 	"context"
+	"errors"
 	"net/http"
 	"net/http/httptest"
 	"testing"
@@ -46,5 +47,16 @@ func TestAPIClientClose(t *testing.T) {
 
 	if err := api.Close(); err != nil {
 		t.Fatalf("unexpected error on the second close: %v", err)
+	}
+}
+
+func TestNewMissingToken(t *testing.T) {
+	api, err := New(ClientConfig{Retry: RetryConfig{Disabled: true}})
+	if !errors.Is(err, ErrMissingToken) {
+		t.Fatalf("expected ErrMissingToken, got %v", err)
+	}
+
+	if api != nil {
+		t.Fatalf("expected no client, got %v", api)
 	}
 }

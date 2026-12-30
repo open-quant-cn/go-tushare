@@ -1480,3 +1480,76 @@ func TestQueryRetryStopsOnDailyLimit(t *testing.T) {
 		t.Fatalf("expected the retry to be rejected locally, got %d requests", got)
 	}
 }
+
+func TestWithPoints(t *testing.T) {
+	client, err := NewClient(
+		ClientConfig{Token: "token", Retry: RetryConfig{Disabled: true}},
+		WithPoints(5000),
+	)
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	t.Cleanup(func() { _ = client.Transport.Close() })
+
+	if got := client.Config.Points; got != 5000 {
+		t.Fatalf("expected 5000 points, got %d", got)
+	}
+}
+
+func TestAPIErrorError(t *testing.T) {
+	err := &APIError{Code: 40001, Msg: "bad token"}
+
+	want := "tushare api error: code=40001, msg=bad token"
+	if got := err.Error(); got != want {
+		t.Fatalf("expected %q, got %q", want, got)
+	}
+}
+
+func TestAPIRateLimiterAllowContextDone(t *testing.T) {
+	limiter := newAPIRateLimiter()
+
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+
+	err := limiter.Allow(withRateLimit(ctx, StockBasicAPIName, RateLimitConfig{RequestsPerMinute: 60}))
+	if !errors.Is(err, context.Canceled) {
+		t.Fatalf("expected a canceled context error, got %v", err)
+	}
+	if !errors.Is(err, resty.ErrRateLimitExceeded) {
+		t.Fatalf("expected the error to wrap resty.ErrRateLimitExceeded, got %v", err)
+	}
+}
+
+func TestAPIRateLimiterConsumeDailyContextDone(t *testing.T) {
+	limiter := newAPIRateLimiter()
+
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+
+	err := limiter.consumeDaily(ctx, StockBasicAPIName, 10)
+	if !errors.Is(err, context.Canceled) {
+		t.Fatalf("expected a canceled context error, got %v", err)
+	}
+	if !errors.Is(err, resty.ErrRateLimitExceeded) {
+		t.Fatalf("expected the error to wrap resty.ErrRateLimitExceeded, got %v", err)
+	}
+
+	if got := dailyUsed(limiter, StockBasicAPIName); got != 0 {
+		t.Fatalf("expected no counted request, got %d", got)
+	}
+}
+
+func TestResponseDecodeMarshalError(t *testing.T) {
+	res := &Response{Data: &ResponseData{
+		Fields: []string{"ts_code"},
+		Items:  [][]any{{make(chan int)}},
+	}}
+
+	var items []map[string]any
+	err := res.Decode(&items)
+
+	var typeErr *json.UnsupportedTypeError
+	if !errors.As(err, &typeErr) {
+		t.Fatalf("expected a *json.UnsupportedTypeError, got %v", err)
+	}
+}

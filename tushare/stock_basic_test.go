@@ -594,3 +594,19 @@ func writeTestPage(t *testing.T, w http.ResponseWriter, rows int, hasMore bool) 
 		t.Errorf("unexpected error: %v", err)
 	}
 }
+
+func TestStockBasicDecodeError(t *testing.T) {
+	api := newStockTestAPI(t, func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(`{"code":0,"msg":null,"data":{"fields":["ts_code","name"],"items":[["600000.SH",1]]}}`))
+	})
+
+	items, err := api.StockBasic(context.Background(), nil)
+	if err == nil {
+		t.Fatal("expected an error")
+	}
+
+	if items != nil {
+		t.Fatalf("expected no items, got %v", items)
+	}
+}

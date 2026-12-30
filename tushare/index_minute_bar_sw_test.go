@@ -389,3 +389,22 @@ func TestIndexMinuteBarSWInvalidRequestOption(t *testing.T) {
 		t.Fatalf("expected no request to be sent, got %d", got)
 	}
 }
+
+func TestIndexMinuteBarSWNilParams(t *testing.T) {
+	var calls atomic.Int32
+
+	api := newIndexTestAPI(t, func(w http.ResponseWriter, _ *http.Request) {
+		calls.Add(1)
+
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(`{"code":0,"msg":null,"data":null}`))
+	})
+
+	if _, err := api.MinuteBarSW(context.Background(), nil); err == nil {
+		t.Fatal("expected an error")
+	}
+
+	if got := calls.Load(); got != 0 {
+		t.Fatalf("expected no request to be sent, got %d", got)
+	}
+}
