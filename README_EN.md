@@ -14,6 +14,22 @@
 
 Fetch daily closing prices for Ping An Bank (`000001.SZ`). The [daily bars endpoint](https://tushare.pro/document/2?doc_id=27) offers **trial access at 120 points**.
 
+### Command line
+
+With Go 1.27.5 or later, install the CLI from any directory. Replace `your_token` with your [TuShare token](https://tushare.pro/document/1?doc_id=39).
+
+```bash
+go install github.com/open-quant-cn/go-tushare/cmd/tushare@latest
+export TUSHARE_TOKEN="your_token"
+tushare daily --ts-code 000001.SZ --start-date 20250101 --end-date 20250110 --fields trade_date,close
+```
+
+In a terminal, the interactive table opens by default. Press `q` to quit. Redirecting output to a file gives you JSON by default. Add `-o csv` to export CSV.
+
+[See the CLI guide for configuration, queries, and exports →](docs/cli_en.md)
+
+### Go SDK
+
 In an existing Go module (Go 1.27.5 or later), install the SDK and set your [TuShare token](https://tushare.pro/document/1?doc_id=39).
 
 ```bash
