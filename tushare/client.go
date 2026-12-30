@@ -850,6 +850,16 @@ var apiRateLimits = map[string][]rateLimitTier{
 		{limit: RateLimitConfig{RequestsPerMinute: 50}},
 		{minPoints: 5000, limit: RateLimitConfig{RequestsPerMinute: 500}},
 	},
+	// stk_mins allows 500 requests per minute and 300000 requests per day, see
+	// https://tushare.pro/document/2?doc_id=370.
+	stockMinuteBarAPIName: {
+		{limit: RateLimitConfig{RequestsPerMinute: 500, RequestsPerDay: 300000}},
+	},
+	// rt_fut_min allows 500 requests per minute, see
+	// https://tushare.pro/document/2?doc_id=340.
+	futuresRealtimeMinuteBarAPIName: {
+		{limit: RateLimitConfig{RequestsPerMinute: 500}},
+	},
 }
 
 // -------------------------------------------------------------------------------------

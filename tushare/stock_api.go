@@ -150,3 +150,20 @@ func validateDate(apiName, name, value string) error {
 
 	return nil
 }
+
+// dateTimeLayout is the date time layout of the Tushare APIs, date times are
+// formatted as YYYY-MM-DD HH:MM:SS.
+const dateTimeLayout = "2006-01-02 15:04:05"
+
+// validateDateTime checks that a date time parameter of an API is empty or a
+// real moment formatted as YYYY-MM-DD HH:MM:SS.
+func validateDateTime(apiName, name, value string) error {
+	if value == "" {
+		return nil
+	}
+	if _, err := time.Parse(dateTimeLayout, value); err != nil {
+		return fmt.Errorf("%s: invalid %s %q, expected YYYY-MM-DD HH:MM:SS", apiName, name, value)
+	}
+
+	return nil
+}

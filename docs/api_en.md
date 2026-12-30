@@ -2,14 +2,15 @@
 
 [Home](../README_EN.md) · [Usage guide](usage_en.md) · [简体中文](api.md)
 
-[Stocks](#stocks) · [ETFs](#etfs) · [Indices](#indices) · [Mutual funds](#mutual-funds) · [Bonds](#bonds) · [Foreign exchange](#foreign-exchange) · [Hong Kong stocks](#hong-kong-stocks) · [US stocks](#us-stocks) · [Macroeconomics](#macroeconomics) · [LLM corpus](#llm-corpus) · [Futures](#futures) · [Spot](#spot) · [Options](#options)
+[Stocks](#stocks) · [ETFs](#etfs) · [Indices](#indices) · [Mutual funds](#mutual-funds) · [Bonds](#bonds) · [Foreign exchange](#foreign-exchange) · [Hong Kong stocks](#hong-kong-stocks) · [US stocks](#us-stocks) · [Macroeconomics](#macroeconomics) · [LLM corpus](#llm-corpus) · [Futures](#futures) · [Spot](#spot) · [Options](#options) · [Factors](#factors)
 
-Browse 220 endpoints by [TuShare category](https://tushare.pro/document/2). Select a dataset to open the official documentation in Chinese, or a Go method to see its parameters, return fields, and implementation.
+Browse 277 endpoints by [TuShare category](https://tushare.pro/document/2). Select a dataset to open the official documentation in Chinese, or a Go method to see its parameters, return fields, and implementation.
 
 For example, search for `daily_basic` or “Daily fundamentals” to find `Stock.DailyFundamentals`. Call it on your client as `api.Stock.DailyFundamentals`.
 
 - ✅ means the SDK implements the endpoint. TuShare controls access for your account.
 - Points indicate the minimum required. Trial tiers have restrictions. See the linked documentation for current request rates, row limits, and full access requirements.
+- Endpoints marked “Separate access” have no points threshold. Request them in the [permission center](https://tushare.pro/weborder/#/permission); the linked page names the permission.
 - The total covers implemented endpoints only. If a dataset is missing, check the [excluded endpoints](#excluded-endpoints).
 
 ## [Stocks](https://tushare.pro/document/2?doc_id=14)
@@ -29,6 +30,7 @@ For example, search for `daily_basic` or “Daily fundamentals” to find `Stock
 | [Stock Connect eligible stocks](https://tushare.pro/document/2?doc_id=398) | `stock_hsgt` | [`Stock.HSGT`](../tushare/stock_hsgt.go) | 3000 | ✅ |
 | [Historical stock listings](https://tushare.pro/document/2?doc_id=262) | `bak_basic` | [`Stock.History`](../tushare/stock_history.go) | 5000 | ✅ |
 | [ST risk warnings](https://tushare.pro/document/2?doc_id=423) | `st` | [`Stock.STRisk`](../tushare/stock_st_risk.go) | 6000 | ✅ |
+| [Pre-market share capital](https://tushare.pro/document/2?doc_id=329) | `stk_premarket` | [`Stock.DailyPremarketShareCapital`](../tushare/stock_daily_premarket_share_capital.go) | Separate access | ✅ |
 
 ### Quotes
 
@@ -44,6 +46,10 @@ For example, search for `daily_basic` or “Daily fundamentals” to find `Stock
 | [Daily price limits](https://tushare.pro/document/2?doc_id=183) | `stk_limit` | [`Stock.DailyPriceLimit`](../tushare/stock_daily_price_limit.go) | 2000 | ✅ |
 | [Suspensions and resumptions](https://tushare.pro/document/2?doc_id=214) | `suspend_d` | [`Stock.TradingSuspension`](../tushare/stock_trading_suspension.go) | 2000 | ✅ |
 | [Extended daily bars](https://tushare.pro/document/2?doc_id=255) | `bak_daily` | [`Stock.DailyBarExtended`](../tushare/stock_daily_bar_extended.go) | 5000 | ✅ |
+| [Real-time A-share daily bars](https://tushare.pro/document/2?doc_id=372) | `rt_k` | [`Stock.RealtimeDailyBar`](../tushare/stock_realtime_daily_bar.go) | Separate access | ✅ |
+| [Historical A-share minute bars](https://tushare.pro/document/2?doc_id=370) | `stk_mins` | [`Stock.MinuteBar`](../tushare/stock_minute_bar.go) | Separate access | ✅ |
+| [Real-time A-share minute bars](https://tushare.pro/document/2?doc_id=374) | `rt_min` | [`Stock.RealtimeMinuteBar`](../tushare/stock_realtime_minute_bar.go) | Separate access | ✅ |
+| [Intraday A-share minute history](https://tushare.pro/document/2?doc_id=457) | `rt_min_daily` | [`Stock.RealtimeMinuteBarDaily`](../tushare/stock_realtime_minute_bar_daily.go) | Separate access | ✅ |
 
 ### Financials
 
@@ -91,6 +97,8 @@ For example, search for `daily_basic` or “Daily fundamentals” to find `Stock
 | [Institutional research visits](https://tushare.pro/document/2?doc_id=275) | `stk_surv` | [`Stock.InstitutionalResearchRecord`](../tushare/stock_institutional_research_record.go) | 5000 | ✅ |
 | [TD Sequential](https://tushare.pro/document/2?doc_id=364) | `stk_nineturn` | [`Stock.TDSequential`](../tushare/stock_td_sequential.go) | 6000 | ✅ |
 | [Monthly broker picks](https://tushare.pro/document/2?doc_id=267) | `broker_recommend` | [`Stock.MonthlyBrokerRecommendation`](../tushare/stock_monthly_broker_recommendation.go) | 6000 | ✅ |
+| [Opening auction data](https://tushare.pro/document/2?doc_id=353) | `stk_auction_o` | [`Stock.OpeningAuction`](../tushare/stock_opening_auction.go) | Separate access | ✅ |
+| [Closing auction data](https://tushare.pro/document/2?doc_id=354) | `stk_auction_c` | [`Stock.ClosingAuction`](../tushare/stock_closing_auction.go) | Separate access | ✅ |
 
 ### Margin & Securities Lending
 
@@ -145,6 +153,7 @@ For example, search for `daily_basic` or “Daily fundamentals” to find `Stock
 | [Leading limit-up sectors](https://tushare.pro/document/2?doc_id=357) | `limit_cpt_list` | [`Stock.DailyPriceLimitUpSectorList`](../tushare/stock_daily_price_limit_up_sector_list.go) | 8000 | ✅ |
 | [Trending stocks (DC)](https://tushare.pro/document/2?doc_id=321) | `dc_hot` | [`Stock.HotListDC`](../tushare/stock_hot_list_dc.go) | 8000 | ✅ |
 | [Daily active trader transactions](https://tushare.pro/document/2?doc_id=312) | `hm_detail` | [`Stock.HotMoneyDetail`](../tushare/stock_hot_money_detail.go) | 10000 | ✅ |
+| [Same-day opening auction trades](https://tushare.pro/document/2?doc_id=369) | `stk_auction` | [`Stock.DailyOpeningAuction`](../tushare/stock_daily_opening_auction.go) | Separate access | ✅ |
 
 ## [ETFs](https://tushare.pro/document/2?doc_id=384)
 
@@ -161,6 +170,12 @@ For example, search for `daily_basic` or “Daily fundamentals” to find `Stock
 | [Shenzhen ETF basket constituents](https://tushare.pro/document/2?doc_id=472) | `etf_sz_cons` | [`Fund.ETFDailyPCFConstituentSZ`](../tushare/fund_etf_daily_pcf_constituent_sz.go) | 8000 | ✅ |
 | [Shanghai ETF creation and redemption details](https://tushare.pro/document/2?doc_id=535) | `etf_bs_sh_detail` | [`Fund.ETFDailyPCFDetailSH`](../tushare/fund_etf_daily_pcf_detail_sh.go) | 8000 | ✅ |
 | [Shenzhen ETF creation and redemption details](https://tushare.pro/document/2?doc_id=536) | `etf_bs_sz_detail` | [`Fund.ETFDailyPCFDetailSZ`](../tushare/fund_etf_daily_pcf_detail_sz.go) | 8000 | ✅ |
+| [Real-time ETF minute bars](https://tushare.pro/document/2?doc_id=416) | `rt_etf_min` | [`Fund.ETFRealtimeMinuteBar`](../tushare/fund_etf_realtime_minute_bar.go) | Separate access | ✅ |
+| [Intraday ETF minute history](https://tushare.pro/document/2?doc_id=470) | `rt_etf_min_daily` | [`Fund.ETFRealtimeMinuteBarDaily`](../tushare/fund_etf_realtime_minute_bar_daily.go) | Separate access | ✅ |
+| [Historical ETF minute bars](https://tushare.pro/document/2?doc_id=387) | `etf_mins` | [`Fund.ETFMinuteBar`](../tushare/fund_etf_minute_bar.go) | Separate access | ✅ |
+| [Real-time ETF daily bars](https://tushare.pro/document/2?doc_id=400) | `rt_etf_k` | [`Fund.ETFRealtimeDailyBar`](../tushare/fund_etf_realtime_daily_bar.go) | Separate access | ✅ |
+| [Same-day ETF auctions](https://tushare.pro/document/2?doc_id=493) | `etf_auction` | [`Fund.ETFDailyAuction`](../tushare/fund_etf_daily_auction.go) | Separate access | ✅ |
+| [Shenzhen ETF indicative values](https://tushare.pro/document/2?doc_id=454) | `rt_etf_sz_iopv` | [`Fund.ETFRealtimeIOPVSZ`](../tushare/fund_etf_realtime_iopv_sz.go) | Separate access | ✅ |
 
 ## [Indices](https://tushare.pro/document/2?doc_id=93)
 
@@ -184,6 +199,12 @@ For example, search for `daily_basic` or “Daily fundamentals” to find `Stock
 | [Global indices](https://tushare.pro/document/2?doc_id=211) | `index_global` | [`Index.GlobalIndexDailyBar`](../tushare/index_global_index_daily_bar.go) | 6000 | ✅ |
 | [Index provider announcements](https://tushare.pro/document/2?doc_id=460) | `idx_anns` | [`Index.ProviderAnnouncement`](../tushare/index_provider_announcement.go) | 6000 | ✅ |
 | [Daily CITIC constituent weights](https://tushare.pro/document/2?doc_id=518) | `ci_index_weight_d` | [`Index.DailyWeightCI`](../tushare/index_daily_weight_ci.go) | 10000 | ✅ |
+| [Real-time index daily bars](https://tushare.pro/document/2?doc_id=403) | `rt_idx_k` | [`Index.RealtimeDailyBar`](../tushare/index_realtime_daily_bar.go) | Separate access | ✅ |
+| [Real-time index minute bars](https://tushare.pro/document/2?doc_id=420) | `rt_idx_min` | [`Index.RealtimeMinuteBar`](../tushare/index_realtime_minute_bar.go) | Separate access | ✅ |
+| [Historical index minute bars](https://tushare.pro/document/2?doc_id=419) | `idx_mins` | [`Index.MinuteBar`](../tushare/index_minute_bar.go) | Separate access | ✅ |
+| [Real-time Shenwan index prices](https://tushare.pro/document/2?doc_id=417) | `rt_sw_k` | [`Index.RealtimeDailyBarSW`](../tushare/index_realtime_daily_bar_sw.go) | Separate access | ✅ |
+| [Historical Shenwan minute bars](https://tushare.pro/document/2?doc_id=469) | `sw_mins` | [`Index.MinuteBarSW`](../tushare/index_minute_bar_sw.go) | Separate access | ✅ |
+| [Intraday index minute history](https://tushare.pro/document/2?doc_id=420) | `rt_idx_min_daily` | [`Index.RealtimeMinuteBarDaily`](../tushare/index_realtime_minute_bar_daily.go) | Separate access | ✅ |
 
 ## [Mutual funds](https://tushare.pro/document/2?doc_id=18)
 
@@ -218,6 +239,9 @@ For example, search for `daily_basic` or “Daily fundamentals” to find `Stock
 | [Block trade summary](https://tushare.pro/document/2?doc_id=271) | `bond_blk` | [`Bond.BondBlockTradeSummary`](../tushare/bond_block_trade_summary.go) | 5000 | ✅ |
 | [Block trade details](https://tushare.pro/document/2?doc_id=272) | `bond_blk_detail` | [`Bond.BondBlockTradeDetail`](../tushare/bond_block_trade_detail.go) | 5000 | ✅ |
 | [Convertible bond technical factors (Pro)](https://tushare.pro/document/2?doc_id=392) | `cb_factor_pro` | [`Bond.ConvertibleBondDailyTechnicalFactors`](../tushare/bond_convertible_bond_daily_technical_factors.go) | 8000 | ✅ |
+| [Real-time convertible bond daily bars](https://tushare.pro/document/2?doc_id=538) | `rt_cb_k` | [`Bond.ConvertibleBondRealtimeDailyBar`](../tushare/bond_convertible_bond_realtime_daily_bar.go) | Separate access | ✅ |
+| [Convertible bond conversion price changes](https://tushare.pro/document/2?doc_id=246) | `cb_price_chg` | [`Bond.ConvertibleBondConversionPriceChange`](../tushare/bond_convertible_bond_conversion_price_change.go) | Separate access | ✅ |
+| [Government bond yield curve](https://tushare.pro/document/2?doc_id=201) | `yc_cb` | [`Bond.CNTreasuryYieldCurve`](../tushare/bond_cn_treasury_yield_curve.go) | Separate access | ✅ |
 
 ## [Foreign exchange](https://tushare.pro/document/2?doc_id=177)
 
@@ -241,6 +265,15 @@ For example, search for `daily_basic` or “Daily fundamentals” to find `Stock
 | --- | --- | --- | ---: | :---: |
 | [Hong Kong stock listings](https://tushare.pro/document/2?doc_id=191) | `hk_basic` | [`Stock.HKStockBasic`](../tushare/stock_hk_stock_basic.go) | 2000 | ✅ |
 | [Hong Kong trading calendar](https://tushare.pro/document/2?doc_id=250) | `hk_tradecal` | [`Stock.HKTradingCalendar`](../tushare/stock_hk_trading_calendar.go) | 2000 | ✅ |
+| [Daily Hong Kong stock bars](https://tushare.pro/document/2?doc_id=192) | `hk_daily` | [`Stock.HKDailyBar`](../tushare/stock_hk_daily_bar.go) | Separate access | ✅ |
+| [Adjusted Hong Kong stock prices](https://tushare.pro/document/2?doc_id=339) | `hk_daily_adj` | [`Stock.HKAdjustedDailyBar`](../tushare/stock_hk_adjusted_daily_bar.go) | Separate access | ✅ |
+| [Hong Kong stock adjustment factors](https://tushare.pro/document/2?doc_id=401) | `hk_adjfactor` | [`Stock.HKAdjustmentFactor`](../tushare/stock_hk_adjustment_factor.go) | Separate access | ✅ |
+| [Hong Kong stock minute bars](https://tushare.pro/document/2?doc_id=304) | `hk_mins` | [`Stock.HKMinuteBar`](../tushare/stock_hk_minute_bar.go) | Separate access | ✅ |
+| [Real-time Hong Kong daily bars](https://tushare.pro/document/2?doc_id=383) | `rt_hk_k` | [`Stock.HKRealtimeDailyBar`](../tushare/stock_hk_realtime_daily_bar.go) | Separate access | ✅ |
+| [Hong Kong income statements](https://tushare.pro/document/2?doc_id=389) | `hk_income` | [`Stock.HKIncomeStatement`](../tushare/stock_hk_income_statement.go) | Separate access | ✅ |
+| [Hong Kong balance sheets](https://tushare.pro/document/2?doc_id=390) | `hk_balancesheet` | [`Stock.HKBalanceSheet`](../tushare/stock_hk_balance_sheet.go) | Separate access | ✅ |
+| [Hong Kong cash flow statements](https://tushare.pro/document/2?doc_id=391) | `hk_cashflow` | [`Stock.HKCashFlowStatement`](../tushare/stock_hk_cash_flow_statement.go) | Separate access | ✅ |
+| [Hong Kong financial indicators](https://tushare.pro/document/2?doc_id=388) | `hk_fina_indicator` | [`Stock.HKFinancialIndicators`](../tushare/stock_hk_financial_indicators.go) | Separate access | ✅ |
 
 ## [US stocks](https://tushare.pro/document/2?doc_id=251)
 
@@ -249,6 +282,15 @@ For example, search for `daily_basic` or “Daily fundamentals” to find `Stock
 | [US stock listings](https://tushare.pro/document/2?doc_id=252) | `us_basic` | [`Stock.USStockBasic`](../tushare/stock_us_stock_basic.go) | 120 (trial) | ✅ |
 | [US trading calendar](https://tushare.pro/document/2?doc_id=253) | `us_tradecal` | [`Stock.USTradingCalendar`](../tushare/stock_us_trading_calendar.go) | 5000 | ✅ |
 | [US ETF directory](https://tushare.pro/document/2?doc_id=504) | `us_etf_basic` | [`Fund.USETFBasic`](../tushare/fund_us_etf_basic.go) | 5000 | ✅ |
+| [Daily US stock bars](https://tushare.pro/document/2?doc_id=254) | `us_daily` | [`Stock.USDailyBar`](../tushare/stock_us_daily_bar.go) | Separate access | ✅ |
+| [Adjusted US stock prices](https://tushare.pro/document/2?doc_id=338) | `us_daily_adj` | [`Stock.USAdjustedDailyBar`](../tushare/stock_us_adjusted_daily_bar.go) | Separate access | ✅ |
+| [US stock adjustment factors](https://tushare.pro/document/2?doc_id=402) | `us_adjfactor` | [`Stock.USAdjustmentFactor`](../tushare/stock_us_adjustment_factor.go) | Separate access | ✅ |
+| [Daily US ETF bars](https://tushare.pro/document/2?doc_id=506) | `us_etf_daily` | [`Fund.USETFDailyBar`](../tushare/fund_us_etf_daily_bar.go) | Separate access | ✅ |
+| [US income statements](https://tushare.pro/document/2?doc_id=394) | `us_income` | [`Stock.USIncomeStatement`](../tushare/stock_us_income_statement.go) | Separate access | ✅ |
+| [US balance sheets](https://tushare.pro/document/2?doc_id=395) | `us_balancesheet` | [`Stock.USBalanceSheet`](../tushare/stock_us_balance_sheet.go) | Separate access | ✅ |
+| [US cash flow statements](https://tushare.pro/document/2?doc_id=396) | `us_cashflow` | [`Stock.USCashFlowStatement`](../tushare/stock_us_cash_flow_statement.go) | Separate access | ✅ |
+| [US financial indicators](https://tushare.pro/document/2?doc_id=393) | `us_fina_indicator` | [`Stock.USFinancialIndicators`](../tushare/stock_us_financial_indicators.go) | Separate access | ✅ |
+| [US financial futures and options positions](https://tushare.pro/document/2?doc_id=558) | `us_fut_cot_tff` | [`Futures.USFuturesOptionsPositionDetail`](../tushare/futures_us_futures_options_position_detail.go) | Separate access | ✅ |
 
 ## [Macroeconomics](https://tushare.pro/document/2?doc_id=147)
 
@@ -351,6 +393,17 @@ For example, search for `daily_basic` or “Daily fundamentals” to find `Stock
 | Dataset | TuShare API | Go method | Min. points | Status |
 | --- | --- | --- | ---: | :---: |
 | [Financial technology award winners](https://tushare.pro/document/2?doc_id=534) | `fintech_award` | [`Corpus.FinTechAward`](../tushare/corpus_fin_tech_award.go) | Free | ✅ |
+| [National policy documents](https://tushare.pro/document/2?doc_id=406) | `npr` | [`Corpus.NationalPolicy`](../tushare/corpus_national_policy.go) | Separate access | ✅ |
+| [Broker research reports](https://tushare.pro/document/2?doc_id=415) | `research_report` | [`Corpus.BrokerResearchReport`](../tushare/corpus_broker_research_report.go) | Separate access | ✅ |
+| [PBOC monetary policy reports](https://tushare.pro/document/2?doc_id=465) | `monetary_policy` | [`Corpus.MonetaryPolicyReport`](../tushare/corpus_monetary_policy_report.go) | Separate access | ✅ |
+| [News briefs](https://tushare.pro/document/2?doc_id=143) | `news` | [`Corpus.NewsFlash`](../tushare/corpus_news_flash.go) | Separate access | ✅ |
+| [Long-form news](https://tushare.pro/document/2?doc_id=195) | `major_news` | [`Corpus.NewsArticle`](../tushare/corpus_news_article.go) | Separate access | ✅ |
+| [CCTV evening news transcripts](https://tushare.pro/document/2?doc_id=154) | `cctv_news` | [`Corpus.CCTVNewsTranscript`](../tushare/corpus_cctv_news_transcript.go) | Separate access | ✅ |
+| [Listed company announcements](https://tushare.pro/document/2?doc_id=176) | `anns_d` | [`Corpus.CompanyAnnouncement`](../tushare/corpus_company_announcement.go) | Separate access | ✅ |
+| [Shanghai exchange investor Q&A](https://tushare.pro/document/2?doc_id=366) | `irm_qa_sh` | [`Corpus.InvestorQASSE`](../tushare/corpus_investor_qa_sse.go) | Separate access | ✅ |
+| [Shenzhen exchange investor Q&A](https://tushare.pro/document/2?doc_id=367) | `irm_qa_sz` | [`Corpus.InvestorQASZSE`](../tushare/corpus_investor_qa_szse.go) | Separate access | ✅ |
+| [Global AI supply chain indicator directory](https://tushare.pro/document/2?doc_id=550) | `aichain_ind` | [`Corpus.AIIndustryChainIndicatorList`](../tushare/corpus_ai_industry_chain_indicator_list.go) | Separate access | ✅ |
+| [Global AI supply chain data](https://tushare.pro/document/2?doc_id=551) | `aichain_data` | [`Corpus.AIIndustryChainIndicatorValue`](../tushare/corpus_ai_industry_chain_indicator_value.go) | Separate access | ✅ |
 
 ## [Futures](https://tushare.pro/document/2?doc_id=134)
 
@@ -374,6 +427,8 @@ For example, search for `daily_basic` or “Daily fundamentals” to find `Stock
 | [Main and continuous futures contracts](https://tushare.pro/document/2?doc_id=189) | `fut_mapping` | [`Futures.FuturesContractMapping`](../tushare/futures_contract_mapping.go) | 2000 | ✅ |
 | [Weekly futures trading report](https://tushare.pro/document/2?doc_id=216) | `fut_weekly_detail` | [`Futures.FuturesWeeklyTradingReport`](../tushare/futures_weekly_trading_report.go) | 600 | ✅ |
 | [Futures price limits](https://tushare.pro/document/2?doc_id=368) | `ft_limit` | [`Futures.FuturesDailyPriceLimit`](../tushare/futures_daily_price_limit.go) | 5000 | ✅ |
+| [Real-time futures minute bars](https://tushare.pro/document/2?doc_id=340) | `rt_fut_min` | [`Futures.FuturesRealtimeMinuteBar`](../tushare/futures_realtime_minute_bar.go) | Separate access | ✅ |
+| [Historical futures minute bars](https://tushare.pro/document/2?doc_id=313) | `ft_mins` | [`Futures.FuturesMinuteBar`](../tushare/futures_minute_bar.go) | Separate access | ✅ |
 
 ## [Spot](https://tushare.pro/document/2?doc_id=283)
 
@@ -395,75 +450,20 @@ For example, search for `daily_basic` or “Daily fundamentals” to find `Stock
 | [Option trading by institution](https://tushare.pro/document/2?doc_id=546) | `opt_vol_org` | [`Options.OptionDailyBrokerVolumeRanking`](../tushare/options_daily_broker_volume_ranking.go) | 6000 | ✅ |
 | [Option positions by institution](https://tushare.pro/document/2?doc_id=547) | `opt_oi_org` | [`Options.OptionDailyBrokerOpenInterestRanking`](../tushare/options_daily_broker_open_interest_ranking.go) | 6000 | ✅ |
 | [Option position rankings](https://tushare.pro/document/2?doc_id=548) | `opt_rank_org` | [`Options.OptionDailyMemberRanking`](../tushare/options_daily_member_ranking.go) | 6000 | ✅ |
+| [Historical option minute bars](https://tushare.pro/document/2?doc_id=341) | `opt_mins` | [`Options.OptionMinuteBar`](../tushare/options_minute_bar.go) | Separate access | ✅ |
+
+## [Factors](https://tushare.pro/document/2?doc_id=485)
+
+| Dataset | TuShare API | Go method | Min. points | Status |
+| --- | --- | --- | ---: | :---: |
+| [Factor directory](https://tushare.pro/document/2?doc_id=486) | `factor_list` | [`Stock.FactorList`](../tushare/stock_factor_list.go) | Separate access | ✅ |
+| [Factor data](https://tushare.pro/document/2?doc_id=490) | `factor_value` | [`Stock.FactorValue`](../tushare/stock_factor_value.go) | Separate access (trial at 5000 points) | ✅ |
 
 ## Excluded endpoints
 
-As of 2026-12-29, **71 entries** in the [TuShare directory](https://tushare.pro/document/2) have no corresponding Go method. Counts refer to documentation pages. Two pages can describe different uses of the same method. Select a dataset for details.
+As of 2026-12-29, **15 entries** in the [TuShare directory](https://tushare.pro/document/2) have no corresponding Go method. Counts refer to documentation pages. Two pages can describe different uses of the same method. Select a dataset for details.
 
-[Separate access (56)](#separate-access) · [Points unspecified (8)](#points-unspecified) · [No HTTP endpoint (3)](#no-http-endpoint) · [Discontinued (4)](#discontinued)
-
-### Separate access
-
-Full access requires separate authorization. See the [permission center](https://tushare.pro/weborder/#/permission) or follow the instructions on the linked page.
-
-| Category | Dataset | TuShare API | Access required |
-| --- | --- | --- | --- |
-| Stocks | [Pre-market share capital](https://tushare.pro/document/2?doc_id=329) | `stk_premarket` | Pre-market share capital |
-| Stocks | [Real-time A-share daily bars](https://tushare.pro/document/2?doc_id=372) | `rt_k` | Real-time A-share daily bars |
-| Stocks | [Historical A-share minute bars](https://tushare.pro/document/2?doc_id=370) | `stk_mins` | Historical A-share minute bars |
-| Stocks | [Real-time A-share minute bars](https://tushare.pro/document/2?doc_id=374) | `rt_min` | Real-time A-share minute bars |
-| Stocks | [Intraday A-share minute history](https://tushare.pro/document/2?doc_id=457) | `rt_min_daily` | Real-time A-share minute bars |
-| Stocks | [Opening auction data](https://tushare.pro/document/2?doc_id=353) | `stk_auction_o` | Auction trades |
-| Stocks | [Closing auction data](https://tushare.pro/document/2?doc_id=354) | `stk_auction_c` | Auction trades |
-| Stocks | [Same-day opening auction trades](https://tushare.pro/document/2?doc_id=369) | `stk_auction` | Auction trades |
-| ETFs | [Real-time ETF minute bars](https://tushare.pro/document/2?doc_id=416) | `rt_etf_min` | Real-time ETF minute bars |
-| ETFs | [Intraday ETF minute history](https://tushare.pro/document/2?doc_id=470) | `rt_etf_min_daily` | Real-time ETF minute bars |
-| ETFs | [Historical ETF minute bars](https://tushare.pro/document/2?doc_id=387) | `etf_mins` | Historical ETF minute bars |
-| ETFs | [Real-time ETF daily bars](https://tushare.pro/document/2?doc_id=400) | `rt_etf_k` | Real-time ETF daily bars |
-| ETFs | [Same-day ETF auctions](https://tushare.pro/document/2?doc_id=493) | `etf_auction` | Auction trades |
-| ETFs | [Shenzhen ETF indicative values](https://tushare.pro/document/2?doc_id=454) | `rt_etf_sz_iopv` | Shenzhen IOPV and creation/redemption |
-| Indices | [Real-time index daily bars](https://tushare.pro/document/2?doc_id=403) | `rt_idx_k` | Real-time index daily bars |
-| Indices | [Real-time index minute bars](https://tushare.pro/document/2?doc_id=420) | `rt_idx_min` | Real-time index minute bars |
-| Indices | [Historical index minute bars](https://tushare.pro/document/2?doc_id=419) | `idx_mins` | Historical index minute bars |
-| Indices | [Real-time Shenwan index prices](https://tushare.pro/document/2?doc_id=417) | `rt_sw_k` | Real-time Shenwan quotes |
-| Indices | [Historical Shenwan minute bars](https://tushare.pro/document/2?doc_id=469) | `sw_mins` | Separate permission |
-| Futures | [Real-time futures minute bars](https://tushare.pro/document/2?doc_id=340) | `rt_fut_min` | Real-time futures minute bars |
-| Futures | [Historical futures minute bars](https://tushare.pro/document/2?doc_id=313) | `ft_mins` | Historical futures minute bars |
-| Options | [Historical option minute bars](https://tushare.pro/document/2?doc_id=341) | `opt_mins` | Historical option minute bars |
-| Bonds | [Real-time convertible bond daily bars](https://tushare.pro/document/2?doc_id=538) | `rt_cb_k` | Real-time convertible bond daily bars |
-| Bonds | [Convertible bond conversion price changes](https://tushare.pro/document/2?doc_id=246) | `cb_price_chg` | Convertible bond price changes |
-| Bonds | [Government bond yield curve](https://tushare.pro/document/2?doc_id=201) | `yc_cb` | Contact the administrator |
-| Hong Kong | [Daily Hong Kong stock bars](https://tushare.pro/document/2?doc_id=192) | `hk_daily` | Historical Hong Kong daily bars |
-| Hong Kong | [Adjusted Hong Kong stock prices](https://tushare.pro/document/2?doc_id=339) | `hk_daily_adj` | Historical Hong Kong daily bars |
-| Hong Kong | [Hong Kong stock adjustment factors](https://tushare.pro/document/2?doc_id=401) | `hk_adjfactor` | Historical Hong Kong daily bars |
-| Hong Kong | [Hong Kong stock minute bars](https://tushare.pro/document/2?doc_id=304) | `hk_mins` | Historical Hong Kong minute bars |
-| Hong Kong | [Real-time Hong Kong daily bars](https://tushare.pro/document/2?doc_id=383) | `rt_hk_k` | Real-time Hong Kong daily bars |
-| Hong Kong | [Hong Kong income statements](https://tushare.pro/document/2?doc_id=389) | `hk_income` | Hong Kong financial statements |
-| Hong Kong | [Hong Kong balance sheets](https://tushare.pro/document/2?doc_id=390) | `hk_balancesheet` | Hong Kong financial statements |
-| Hong Kong | [Hong Kong cash flow statements](https://tushare.pro/document/2?doc_id=391) | `hk_cashflow` | Hong Kong financial statements |
-| Hong Kong | [Hong Kong financial indicators](https://tushare.pro/document/2?doc_id=388) | `hk_fina_indicator` | Hong Kong financial statements |
-| US stocks | [Daily US stock bars](https://tushare.pro/document/2?doc_id=254) | `us_daily` | Historical US daily bars |
-| US stocks | [Adjusted US stock prices](https://tushare.pro/document/2?doc_id=338) | `us_daily_adj` | Historical US daily bars |
-| US stocks | [US stock adjustment factors](https://tushare.pro/document/2?doc_id=402) | `us_adjfactor` | Historical US daily bars |
-| US stocks | [Daily US ETF bars](https://tushare.pro/document/2?doc_id=506) | `us_etf_daily` | Historical US daily bars |
-| US stocks | [US income statements](https://tushare.pro/document/2?doc_id=394) | `us_income` | US financial statements |
-| US stocks | [US balance sheets](https://tushare.pro/document/2?doc_id=395) | `us_balancesheet` | US financial statements |
-| US stocks | [US cash flow statements](https://tushare.pro/document/2?doc_id=396) | `us_cashflow` | US financial statements |
-| US stocks | [US financial indicators](https://tushare.pro/document/2?doc_id=393) | `us_fina_indicator` | US financial statements |
-| US stocks | [US financial futures and options positions](https://tushare.pro/document/2?doc_id=558) | `us_fut_cot_tff` | Historical US daily bars |
-| LLM corpus | [National policy documents](https://tushare.pro/document/2?doc_id=406) | `npr` | Policy and regulations |
-| LLM corpus | [Broker research reports](https://tushare.pro/document/2?doc_id=415) | `research_report` | Broker research |
-| LLM corpus | [PBOC monetary policy reports](https://tushare.pro/document/2?doc_id=465) | `monetary_policy` | PBOC monetary policy reports |
-| LLM corpus | [News briefs](https://tushare.pro/document/2?doc_id=143) | `news` | News |
-| LLM corpus | [Long-form news](https://tushare.pro/document/2?doc_id=195) | `major_news` | News |
-| LLM corpus | [CCTV evening news transcripts](https://tushare.pro/document/2?doc_id=154) | `cctv_news` | News |
-| LLM corpus | [Listed company announcements](https://tushare.pro/document/2?doc_id=176) | `anns_d` | Announcements |
-| LLM corpus | [Shanghai exchange investor Q&A](https://tushare.pro/document/2?doc_id=366) | `irm_qa_sh` | Investor Q&A |
-| LLM corpus | [Shenzhen exchange investor Q&A](https://tushare.pro/document/2?doc_id=367) | `irm_qa_sz` | Investor Q&A |
-| LLM corpus | [Global AI supply chain indicator directory](https://tushare.pro/document/2?doc_id=550) | `aichain_ind` | Global AI supply chain or LLM corpus plan |
-| LLM corpus | [Global AI supply chain data](https://tushare.pro/document/2?doc_id=551) | `aichain_data` | Global AI supply chain or LLM corpus plan |
-| Factors | [Factor directory](https://tushare.pro/document/2?doc_id=486) | `factor_list` | Factor library |
-| Factors | [Factor data](https://tushare.pro/document/2?doc_id=490) | `factor_value` | Factor library (trial at 5000 points) |
+[Points unspecified (8)](#points-unspecified) · [No HTTP endpoint (3)](#no-http-endpoint) · [Discontinued (4)](#discontinued)
 
 ### Points unspecified
 

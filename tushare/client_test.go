@@ -875,6 +875,7 @@ func TestResolveRateLimitDailyDefaults(t *testing.T) {
 		stockDailyPriceLimitListAPIName:     10000,
 		stockDailyPriceLimitListKPLAPIName:  10000,
 		indexProviderAnnouncementAPIName:    1000,
+		stockMinuteBarAPIName:               300000,
 	}
 
 	got := make(map[string]uint)

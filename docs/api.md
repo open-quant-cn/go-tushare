@@ -2,15 +2,16 @@
 
 [返回首页](../README.md) · [使用指南](usage.md) · [English](api_en.md)
 
-[股票](#股票) · [ETF](#etf) · [指数](#指数) · [公募基金](#公募基金) · [债券](#债券) · [外汇](#外汇) · [港股](#港股) · [美股](#美股) · [宏观经济](#宏观经济) · [大模型语料](#大模型语料) · [期货](#期货) · [现货](#现货) · [期权](#期权)
+[股票](#股票) · [ETF](#etf) · [指数](#指数) · [公募基金](#公募基金) · [债券](#债券) · [外汇](#外汇) · [港股](#港股) · [美股](#美股) · [宏观经济](#宏观经济) · [大模型语料](#大模型语料) · [期货](#期货) · [现货](#现货) · [期权](#期权) · [量化因子](#量化因子)
 
-按 [TuShare 数据分类](https://tushare.pro/document/2)整理，共 220 个接口。点击数据名称查看官方参数和权限，点击 Go 方法查看参数类型、返回字段和实现。
+按 [TuShare 数据分类](https://tushare.pro/document/2)整理，共 277 个接口。点击数据名称查看官方参数和权限，点击 Go 方法查看参数类型、返回字段和实现。
 
 例如，搜索 `daily_basic` 或「每日指标」，就能找到 `Stock.DailyFundamentals`。调用时在方法前加上客户端变量名，如 `api.Stock.DailyFundamentals`。
 
 - ✅ 表示 SDK 已实现。账号能否调用取决于 TuShare 授权。
 - 积分列显示最低门槛。标有「试用」的接口在该档位有使用限制，频率、条数和正式权限以官方文档为准。
-- 220 个接口均已实现。查不到想要的数据时，请查看[未列入的接口](#未列入的接口)。
+- 标有「单独授权」的接口没有积分门槛，需在[权限中心](https://tushare.pro/weborder/#/permission)单独开通，权限项目见各接口文档。
+- 277 个接口均已实现。查不到想要的数据时，请查看[未列入的接口](#未列入的接口)。
 
 ## [股票](https://tushare.pro/document/2?doc_id=14)
 
@@ -29,6 +30,7 @@
 | [沪深港通股票列表](https://tushare.pro/document/2?doc_id=398) | `stock_hsgt` | [`Stock.HSGT`](../tushare/stock_hsgt.go) | 3000 | ✅ |
 | [股票历史列表](https://tushare.pro/document/2?doc_id=262) | `bak_basic` | [`Stock.History`](../tushare/stock_history.go) | 5000 | ✅ |
 | [ST风险警示板股票](https://tushare.pro/document/2?doc_id=423) | `st` | [`Stock.STRisk`](../tushare/stock_st_risk.go) | 6000 | ✅ |
+| [每日股本（盘前）](https://tushare.pro/document/2?doc_id=329) | `stk_premarket` | [`Stock.DailyPremarketShareCapital`](../tushare/stock_daily_premarket_share_capital.go) | 单独授权 | ✅ |
 
 ### 行情数据
 
@@ -44,6 +46,10 @@
 | [每日涨跌停价格](https://tushare.pro/document/2?doc_id=183) | `stk_limit` | [`Stock.DailyPriceLimit`](../tushare/stock_daily_price_limit.go) | 2000 | ✅ |
 | [每日停复牌信息](https://tushare.pro/document/2?doc_id=214) | `suspend_d` | [`Stock.TradingSuspension`](../tushare/stock_trading_suspension.go) | 2000 | ✅ |
 | [备用行情](https://tushare.pro/document/2?doc_id=255) | `bak_daily` | [`Stock.DailyBarExtended`](../tushare/stock_daily_bar_extended.go) | 5000 | ✅ |
+| [实时日线](https://tushare.pro/document/2?doc_id=372) | `rt_k` | [`Stock.RealtimeDailyBar`](../tushare/stock_realtime_daily_bar.go) | 单独授权 | ✅ |
+| [历史分钟](https://tushare.pro/document/2?doc_id=370) | `stk_mins` | [`Stock.MinuteBar`](../tushare/stock_minute_bar.go) | 单独授权 | ✅ |
+| [实时分钟](https://tushare.pro/document/2?doc_id=374) | `rt_min` | [`Stock.RealtimeMinuteBar`](../tushare/stock_realtime_minute_bar.go) | 单独授权 | ✅ |
+| [A股实时分钟-日累计](https://tushare.pro/document/2?doc_id=457) | `rt_min_daily` | [`Stock.RealtimeMinuteBarDaily`](../tushare/stock_realtime_minute_bar_daily.go) | 单独授权 | ✅ |
 
 ### 财务数据
 
@@ -91,6 +97,8 @@
 | [机构调研数据](https://tushare.pro/document/2?doc_id=275) | `stk_surv` | [`Stock.InstitutionalResearchRecord`](../tushare/stock_institutional_research_record.go) | 5000 | ✅ |
 | [神奇九转指标](https://tushare.pro/document/2?doc_id=364) | `stk_nineturn` | [`Stock.TDSequential`](../tushare/stock_td_sequential.go) | 6000 | ✅ |
 | [券商月度金股](https://tushare.pro/document/2?doc_id=267) | `broker_recommend` | [`Stock.MonthlyBrokerRecommendation`](../tushare/stock_monthly_broker_recommendation.go) | 6000 | ✅ |
+| [股票开盘集合竞价数据](https://tushare.pro/document/2?doc_id=353) | `stk_auction_o` | [`Stock.OpeningAuction`](../tushare/stock_opening_auction.go) | 单独授权 | ✅ |
+| [股票收盘集合竞价数据](https://tushare.pro/document/2?doc_id=354) | `stk_auction_c` | [`Stock.ClosingAuction`](../tushare/stock_closing_auction.go) | 单独授权 | ✅ |
 
 ### 两融及转融通
 
@@ -145,6 +153,7 @@
 | [涨停最强板块统计](https://tushare.pro/document/2?doc_id=357) | `limit_cpt_list` | [`Stock.DailyPriceLimitUpSectorList`](../tushare/stock_daily_price_limit_up_sector_list.go) | 8000 | ✅ |
 | [DC热榜](https://tushare.pro/document/2?doc_id=321) | `dc_hot` | [`Stock.HotListDC`](../tushare/stock_hot_list_dc.go) | 8000 | ✅ |
 | [游资交易每日明细](https://tushare.pro/document/2?doc_id=312) | `hm_detail` | [`Stock.HotMoneyDetail`](../tushare/stock_hot_money_detail.go) | 10000 | ✅ |
+| [开盘竞价成交（当日）](https://tushare.pro/document/2?doc_id=369) | `stk_auction` | [`Stock.DailyOpeningAuction`](../tushare/stock_daily_opening_auction.go) | 单独授权 | ✅ |
 
 ## [ETF](https://tushare.pro/document/2?doc_id=384)
 
@@ -161,6 +170,12 @@
 | [每日篮子组合（深市 PCF）](https://tushare.pro/document/2?doc_id=472) | `etf_sz_cons` | [`Fund.ETFDailyPCFConstituentSZ`](../tushare/fund_etf_daily_pcf_constituent_sz.go) | 8000 | ✅ |
 | [ETF申赎清单明细(沪市)](https://tushare.pro/document/2?doc_id=535) | `etf_bs_sh_detail` | [`Fund.ETFDailyPCFDetailSH`](../tushare/fund_etf_daily_pcf_detail_sh.go) | 8000 | ✅ |
 | [ETF申赎清单明细(深市)](https://tushare.pro/document/2?doc_id=536) | `etf_bs_sz_detail` | [`Fund.ETFDailyPCFDetailSZ`](../tushare/fund_etf_daily_pcf_detail_sz.go) | 8000 | ✅ |
+| [ETF实时分钟](https://tushare.pro/document/2?doc_id=416) | `rt_etf_min` | [`Fund.ETFRealtimeMinuteBar`](../tushare/fund_etf_realtime_minute_bar.go) | 单独授权 | ✅ |
+| [ETF实时分钟-日累计](https://tushare.pro/document/2?doc_id=470) | `rt_etf_min_daily` | [`Fund.ETFRealtimeMinuteBarDaily`](../tushare/fund_etf_realtime_minute_bar_daily.go) | 单独授权 | ✅ |
+| [ETF历史分钟](https://tushare.pro/document/2?doc_id=387) | `etf_mins` | [`Fund.ETFMinuteBar`](../tushare/fund_etf_minute_bar.go) | 单独授权 | ✅ |
+| [ETF实时日线](https://tushare.pro/document/2?doc_id=400) | `rt_etf_k` | [`Fund.ETFRealtimeDailyBar`](../tushare/fund_etf_realtime_daily_bar.go) | 单独授权 | ✅ |
+| [ETF当日集合竞价](https://tushare.pro/document/2?doc_id=493) | `etf_auction` | [`Fund.ETFDailyAuction`](../tushare/fund_etf_daily_auction.go) | 单独授权 | ✅ |
+| [ETF实时参考](https://tushare.pro/document/2?doc_id=454) | `rt_etf_sz_iopv` | [`Fund.ETFRealtimeIOPVSZ`](../tushare/fund_etf_realtime_iopv_sz.go) | 单独授权 | ✅ |
 
 ## [指数](https://tushare.pro/document/2?doc_id=93)
 
@@ -184,6 +199,12 @@
 | [国际主要指数](https://tushare.pro/document/2?doc_id=211) | `index_global` | [`Index.GlobalIndexDailyBar`](../tushare/index_global_index_daily_bar.go) | 6000 | ✅ |
 | [指数公司公告](https://tushare.pro/document/2?doc_id=460) | `idx_anns` | [`Index.ProviderAnnouncement`](../tushare/index_provider_announcement.go) | 6000 | ✅ |
 | [中信指数日度成分权重](https://tushare.pro/document/2?doc_id=518) | `ci_index_weight_d` | [`Index.DailyWeightCI`](../tushare/index_daily_weight_ci.go) | 10000 | ✅ |
+| [指数实时日线](https://tushare.pro/document/2?doc_id=403) | `rt_idx_k` | [`Index.RealtimeDailyBar`](../tushare/index_realtime_daily_bar.go) | 单独授权 | ✅ |
+| [指数实时分钟](https://tushare.pro/document/2?doc_id=420) | `rt_idx_min` | [`Index.RealtimeMinuteBar`](../tushare/index_realtime_minute_bar.go) | 单独授权 | ✅ |
+| [指数历史分钟](https://tushare.pro/document/2?doc_id=419) | `idx_mins` | [`Index.MinuteBar`](../tushare/index_minute_bar.go) | 单独授权 | ✅ |
+| [申万实时行情](https://tushare.pro/document/2?doc_id=417) | `rt_sw_k` | [`Index.RealtimeDailyBarSW`](../tushare/index_realtime_daily_bar_sw.go) | 单独授权 | ✅ |
+| [SW历史分钟](https://tushare.pro/document/2?doc_id=469) | `sw_mins` | [`Index.MinuteBarSW`](../tushare/index_minute_bar_sw.go) | 单独授权 | ✅ |
+| [指数实时分钟-日累计](https://tushare.pro/document/2?doc_id=420) | `rt_idx_min_daily` | [`Index.RealtimeMinuteBarDaily`](../tushare/index_realtime_minute_bar_daily.go) | 单独授权 | ✅ |
 
 ## [公募基金](https://tushare.pro/document/2?doc_id=18)
 
@@ -218,6 +239,9 @@
 | [大宗交易](https://tushare.pro/document/2?doc_id=271) | `bond_blk` | [`Bond.BondBlockTradeSummary`](../tushare/bond_block_trade_summary.go) | 5000 | ✅ |
 | [大宗交易明细](https://tushare.pro/document/2?doc_id=272) | `bond_blk_detail` | [`Bond.BondBlockTradeDetail`](../tushare/bond_block_trade_detail.go) | 5000 | ✅ |
 | [可转债技术面因子(专业版)](https://tushare.pro/document/2?doc_id=392) | `cb_factor_pro` | [`Bond.ConvertibleBondDailyTechnicalFactors`](../tushare/bond_convertible_bond_daily_technical_factors.go) | 8000 | ✅ |
+| [可转债实时日线](https://tushare.pro/document/2?doc_id=538) | `rt_cb_k` | [`Bond.ConvertibleBondRealtimeDailyBar`](../tushare/bond_convertible_bond_realtime_daily_bar.go) | 单独授权 | ✅ |
+| [可转债转股价变动](https://tushare.pro/document/2?doc_id=246) | `cb_price_chg` | [`Bond.ConvertibleBondConversionPriceChange`](../tushare/bond_convertible_bond_conversion_price_change.go) | 单独授权 | ✅ |
+| [国债收益率曲线](https://tushare.pro/document/2?doc_id=201) | `yc_cb` | [`Bond.CNTreasuryYieldCurve`](../tushare/bond_cn_treasury_yield_curve.go) | 单独授权 | ✅ |
 
 ## [外汇](https://tushare.pro/document/2?doc_id=177)
 
@@ -241,6 +265,15 @@
 | --- | --- | --- | ---: | :---: |
 | [港股基础信息](https://tushare.pro/document/2?doc_id=191) | `hk_basic` | [`Stock.HKStockBasic`](../tushare/stock_hk_stock_basic.go) | 2000 | ✅ |
 | [港股交易日历](https://tushare.pro/document/2?doc_id=250) | `hk_tradecal` | [`Stock.HKTradingCalendar`](../tushare/stock_hk_trading_calendar.go) | 2000 | ✅ |
+| [港股日线行情](https://tushare.pro/document/2?doc_id=192) | `hk_daily` | [`Stock.HKDailyBar`](../tushare/stock_hk_daily_bar.go) | 单独授权 | ✅ |
+| [港股复权行情](https://tushare.pro/document/2?doc_id=339) | `hk_daily_adj` | [`Stock.HKAdjustedDailyBar`](../tushare/stock_hk_adjusted_daily_bar.go) | 单独授权 | ✅ |
+| [港股复权因子](https://tushare.pro/document/2?doc_id=401) | `hk_adjfactor` | [`Stock.HKAdjustmentFactor`](../tushare/stock_hk_adjustment_factor.go) | 单独授权 | ✅ |
+| [港股分钟行情](https://tushare.pro/document/2?doc_id=304) | `hk_mins` | [`Stock.HKMinuteBar`](../tushare/stock_hk_minute_bar.go) | 单独授权 | ✅ |
+| [港股实时日线](https://tushare.pro/document/2?doc_id=383) | `rt_hk_k` | [`Stock.HKRealtimeDailyBar`](../tushare/stock_hk_realtime_daily_bar.go) | 单独授权 | ✅ |
+| [港股利润表](https://tushare.pro/document/2?doc_id=389) | `hk_income` | [`Stock.HKIncomeStatement`](../tushare/stock_hk_income_statement.go) | 单独授权 | ✅ |
+| [港股资产负债表](https://tushare.pro/document/2?doc_id=390) | `hk_balancesheet` | [`Stock.HKBalanceSheet`](../tushare/stock_hk_balance_sheet.go) | 单独授权 | ✅ |
+| [港股现金流量表](https://tushare.pro/document/2?doc_id=391) | `hk_cashflow` | [`Stock.HKCashFlowStatement`](../tushare/stock_hk_cash_flow_statement.go) | 单独授权 | ✅ |
+| [港股财务指标数据](https://tushare.pro/document/2?doc_id=388) | `hk_fina_indicator` | [`Stock.HKFinancialIndicators`](../tushare/stock_hk_financial_indicators.go) | 单独授权 | ✅ |
 
 ## [美股](https://tushare.pro/document/2?doc_id=251)
 
@@ -249,6 +282,15 @@
 | [美股基础信息](https://tushare.pro/document/2?doc_id=252) | `us_basic` | [`Stock.USStockBasic`](../tushare/stock_us_stock_basic.go) | 120（试用） | ✅ |
 | [美股交易日历](https://tushare.pro/document/2?doc_id=253) | `us_tradecal` | [`Stock.USTradingCalendar`](../tushare/stock_us_trading_calendar.go) | 5000 | ✅ |
 | [美股ETF列表](https://tushare.pro/document/2?doc_id=504) | `us_etf_basic` | [`Fund.USETFBasic`](../tushare/fund_us_etf_basic.go) | 5000 | ✅ |
+| [美股日线行情](https://tushare.pro/document/2?doc_id=254) | `us_daily` | [`Stock.USDailyBar`](../tushare/stock_us_daily_bar.go) | 单独授权 | ✅ |
+| [美股复权行情](https://tushare.pro/document/2?doc_id=338) | `us_daily_adj` | [`Stock.USAdjustedDailyBar`](../tushare/stock_us_adjusted_daily_bar.go) | 单独授权 | ✅ |
+| [美股复权因子](https://tushare.pro/document/2?doc_id=402) | `us_adjfactor` | [`Stock.USAdjustmentFactor`](../tushare/stock_us_adjustment_factor.go) | 单独授权 | ✅ |
+| [美股ETF日行情表](https://tushare.pro/document/2?doc_id=506) | `us_etf_daily` | [`Fund.USETFDailyBar`](../tushare/fund_us_etf_daily_bar.go) | 单独授权 | ✅ |
+| [美股利润表](https://tushare.pro/document/2?doc_id=394) | `us_income` | [`Stock.USIncomeStatement`](../tushare/stock_us_income_statement.go) | 单独授权 | ✅ |
+| [美股资产负债表](https://tushare.pro/document/2?doc_id=395) | `us_balancesheet` | [`Stock.USBalanceSheet`](../tushare/stock_us_balance_sheet.go) | 单独授权 | ✅ |
+| [美股现金流量表](https://tushare.pro/document/2?doc_id=396) | `us_cashflow` | [`Stock.USCashFlowStatement`](../tushare/stock_us_cash_flow_statement.go) | 单独授权 | ✅ |
+| [美股财务指标数据](https://tushare.pro/document/2?doc_id=393) | `us_fina_indicator` | [`Stock.USFinancialIndicators`](../tushare/stock_us_financial_indicators.go) | 单独授权 | ✅ |
+| [美国金融期货期权持仓明细](https://tushare.pro/document/2?doc_id=558) | `us_fut_cot_tff` | [`Futures.USFuturesOptionsPositionDetail`](../tushare/futures_us_futures_options_position_detail.go) | 单独授权 | ✅ |
 
 ## [宏观经济](https://tushare.pro/document/2?doc_id=147)
 
@@ -351,6 +393,17 @@
 | 数据接口 | TuShare API | Go 方法 | 最低积分 | 状态 |
 | --- | --- | --- | ---: | :---: |
 | [金融科技发展奖获奖](https://tushare.pro/document/2?doc_id=534) | `fintech_award` | [`Corpus.FinTechAward`](../tushare/corpus_fin_tech_award.go) | 免费 | ✅ |
+| [国家政策库](https://tushare.pro/document/2?doc_id=406) | `npr` | [`Corpus.NationalPolicy`](../tushare/corpus_national_policy.go) | 单独授权 | ✅ |
+| [券商研究报告](https://tushare.pro/document/2?doc_id=415) | `research_report` | [`Corpus.BrokerResearchReport`](../tushare/corpus_broker_research_report.go) | 单独授权 | ✅ |
+| [央行货币政策执行报告](https://tushare.pro/document/2?doc_id=465) | `monetary_policy` | [`Corpus.MonetaryPolicyReport`](../tushare/corpus_monetary_policy_report.go) | 单独授权 | ✅ |
+| [新闻快讯（短讯）](https://tushare.pro/document/2?doc_id=143) | `news` | [`Corpus.NewsFlash`](../tushare/corpus_news_flash.go) | 单独授权 | ✅ |
+| [新闻通讯（长篇）](https://tushare.pro/document/2?doc_id=195) | `major_news` | [`Corpus.NewsArticle`](../tushare/corpus_news_article.go) | 单独授权 | ✅ |
+| [新闻联播文字稿](https://tushare.pro/document/2?doc_id=154) | `cctv_news` | [`Corpus.CCTVNewsTranscript`](../tushare/corpus_cctv_news_transcript.go) | 单独授权 | ✅ |
+| [上市公司公告](https://tushare.pro/document/2?doc_id=176) | `anns_d` | [`Corpus.CompanyAnnouncement`](../tushare/corpus_company_announcement.go) | 单独授权 | ✅ |
+| [上证e互动问答](https://tushare.pro/document/2?doc_id=366) | `irm_qa_sh` | [`Corpus.InvestorQASSE`](../tushare/corpus_investor_qa_sse.go) | 单独授权 | ✅ |
+| [深证易互动问答](https://tushare.pro/document/2?doc_id=367) | `irm_qa_sz` | [`Corpus.InvestorQASZSE`](../tushare/corpus_investor_qa_szse.go) | 单独授权 | ✅ |
+| [海外AI产业链指标列表](https://tushare.pro/document/2?doc_id=550) | `aichain_ind` | [`Corpus.AIIndustryChainIndicatorList`](../tushare/corpus_ai_industry_chain_indicator_list.go) | 单独授权 | ✅ |
+| [海外AI产业链指标数据](https://tushare.pro/document/2?doc_id=551) | `aichain_data` | [`Corpus.AIIndustryChainIndicatorValue`](../tushare/corpus_ai_industry_chain_indicator_value.go) | 单独授权 | ✅ |
 
 ## [期货](https://tushare.pro/document/2?doc_id=134)
 
@@ -374,6 +427,8 @@
 | [期货主力与连续合约](https://tushare.pro/document/2?doc_id=189) | `fut_mapping` | [`Futures.FuturesContractMapping`](../tushare/futures_contract_mapping.go) | 2000 | ✅ |
 | [期货主要品种交易周报](https://tushare.pro/document/2?doc_id=216) | `fut_weekly_detail` | [`Futures.FuturesWeeklyTradingReport`](../tushare/futures_weekly_trading_report.go) | 600 | ✅ |
 | [期货合约涨跌停价格](https://tushare.pro/document/2?doc_id=368) | `ft_limit` | [`Futures.FuturesDailyPriceLimit`](../tushare/futures_daily_price_limit.go) | 5000 | ✅ |
+| [期货实时分钟行情](https://tushare.pro/document/2?doc_id=340) | `rt_fut_min` | [`Futures.FuturesRealtimeMinuteBar`](../tushare/futures_realtime_minute_bar.go) | 单独授权 | ✅ |
+| [期货历史分钟行情](https://tushare.pro/document/2?doc_id=313) | `ft_mins` | [`Futures.FuturesMinuteBar`](../tushare/futures_minute_bar.go) | 单独授权 | ✅ |
 
 ## [现货](https://tushare.pro/document/2?doc_id=283)
 
@@ -395,75 +450,20 @@
 | [期权经营机构交易](https://tushare.pro/document/2?doc_id=546) | `opt_vol_org` | [`Options.OptionDailyBrokerVolumeRanking`](../tushare/options_daily_broker_volume_ranking.go) | 6000 | ✅ |
 | [期权经营机构持仓](https://tushare.pro/document/2?doc_id=547) | `opt_oi_org` | [`Options.OptionDailyBrokerOpenInterestRanking`](../tushare/options_daily_broker_open_interest_ranking.go) | 6000 | ✅ |
 | [期权持仓排名](https://tushare.pro/document/2?doc_id=548) | `opt_rank_org` | [`Options.OptionDailyMemberRanking`](../tushare/options_daily_member_ranking.go) | 6000 | ✅ |
+| [期权分钟行情](https://tushare.pro/document/2?doc_id=341) | `opt_mins` | [`Options.OptionMinuteBar`](../tushare/options_minute_bar.go) | 单独授权 | ✅ |
+
+## [量化因子](https://tushare.pro/document/2?doc_id=485)
+
+| 数据接口 | TuShare API | Go 方法 | 最低积分 | 状态 |
+| --- | --- | --- | ---: | :---: |
+| [因子列表](https://tushare.pro/document/2?doc_id=486) | `factor_list` | [`Stock.FactorList`](../tushare/stock_factor_list.go) | 单独授权 | ✅ |
+| [因子数据](https://tushare.pro/document/2?doc_id=490) | `factor_value` | [`Stock.FactorValue`](../tushare/stock_factor_value.go) | 单独授权（5000 积分可试用） | ✅ |
 
 ## 未列入的接口
 
-截至 2026-12-29，[TuShare 官方目录](https://tushare.pro/document/2)中还有 **71 个文档条目**没有对应的 Go 方法。下表按文档页统计，同一方法的不同用法可能各占一页。点击名称可查看官方说明。
+截至 2026-12-29，[TuShare 官方目录](https://tushare.pro/document/2)中还有 **15 个文档条目**没有对应的 Go 方法。下表按文档页统计，同一方法的不同用法可能各占一页。点击名称可查看官方说明。
 
-[单独授权（56）](#单独授权) · [积分未明确（8）](#积分未明确) · [不支持 HTTP（3）](#不支持-http) · [停止更新（4）](#停止更新)
-
-### 单独授权
-
-以下接口的正式权限需单独开通。可在[权限中心](https://tushare.pro/weborder/#/permission)查找对应项目，特殊申请方式见各接口文档。
-
-| 分类 | 数据接口 | TuShare API | 所需权限 |
-| --- | --- | --- | --- |
-| 股票 | [每日股本（盘前）](https://tushare.pro/document/2?doc_id=329) | `stk_premarket` | 盘前股本 |
-| 股票 | [实时日线](https://tushare.pro/document/2?doc_id=372) | `rt_k` | A股日线RT |
-| 股票 | [历史分钟](https://tushare.pro/document/2?doc_id=370) | `stk_mins` | A股历史分钟 |
-| 股票 | [实时分钟](https://tushare.pro/document/2?doc_id=374) | `rt_min` | A股分钟RT |
-| 股票 | [A股实时分钟-日累计](https://tushare.pro/document/2?doc_id=457) | `rt_min_daily` | A股分钟RT |
-| 股票 | [股票开盘集合竞价数据](https://tushare.pro/document/2?doc_id=353) | `stk_auction_o` | 集合竞价成交 |
-| 股票 | [股票收盘集合竞价数据](https://tushare.pro/document/2?doc_id=354) | `stk_auction_c` | 集合竞价成交 |
-| 股票 | [开盘竞价成交（当日）](https://tushare.pro/document/2?doc_id=369) | `stk_auction` | 集合竞价成交 |
-| ETF | [ETF实时分钟](https://tushare.pro/document/2?doc_id=416) | `rt_etf_min` | ETF分钟RT |
-| ETF | [ETF实时分钟-日累计](https://tushare.pro/document/2?doc_id=470) | `rt_etf_min_daily` | ETF分钟RT |
-| ETF | [ETF历史分钟](https://tushare.pro/document/2?doc_id=387) | `etf_mins` | ETF历史分钟 |
-| ETF | [ETF实时日线](https://tushare.pro/document/2?doc_id=400) | `rt_etf_k` | ETF日线RT |
-| ETF | [ETF当日集合竞价](https://tushare.pro/document/2?doc_id=493) | `etf_auction` | 集合竞价成交 |
-| ETF | [ETF实时参考](https://tushare.pro/document/2?doc_id=454) | `rt_etf_sz_iopv` | 深市IOPV和申赎 |
-| 指数 | [指数实时日线](https://tushare.pro/document/2?doc_id=403) | `rt_idx_k` | 指数日线RT |
-| 指数 | [指数实时分钟](https://tushare.pro/document/2?doc_id=420) | `rt_idx_min` | 指数分钟RT |
-| 指数 | [指数历史分钟](https://tushare.pro/document/2?doc_id=419) | `idx_mins` | 指数历史分钟 |
-| 指数 | [申万实时行情](https://tushare.pro/document/2?doc_id=417) | `rt_sw_k` | 申万实时行情 |
-| 指数 | [SW历史分钟](https://tushare.pro/document/2?doc_id=469) | `sw_mins` | 单独授权 |
-| 期货 | [期货实时分钟行情](https://tushare.pro/document/2?doc_id=340) | `rt_fut_min` | 期货实时分钟 |
-| 期货 | [期货历史分钟行情](https://tushare.pro/document/2?doc_id=313) | `ft_mins` | 期货历史分钟 |
-| 期权 | [期权分钟行情](https://tushare.pro/document/2?doc_id=341) | `opt_mins` | 期权历史分钟 |
-| 债券 | [可转债实时日线](https://tushare.pro/document/2?doc_id=538) | `rt_cb_k` | 转债日线RT |
-| 债券 | [可转债转股价变动](https://tushare.pro/document/2?doc_id=246) | `cb_price_chg` | 可转债价格变动 |
-| 债券 | [国债收益率曲线](https://tushare.pro/document/2?doc_id=201) | `yc_cb` | 联系管理员 |
-| 港股 | [港股日线行情](https://tushare.pro/document/2?doc_id=192) | `hk_daily` | 港股历史日线 |
-| 港股 | [港股复权行情](https://tushare.pro/document/2?doc_id=339) | `hk_daily_adj` | 港股历史日线 |
-| 港股 | [港股复权因子](https://tushare.pro/document/2?doc_id=401) | `hk_adjfactor` | 港股历史日线 |
-| 港股 | [港股分钟行情](https://tushare.pro/document/2?doc_id=304) | `hk_mins` | 港股历史分钟 |
-| 港股 | [港股实时日线](https://tushare.pro/document/2?doc_id=383) | `rt_hk_k` | 港股实时日线 |
-| 港股 | [港股利润表](https://tushare.pro/document/2?doc_id=389) | `hk_income` | 港股财报 |
-| 港股 | [港股资产负债表](https://tushare.pro/document/2?doc_id=390) | `hk_balancesheet` | 港股财报 |
-| 港股 | [港股现金流量表](https://tushare.pro/document/2?doc_id=391) | `hk_cashflow` | 港股财报 |
-| 港股 | [港股财务指标数据](https://tushare.pro/document/2?doc_id=388) | `hk_fina_indicator` | 港股财报 |
-| 美股 | [美股日线行情](https://tushare.pro/document/2?doc_id=254) | `us_daily` | 美股历史日线 |
-| 美股 | [美股复权行情](https://tushare.pro/document/2?doc_id=338) | `us_daily_adj` | 美股历史日线 |
-| 美股 | [美股复权因子](https://tushare.pro/document/2?doc_id=402) | `us_adjfactor` | 美股历史日线 |
-| 美股 | [美股ETF日行情表](https://tushare.pro/document/2?doc_id=506) | `us_etf_daily` | 美股历史日线 |
-| 美股 | [美股利润表](https://tushare.pro/document/2?doc_id=394) | `us_income` | 美股财报 |
-| 美股 | [美股资产负债表](https://tushare.pro/document/2?doc_id=395) | `us_balancesheet` | 美股财报 |
-| 美股 | [美股现金流量表](https://tushare.pro/document/2?doc_id=396) | `us_cashflow` | 美股财报 |
-| 美股 | [美股财务指标数据](https://tushare.pro/document/2?doc_id=393) | `us_fina_indicator` | 美股财报 |
-| 美股 | [美国金融期货期权持仓明细](https://tushare.pro/document/2?doc_id=558) | `us_fut_cot_tff` | 美股历史日线 |
-| 大模型语料 | [国家政策库](https://tushare.pro/document/2?doc_id=406) | `npr` | 政策法规库 |
-| 大模型语料 | [券商研究报告](https://tushare.pro/document/2?doc_id=415) | `research_report` | 券商研报 |
-| 大模型语料 | [央行货币政策执行报告](https://tushare.pro/document/2?doc_id=465) | `monetary_policy` | 央行货币政策执行报告 |
-| 大模型语料 | [新闻快讯（短讯）](https://tushare.pro/document/2?doc_id=143) | `news` | 新闻资讯 |
-| 大模型语料 | [新闻通讯（长篇）](https://tushare.pro/document/2?doc_id=195) | `major_news` | 新闻资讯 |
-| 大模型语料 | [新闻联播文字稿](https://tushare.pro/document/2?doc_id=154) | `cctv_news` | 新闻资讯 |
-| 大模型语料 | [上市公司公告](https://tushare.pro/document/2?doc_id=176) | `anns_d` | 公告数据 |
-| 大模型语料 | [上证e互动问答](https://tushare.pro/document/2?doc_id=366) | `irm_qa_sh` | 沪深董秘问答 |
-| 大模型语料 | [深证易互动问答](https://tushare.pro/document/2?doc_id=367) | `irm_qa_sz` | 沪深董秘问答 |
-| 大模型语料 | [海外AI产业链指标列表](https://tushare.pro/document/2?doc_id=550) | `aichain_ind` | 海外AI产业链或大模型语料套餐 |
-| 大模型语料 | [海外AI产业链指标数据](https://tushare.pro/document/2?doc_id=551) | `aichain_data` | 海外AI产业链或大模型语料套餐 |
-| 量化因子 | [因子列表](https://tushare.pro/document/2?doc_id=486) | `factor_list` | 因子库 |
-| 量化因子 | [因子数据](https://tushare.pro/document/2?doc_id=490) | `factor_value` | 因子库（5000 积分起可试用） |
+[积分未明确（8）](#积分未明确) · [不支持 HTTP（3）](#不支持-http) · [停止更新（4）](#停止更新)
 
 ### 积分未明确
 
