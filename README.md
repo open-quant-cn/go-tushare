@@ -1,5 +1,7 @@
 # go-tushare
 
+可能是北半球最好用的 Tushare Go SDK
+
 简体中文 · [English](README_EN.md) &nbsp; [![codecov](https://codecov.io/gh/open-quant-cn/go-tushare/branch/main/graph/badge.svg)](https://codecov.io/gh/open-quant-cn/go-tushare/branch/main)
 
 **用 Go 获取 [TuShare Pro](https://tushare.pro/) 金融数据。** 从一只股票的收盘价到一只基金的持仓，查询结果都可以直接在 Go 里使用。
