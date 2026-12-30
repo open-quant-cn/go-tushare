@@ -14,6 +14,22 @@
 
 以查询平安银行（`000001.SZ`）的每日收盘价为例。[历史日线](https://tushare.pro/document/2?doc_id=27)支持 **120 积分试用**。
 
+### 命令行
+
+使用 Go 1.27.5 或更高版本，可在任意目录安装。将 `your_token` 换成你的 [TuShare Token](https://tushare.pro/document/1?doc_id=39)。
+
+```bash
+go install github.com/open-quant-cn/go-tushare/cmd/tushare@latest
+export TUSHARE_TOKEN="your_token"
+tushare daily --ts-code 000001.SZ --start-date 20250101 --end-date 20250110 --fields trade_date,close
+```
+
+终端中默认打开交互表格，按 `q` 退出。重定向到文件时默认输出 JSON，追加 `-o csv` 可导出 CSV。
+
+[查看命令行指南，包括配置、查询和导出示例 →](docs/cli.md)
+
+### Go SDK
+
 在已有的 Go 模块中安装（需要 Go 1.27.5 或更高版本），然后将 [TuShare Token](https://tushare.pro/document/1?doc_id=39) 填入环境变量。
 
 ```bash
